@@ -1,0 +1,5 @@
+[
+{"id":0,"title":"Index the records","rule":"Return each ID found in either list once.","inputs":[["A2","A1","A2"],["A3","A1"]]},
+{"id":1,"title":"Match the sources","rule":"Return the IDs present in both lists, once each.","inputs":[["B1","B3","B4"],["B2","B3","B4"]]},
+{"id":2,"title":"Flag discrepancies","rule":"Return the IDs that appear in only one of the two lists, once each.","inputs":[["C2","C3","C4"],["C1","C2","C4"]]}
+]

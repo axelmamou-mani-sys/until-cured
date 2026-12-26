@@ -1,0 +1,6 @@
+.env*
+.DS_Store
+__pycache__/
+answer.json
+draft.md
+*.sqlite

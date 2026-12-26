@@ -1,0 +1,6 @@
+# Open governance • proposal for community review
+Anyone may propose a task, contribute, disagree, translate or fork. No AI account required. Recognition follows useful documented work, including corrections and negative results. No paid priority or token leaderboard.
+
+Before launch, publish a maintainer roster, conflict declarations, an independent reporting channel and a public issue tracker. Record each decision with alternatives, evidence, dissent, date, responsible reviewer and a link to the change. Invite comments for seven days on major changes. Seek consensus, then require two independent maintainers to approve or document why the proposal remains open. Anyone may appeal to uninvolved reviewers. Invite active contributors to maintainership through public nomination and the same process.
+
+Community feedback is advisory. Scientific claims require independent qualified review and evidence. Only authorized institutions can approve regulated work. Recuse conflicted reviewers. Never put patient data, private contact details or security reports on the public board. Suspend sensitive submissions until a private channel exists. Correct mistakes visibly and preserve explanations without republishing private material. No institutional affiliation is implied.

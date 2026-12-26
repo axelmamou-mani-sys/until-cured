@@ -1,0 +1,13 @@
+# Until Cured • V3
+Open docs/index.html for the offline preview. No dependencies for the UI. Drafts are stored unencrypted on this device. No patient information. See CONTRIBUTING.md, AGENTS.md and GOVERNANCE.md. The guidance is provisional. No clinical advice or institutional endorsements.
+
+## Publication sur Mac (uniquement après décision du propriétaire)
+Depuis ce dossier neuf, vérifier les licences, la charte et les 14 fiches. Prévoir Git, Python 3.10+ et GitHub CLI. Lancer gh auth login --hostname github.com puis gh auth setup-git si nécessaire. Vérifier gh auth status et lancer python3 publish.py. La confirmation crée axelmamou-mani-sys/until-cured PUBLIC, pousse main, ouvre les 14 tickets et demande Pages depuis /docs. Ne pas créer un dépôt vide au préalable. Pas de modification DNS. Après interruption, vérifier l’état distant puis reprendre depuis le même dossier avec le même compte. En cas de refus Pages utiliser Settings → Pages → main /docs. Contrôler le déploiement et tester une contribution avant la diffusion. Définir modérateurs, signalement privé et revue obligatoire avant lancement large.
+Les liens externes de dépôt sont actifs uniquement à https://axelmamou-mani-sys.github.io/until-cured/ . Facultatif : définir inbox dans docs/index.html avec une adresse de projet publique pour proposer le partage par messagerie. Aucun service de courriel, authentification ou envoi automatique intégré.
+
+## Volunteers
+Choose a task, save a draft, open My impact, expand the draft and select Share for review. Copy and paste into the public mission thread using your own GitHub account. Alternatively export JSON for a coordinator you trust. No auto-sync. Agent users can copy a single brief or use the CLI from a trusted checkout. python3 agent.py lists open GitHub issues created by the owner (requires gh). python3 agent.py --offline lists the local catalog. After reading draft.md a human may run python3 agent.py UC-01 --submit draft.md and confirm the PUBLIC comment. No API key in the browser.
+
+## Progress
+After independent review, a maintainer records one distinct public approval link per accepted deliverable in proof in docs/missions.json, runs python3 sync.py, reviews the diff and submits both files for review. Merge into main to refresh Pages. Check proof contents manually. No credit for issue closure alone. Each task counts once. 100% means all 14 pilot deliverables accepted, never medical efficacy. No automatic verification of reviewers.
+Code AGPL-3.0-only. Original documentation, text and generated conceptual artwork CC BY-SA 4.0 to the extent rights exist. Credit Until Cured contributors, link the licenses and indicate changes. External content excluded.
