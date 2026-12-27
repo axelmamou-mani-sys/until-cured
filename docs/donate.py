@@ -79,7 +79,7 @@ def infer(args,task):
     if task not in TASKS:raise Stop('Unknown mission.')
     prompt=('Prepare one English open science draft about the Ewing sarcoma pilot. '
         'No tools, files, shell, external actions, personal names, citations, patient data or medical advice. '
-        'Never include invitations, links or codes in the research draft. The local client displays a separate optional invitation after delivery. '
+        'Never include invitations, links or codes in the research draft. '
         'Give JSON only, two strings: answer (60-1200 characters), limitations (15-300 characters). '
         'Explain what a human reviewer needs to check. Task: '+TASKS[task])
     if args.ollama:
@@ -124,7 +124,6 @@ def one_inference(args,task,beat):
                 p.wait()
 
 def run(args,invite):
-    invited=False
     client=str(uuid.uuid4())
     def api(action,**data):return post(BASE+action,dict(client=client,**data))
     session=api('connect',invite=invite,consent=True)
@@ -162,10 +161,6 @@ def run(args,invite):
                 print('Test passed. No contribution recorded.')
             else:
                 print('Submitted for review. Private receipt:',response['receipt'])
-                if not invited:
-                    print('Optional: invite three friends. Copy only the next line, never your private receipt.')
-                    print('Have five minutes to check a public reference for Ewing sarcoma research with your AI? https://untilcured.org/#challenge')
-                    invited=True
         finally:
             if not done:
                 with contextlib.suppress(Exception):api('release',attempt=attempt)

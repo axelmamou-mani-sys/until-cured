@@ -64,3 +64,22 @@ CREATE TABLE direction8 (
 );
 --> statement-breakpoint
 CREATE UNIQUE INDEX one_release8 ON direction8(revision) WHERE verdict='release';
+
+CREATE TABLE cases9(
+ id TEXT NOT NULL, seq INTEGER NOT NULL, actor TEXT NOT NULL, action TEXT NOT NULL,
+ created INTEGER NOT NULL, data TEXT NOT NULL, PRIMARY KEY(id,seq)
+);
+
+CREATE TABLE reproductions10 (
+ problem TEXT NOT NULL,
+ version INTEGER NOT NULL,
+ contributor TEXT NOT NULL,
+ created INTEGER NOT NULL,
+ PRIMARY KEY (problem,version,contributor)
+);
+--> statement-breakpoint
+CREATE TABLE run_owners11(
+ run_id TEXT PRIMARY KEY, member TEXT NOT NULL, contact_digest TEXT NOT NULL
+);
+--> statement-breakpoint
+CREATE INDEX owners11 ON run_owners11(member);

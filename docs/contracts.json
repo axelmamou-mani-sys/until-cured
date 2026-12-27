@@ -1,0 +1,40 @@
+{
+  "relapse": {
+    "area": "Relapse · Trials",
+    "title": "When should an unpromising trial stop?",
+    "intro": "In REGOBONE, 13 of 23 evaluable patients receiving regorafenib were progression-free at eight weeks. The threshold was 14. Could a future design withstand one misclassification?",
+    "decision": "A statistician and an oncologist should assess assumptions, timing and safety before proposing a protocol. This simulation is separate from the published trial.",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703915/",
+      "https://pubmed.ncbi.nlm.nih.gov/2702835/"
+    ],
+    "problem": "Hypothetical scenario inspired by REGOBONE. For 36 independent Bernoulli outcomes, continue with at least a successes in the first n, then require 21 overall. Enumerate 1 ≤ a ≤ n ≤ 35. At most one classification can flip adversarially, shared between looks. Use (a−1,20) under p=0.40 and (a+1,22) under p=0.67. Require false positive risk ≤ 0.05 and power ≥ 0.80. Minimize expected sample size without error at p=0.40, then n, then a. Exact binomial probabilities.",
+    "fields": "n, a, expected sample size, worst false positive risk, minimum power"
+  },
+  "imaging": {
+    "area": "Localized disease · MRI",
+    "title": "What can a reassuring MRI miss?",
+    "intro": "When tumor volume shrinks enough, does the surgical specimen always show a good response? Measure the mismatch and its uncertainty.",
+    "decision": "Ask a radiologist and pathologist to assess independent paired scans. The samples may overlap. Individual changes cannot be inferred.",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434194/#cam42002-tbl-0002",
+      "https://pubmed.ncbi.nlm.nih.gov/42537000/"
+    ],
+    "problem": "Haveman et al., table 2. Poor histology among adequate then inadequate volume reductions: early 22/75 and 31/100, late 32/100 and 17/60. For each time estimate poor response proportion despite adequate shrinkage, its two-sided 95% Wilson interval without correction, the fraction of all poor responses with adequate shrinkage, then the proportion difference (adequate minus inadequate).",
+    "fields": "Early then late, five values each: proportion, lower limit, upper limit, fraction, difference"
+  },
+  "survival": {
+    "area": "Survival · Methods",
+    "title": "Can an earlier endpoint predict a survival benefit?",
+    "intro": "Three published comparisons test a simple rule. Does using the effect on event-free survival predict the effect on overall survival better than assuming no effect?",
+    "decision": "Ask a methodologist whether further validation across trials is justified. Three heterogeneous groups and uncertain estimates cannot validate a surrogate.",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/30188789/",
+      "https://pubmed.ncbi.nlm.nih.gov/31553693/",
+      "https://pubmed.ncbi.nlm.nih.gov/41832299/",
+      "https://pubmed.ncbi.nlm.nih.gov/32370741/"
+    ],
+    "problem": "Three comparisons in source order: localized high risk, pulmonary or pleural metastases, EE2012-R2. Pairs of hazard ratios (event-free E, overall O): (0.64,0.63), (0.79,1.00), (0.92,0.84). Calculate d = |ln(E/O)| − |ln(O)|. Negative favors prediction by E on this test only. Compute the unweighted mean and repeat leaving out one comparison at a time. Fourth source is background.",
+    "fields": "d1, d2, d3, mean, mean without 1, without 2, without 3"
+  }
+}

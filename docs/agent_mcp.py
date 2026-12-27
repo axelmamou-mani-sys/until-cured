@@ -4,10 +4,12 @@ import sys
 from pathlib import Path
 
 def missions():
+    cache = Path(__file__).resolve().parents[1] / ".until-cured-snapshot.json"
+    excluded = set(json.loads(cache.read_text())["excluded"]) if cache.exists() else set()
     return [dict(id=m["key"], title=m["task"][3], minutes=m["task"][2],
                  assignment=m["task"][5], title_fr=m["task"][4], assignment_fr=m["task"][6])
             for m in json.loads(Path(__file__).with_name("missions.json").read_text(encoding="utf-8"))
-            if not m["proof"]]
+            if m["key"] not in excluded and not m["proof"]]
 
 def tool(name,description,props):
     return dict(name=name,description=description,annotations={"readOnlyHint":True,"openWorldHint":False},
@@ -20,7 +22,7 @@ def handle(method,p):
                     capabilities={"tools":{"listChanged":False}},serverInfo={"name":"until-cured","version":"1.0.0"})
     if method=="ping":return {}
     if method=="tools/list":
-        return {"tools":[tool("list_missions","List unapproved pilot tasks in local snapshot.",{}),
+        return {"tools":[tool("list_missions","Local catalog only. Availability may be stale.",{}),
                          tool("get_mission","Read one volunteer-selected task. Draft only. No publishing.",{"id":{"type":"string","pattern":"^UC-[0-9]{2}$"}})]}
     if method=="tools/call":
         name=p.get("name")

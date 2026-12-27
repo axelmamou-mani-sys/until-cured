@@ -1,0 +1,1330 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Until Cured · Review desk</title><link rel=icon href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE2IiBmaWxsPSIjMDYwYjE0Ii8+CjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjIyIiBmaWxsPSJub25lIiBzdHJva2U9IiNkM2VhZmYiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWRhc2hhcnJheT0iLjEgMTMuNzIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iOSIgZmlsbD0iIzgwYmFmZiIvPjwvc3ZnPgo=">
+<style>
+
+*{box-sizing:border-box}
+body{color-scheme:dark;background:#06090e;color:#f4f8ff;font:16px/1.5 system-ui;margin:0 auto;width:min(92%,660px);padding:24px 0 70px}
+
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #29313a;padding-bottom:20px}
+a,summary,small{color:#abd5ff}
+a{text-decoration:none}
+b{font-size:21px;letter-spacing:-.05em}
+h1{font-size:clamp(34px,6vw,48px);letter-spacing:-.055em;line-height:1.04;margin:32px 0 16px}
+
+input,textarea,select,button{font:inherit;padding:12px;border:1px solid #45505e;border-radius:12px;background:#101721;color:inherit;width:100%;margin:6px 0 14px}
+input[type=checkbox]{width:auto;margin:0 6px}
+button,summary{cursor:pointer}
+button{background:#bcddff;color:#071422;font-weight:650}
+button:disabled{opacity:.5}
+header button{width:auto;margin:0;background:none;color:white;padding:5px 15px}
+p,details{color:#bfcbdb}
+details{margin-top:22px;border-top:1px solid #303844;padding-top:20px}
+code{overflow-wrap:anywhere}
+#notice{color:#ffd69e}
+#withdraw{background:none;color:#ffc1ab}
+label{display:block;margin:10px 0}
+textarea{resize:vertical}
+
+
+</style><style>
+.language6{font:14px/1.3 Arial,sans-serif;width:auto;max-width:126px;background:#0d141e;color:#e3efff;border:1px solid #3c4658;border-radius:20px;margin:0;padding:9px 12px}
+.language6:focus-visible{outline:2px solid #adf}
+header{flex-wrap:wrap;height:auto;gap:12px}
+html:lang(hi) h1,html:lang(hi) h2,html:lang(hi) h3,html:lang(zh) h1{line-height:1.28;letter-spacing:0}
+html:lang(hi) small,html:lang(zh) small{letter-spacing:0}
+header nav{flex-wrap:wrap}
+a,button,h1,h2,h3{overflow-wrap:anywhere}
+
+</style>
+<header><a href="https://untilcured.org/"><b>Until Cured</b></a><a href="https://github.com/axelmamou-mani-sys/until-cured">GitHub</a><span id=lang></span></header>
+<main><form id=work>
+<h1 data-fr="Soumettre pour relecture">Submit for review</h1>
+<p data-fr="Votre proposition arrive dans la boîte privée du projet Until Cured. Seuls les responsables du projet y ont accès. Aucun compte GitHub requis.">Your submission goes to the private Until Cured inbox for project maintainers. No GitHub account required.</p>
+<label><span data-fr="Mission">Mission</span><select id=mission></select></label>
+<p id=question></p>
+<label><span data-fr="Votre proposition · 15 caractères minimum">Your contribution · 15 characters minimum</span><textarea rows=5 required minlength=15 maxlength=2600 id=contribution></textarea></label>
+<label><span data-fr="Source publique (URL en https)">Public source (https URL)</span> <small id=needed></small><input type=url id=source maxlength=400 placeholder="https://"></label>
+<label><span data-fr="Que reste-t-il à vérifier ?">What still needs checking?</span><textarea id=limitations rows=2 required minlength=3 maxlength=600></textarea></label>
+<label><span data-fr="Usage de l’IA">AI disclosure</span><select required id=assistance><option value="" data-fr="Sélectionner">Choose one</option><option value=human data-fr="Sans IA">Without AI</option><option value=ai data-fr="Avec IA, relu par mes soins">AI-assisted, checked by me</option></select></label>
+<input id=website hidden tabindex=-1 autocomplete=off>
+<label><input required type=checkbox id=accept><span data-fr="J’ai vérifié le contenu. Aucun nom, contact, récit personnel, conseil médical ou dossier patient. J’autorise le stockage pour relecture et la publication anonyme de mon travail original sous CC BY-SA 4.0 après acceptation.">I reviewed this work. No names, contact details, personal stories, medical advice or patient data. I allow storage for review and anonymous publication of my original work under CC BY-SA 4.0 after acceptance.</span></label>
+<p data-fr="Conservation jusqu’au retrait ou à la suppression par l’équipe. Le retrait n’annule pas une licence déjà accordée. Gardez votre reçu privé.">Stored until you withdraw or maintainers delete it. Withdrawal cannot revoke a license already granted. Keep your receipt private.</p>
+<details><summary data-fr="Facultatif · Relecture publique">Optional · Open peer review</summary><p data-fr="Pour rendre ce texte public après modération et avant validation, connectez-vous avant de rédiger. Sinon votre proposition reste privée pendant la relecture.">To make the text public after moderation and before acceptance, sign in before drafting. Otherwise review remains private.</p><a href="/signin-with-chatgpt?return_to=%2F" target=_top data-fr="Se connecter avant de rédiger">Sign in before drafting</a><label><input id=share type=checkbox><span data-fr="J’accepte la publication de ce texte, de sa source et de ses limites sous pseudonyme pour relecture.">I consent to publication of this draft, source and limitations under a pseudonym for public review.</span></label></details><button id=send data-fr="Envoyer pour relecture">Send for review</button>
+</form>
+<p id=notice role=alert></p>
+<section hidden id=receipt><h1 id=result></h1><p id=explain></p><code id=key></code><button id=copy data-fr="Copier le reçu privé">Copy private receipt</button><button id=withdraw data-fr="Retirer de la boîte de réception">Withdraw from inbox</button><a href="/" data-fr="Nouvelle contribution">New contribution</a></section>
+<details id=track><summary data-fr="Suivre ou retirer une proposition">Track or withdraw a submission</summary><input aria-label="Receipt / Reçu" id=lookup autocomplete=off><button id=find data-fr="Vérifier le reçu">Check receipt</button></details>
+</main><script>
+const locales6={en:'English',fr:'Français',es:'Español',de:'Deutsch',zh:'简体中文',hi:'हिन्दी'}
+const initial6=new URLSearchParams(location.search).get('lang')
+let loc6=Object.hasOwn(locales6,initial6)?initial6:'en'
+const lang6=()=>Object.keys(locales6).indexOf(loc6)
+const tr6=(en,frText,es,de,zh,hi)=>[en,frText,es,de,zh,hi][lang6()]||en
+const words6={
+  "Improve our welcome message": [
+    "Mejorar la bienvenida",
+    "Begrüßung verbessern",
+    "改进欢迎语",
+    "स्वागत संदेश सुधारें"
+  ],
+  "Rewrite “Help us reproduce findings across independent datasets” in one sentence a 12-year-old could understand.": [
+    "Explica a alguien de 12 años en una frase cómo verificar resultados con datos independientes.",
+    "Einer zwölfjährigen Person in einem Satz erklären, wie man Ergebnisse mit unabhängigen Daten überprüft.",
+    "用十二岁孩子能懂的一句话解释如何用独立数据验证结果。",
+    "स्वतंत्र डेटा से नतीजे जाँचना 12 साल के बच्चे को एक वाक्य में समझाएँ।"
+  ],
+  "Check a scientific reference": [
+    "Verificar una referencia",
+    "Quelle prüfen",
+    "核查文献",
+    "संदर्भ जाँचें"
+  ],
+  "Open the article. Compare the first author, year and journal against Orth, 2022, Cell Reports. Record any difference.": [
+    "Compara primer autor, año y revista con Orth, 2022, Cell Reports. Anota diferencias.",
+    "Erstautor, Jahr und Zeitschrift mit Orth, 2022, Cell Reports vergleichen. Abweichungen notieren.",
+    "将第一作者、年份和期刊与 Orth、2022、Cell Reports 比较，记录差异。",
+    "पहले लेखक, वर्ष और जर्नल की तुलना Orth, 2022, Cell Reports से करें। अंतर लिखें।"
+  ],
+  "Audit the synthetic check": [
+    "Verificar datos ficticios",
+    "Testdaten prüfen",
+    "核对模拟数据",
+    "काल्पनिक डेटा जाँचें"
+  ],
+  "Find the IDs shared by two fictional lists.": [
+    "Identifica los códigos comunes a dos listas ficticias.",
+    "Gemeinsame IDs zweier fiktiver Listen finden.",
+    "找出两份虚构列表中共有的编号。",
+    "दो काल्पनिक सूचियों में समान कोड खोजें।"
+  ],
+  "Review an imaging question": [
+    "Evaluar una pregunta de imagen",
+    "Bildgebungsfrage prüfen",
+    "审阅影像学问题",
+    "इमेजिंग सवाल जाँचें"
+  ],
+  "Can results from imaging studies be compared across hospitals? Identify a missing condition and a public source.": [
+    "¿Son comparables las imágenes de distintos hospitales? Indica una condición y fuente pública.",
+    "Sind Bilddaten verschiedener Kliniken vergleichbar? Bedingung und öffentliche Quelle nennen.",
+    "不同医院的影像研究能否比较？给出一个缺少的条件及公开来源。",
+    "अलग अस्पतालों की इमेजिंग तुलना के लिए एक शर्त और सार्वजनिक स्रोत दें।"
+  ],
+  "Test the contribution workflow": [
+    "Probar la participación",
+    "Einreichung testen",
+    "测试提交流程",
+    "योगदान प्रक्रिया जाँचें"
+  ],
+  "Navigate this site using only the keyboard. Record any focus or navigation issue and suggest a fix.": [
+    "Usa solo el teclado. Documenta problemas de foco o navegación y su solución.",
+    "Nur Tastatur nutzen. Fokus- und Navigationsfehler mit Lösung melden.",
+    "仅用键盘操作，记录焦点或导航问题并建议修复。",
+    "केवल कीबोर्ड से चलाएँ। नेविगेशन या फ़ोकस समस्या और समाधान लिखें।"
+  ],
+  "Offer a community workshop": [
+    "Proponer un taller",
+    "Workshop anbieten",
+    "提出工作坊方案",
+    "कार्यशाला सुझाएँ"
+  ],
+  "Outline the format, skills and time your organization could offer. Do not include names or contact details.": [
+    "Describe formato, habilidades y tiempo de tu organización sin datos de contacto.",
+    "Format, Kompetenzen und Zeitrahmen ohne persönliche Angaben nennen.",
+    "说明机构可提供的形式、技能和时间，不留联系方式。",
+    "संस्था का प्रारूप, कौशल और समय बताएँ। संपर्क विवरण न दें।"
+  ],
+  "Draft a review charter": [
+    "Redactar reglas de revisión",
+    "Prüfregeln entwerfen",
+    "起草审阅规则",
+    "समीक्षा नियम बनाएँ"
+  ],
+  "Define a conflict of interest and a rule for independent review.": [
+    "Define conflicto de interés y una regla de independencia.",
+    "Interessenkonflikt und Regel für unabhängige Prüfung definieren.",
+    "界定利益冲突并提出一条独立审阅规则。",
+    "हितों का टकराव और स्वतंत्रता का एक नियम लिखें।"
+  ],
+  "Document conflicting evidence": [
+    "Documentar contradicciones",
+    "Widersprüche dokumentieren",
+    "记录矛盾证据",
+    "विरोधी साक्ष्य लिखें"
+  ],
+  "List the fields needed to compare two contradictory studies fairly.": [
+    "Enumera los campos para comparar dos estudios contradictorios.",
+    "Felder zum fairen Vergleich widersprüchlicher Studien nennen.",
+    "列出公平比较两项矛盾研究的字段。",
+    "दो विरोधी अध्ययनों की निष्पक्ष तुलना के बिंदु लिखें।"
+  ],
+  "Set independent review criteria": [
+    "Criterios de revisión independiente",
+    "Unabhängige Prüfkriterien",
+    "独立审阅标准",
+    "स्वतंत्र समीक्षा मानदंड"
+  ],
+  "Describe how an independent reviewer should report uncertainties.": [
+    "¿Cómo documentar la incertidumbre de forma independiente?",
+    "Wie sollte Unsicherheit unabhängig erfasst werden?",
+    "独立审阅人应如何报告不确定性？",
+    "स्वतंत्र समीक्षक अनिश्चितता कैसे लिखे?"
+  ],
+  "Make trial terminology clearer": [
+    "Aclarar términos de ensayos",
+    "Studienbegriffe erklären",
+    "解释试验术语",
+    "परीक्षण शब्द समझाएँ"
+  ],
+  "Choose a term in the NCI patient guide and explain it in plain language. Include the source.": [
+    "Explica un término de la guía del NCI con palabras sencillas y cita la fuente.",
+    "Einen Begriff aus dem NCI-Ratgeber einfach erklären und belegen.",
+    "选取 NCI 患者指南中的术语，通俗解释并注明来源。",
+    "NCI गाइड का एक शब्द सरल भाषा में समझाकर स्रोत दें।"
+  ],
+  "Prepare a question for patient groups": [
+    "Pregunta para asociaciones",
+    "Frage für Patientenverbände",
+    "向患者团体提问",
+    "रोगी समूह के लिए सवाल"
+  ],
+  "Draft one open question about priorities for quality of life. Do not include personal stories.": [
+    "Escribe una pregunta abierta sobre calidad de vida, sin historias personales.",
+    "Offene Frage zu Lebensqualität ohne persönliche Geschichten formulieren.",
+    "围绕生活质量提出开放问题，不写个人经历。",
+    "जीवन गुणवत्ता पर खुला सवाल लिखें। निजी कहानी न दें।"
+  ],
+  "Identify follow-up gaps": [
+    "Detectar lagunas de seguimiento",
+    "Nachbeobachtung prüfen",
+    "识别随访缺口",
+    "अनुवर्ती कमियाँ खोजें"
+  ],
+  "Draft a checklist for reporting follow-up duration and missing observations in public studies.": [
+    "Haz una lista para comprobar duración del seguimiento y observaciones ausentes.",
+    "Checkliste für Nachbeobachtungsdauer und fehlende Beobachtungen erstellen.",
+    "制定随访时长和缺失观察值核对表。",
+    "निगरानी की अवधि और गुम माप की सूची बनाएँ।"
+  ],
+  "Design a dataset license checklist": [
+    "Revisar licencias de datos",
+    "Datenlizenzen prüfen",
+    "核查数据许可",
+    "डेटा लाइसेंस जाँचें"
+  ],
+  "List fields for tracking source, attribution, permissions and restrictions.": [
+    "Enumera campos para fuente, atribución, permisos y restricciones.",
+    "Felder für Quelle, Namensnennung, Rechte und Einschränkungen auflisten.",
+    "列出来源、署名、许可和限制字段。",
+    "स्रोत, श्रेय, अनुमति और सीमाओं के बिंदु लिखें।"
+  ],
+  "Map missing expertise": [
+    "Identificar perfiles necesarios",
+    "Fehlende Expertise",
+    "识别缺少的专业能力",
+    "जरूरी विशेषज्ञता"
+  ],
+  "Suggest two roles a community advisory group needs and explain why.": [
+    "Propón dos perfiles para el consejo y justifícalos.",
+    "Zwei Rollen für den Beirat mit Begründung vorschlagen.",
+    "为顾问组提出两个角色并说明理由。",
+    "सलाहकार समूह के लिए दो भूमिकाएँ और कारण बताएं।"
+  ],
+  "Submit for review": [
+    "Enviar para revisión",
+    "Zur Prüfung einreichen",
+    "提交审阅",
+    "समीक्षा के लिए भेजें"
+  ],
+  "Your submission goes to the private Until Cured inbox for project maintainers. No GitHub account required.": [
+    "El envío llega al buzón privado del equipo. No necesitas GitHub.",
+    "Dein Beitrag geht ins private Projektpostfach. Kein GitHub nötig.",
+    "提交内容先进入项目管理团队的私人收件箱，无需 GitHub。",
+    "योगदान निजी परियोजना इनबॉक्स में जाता है। GitHub जरूरी नहीं।"
+  ],
+  "Mission": [
+    "Tarea",
+    "Aufgabe",
+    "任务",
+    "कार्य"
+  ],
+  "Your contribution · 15 characters minimum": [
+    "Tu aporte · mínimo 15 caracteres",
+    "Beitrag · mindestens 15 Zeichen",
+    "贡献内容 · 至少 15 个字符",
+    "योगदान · न्यूनतम 15 अक्षर"
+  ],
+  "Public source (https URL)": [
+    "Fuente pública (https)",
+    "Öffentliche Quelle (https)",
+    "公开来源 (https)",
+    "सार्वजनिक स्रोत (https)"
+  ],
+  "What still needs checking?": [
+    "¿Qué falta por verificar?",
+    "Was bleibt zu prüfen?",
+    "还有哪些内容需要核实？",
+    "क्या जाँचना बाकी है?"
+  ],
+  "AI disclosure": [
+    "Uso de IA",
+    "KI-Nutzung",
+    "AI 使用情况",
+    "AI का उपयोग"
+  ],
+  "Choose one": [
+    "Elige",
+    "Auswählen",
+    "请选择",
+    "चुनें"
+  ],
+  "Without AI": [
+    "Sin IA",
+    "Ohne KI",
+    "未使用 AI",
+    "AI के बिना"
+  ],
+  "AI-assisted, checked by me": [
+    "Con IA, revisado por mí",
+    "Mit KI, von mir geprüft",
+    "使用 AI，已本人核实",
+    "AI के साथ, मैंने जाँचा है"
+  ],
+  "I reviewed this work. No names, contact details, personal stories, medical advice or patient data. I allow storage for review and anonymous publication of my original work under CC BY-SA 4.0 after acceptance.": [
+    "He revisado el contenido. Sin nombres, contactos, relatos personales, consejos médicos ni datos de pacientes. Autorizo el almacenamiento para revisión y publicación anónima de mi trabajo original bajo CC BY-SA 4.0 tras su aceptación.",
+    "Geprüft. Keine Namen, Kontakte, persönlichen Berichte, medizinischen Ratschläge oder Patientendaten. Ich erlaube die Speicherung zur Prüfung und anonyme Veröffentlichung meines eigenen Werks unter CC BY-SA 4.0 nach Annahme.",
+    "我已核实内容，不含姓名、联系方式、个人经历、医疗建议或患者数据。我同意保存内容供审阅，并在通过后以 CC BY-SA 4.0 匿名发布我的原创作品。",
+    "मैंने जाँचा है। कोई नाम, संपर्क, निजी कहानी, चिकित्सा सलाह या रोगी डेटा नहीं है। समीक्षा हेतु संग्रह और स्वीकृति के बाद मेरी मौलिक रचना के CC BY-SA 4.0 के तहत अनाम प्रकाशन की अनुमति है।"
+  ],
+  "Stored until you withdraw or maintainers delete it. Withdrawal cannot revoke a license already granted. Keep your receipt private.": [
+    "Se conserva hasta retirada o eliminación por el equipo. La retirada no revoca licencias concedidas. Guarda el recibo en privado.",
+    "Speicherung bis zum Rückzug oder zur Löschung. Vergebene Lizenzen bleiben bestehen. Beleg geheim halten.",
+    "保留至撤回或团队删除。撤回不会撤销已授予的许可。请妥善保管私人回执。",
+    "वापसी या टीम द्वारा हटाने तक संग्रह होगा। वापसी से दिया लाइसेंस रद्द नहीं होता। रसीद निजी रखें।"
+  ],
+  "Optional · Open peer review": [
+    "Opcional · Revisión abierta",
+    "Optional · Offene Prüfung",
+    "可选 · 公开审阅",
+    "वैकल्पिक · सार्वजनिक समीक्षा"
+  ],
+  "To make the text public after moderation and before acceptance, sign in before drafting. Otherwise review remains private.": [
+    "Para publicar tras moderación y antes de aceptación inicia sesión antes de escribir. Si no, la revisión será privada.",
+    "Für Veröffentlichung nach Moderation vor der Annahme zuerst anmelden. Sonst bleibt die Prüfung privat.",
+    "如需在审核后、正式通过前公开，请先登录再撰写。否则审阅不公开。",
+    "स्वीकृति से पहले मॉडरेशन के बाद प्रकाशन के लिए लिखने से पहले लॉग इन करें। अन्यथा समीक्षा निजी रहेगी।"
+  ],
+  "Sign in before drafting": [
+    "Iniciar sesión antes de escribir",
+    "Vor dem Schreiben anmelden",
+    "撰写前登录",
+    "लिखने से पहले लॉग इन करें"
+  ],
+  "I consent to publication of this draft, source and limitations under a pseudonym for public review.": [
+    "Autorizo publicar el borrador, fuente y límites con seudónimo para revisión pública.",
+    "Ich erlaube die Veröffentlichung von Entwurf, Quelle und Grenzen unter Pseudonym zur offenen Prüfung.",
+    "我同意以化名公开草稿、来源和局限供审阅。",
+    "मैं छद्म नाम से मसौदा, स्रोत और सीमाएँ सार्वजनिक समीक्षा हेतु प्रकाशित करने की सहमति देता हूँ।"
+  ],
+  "Send for review": [
+    "Enviar a revisión",
+    "Einreichen",
+    "提交审阅",
+    "समीक्षा हेतु भेजें"
+  ],
+  "Copy private receipt": [
+    "Copiar recibo privado",
+    "Privaten Beleg kopieren",
+    "复制私人回执",
+    "निजी रसीद कॉपी करें"
+  ],
+  "Withdraw from inbox": [
+    "Retirar del buzón",
+    "Zurückziehen",
+    "从收件箱撤回",
+    "इनबॉक्स से वापस लें"
+  ],
+  "New contribution": [
+    "Nuevo aporte",
+    "Neuer Beitrag",
+    "新贡献",
+    "नया योगदान"
+  ],
+  "Track or withdraw a submission": [
+    "Seguir o retirar",
+    "Verfolgen oder zurückziehen",
+    "跟踪或撤回",
+    "स्थिति देखें या वापस लें"
+  ],
+  "Check receipt": [
+    "Consultar recibo",
+    "Beleg prüfen",
+    "查询回执",
+    "रसीद जाँचें"
+  ],
+  "required": [
+    "obligatorio",
+    "erforderlich",
+    "必填",
+    "अनिवार्य"
+  ],
+  "optional": [
+    "opcional",
+    "optional",
+    "可选",
+    "वैकल्पिक"
+  ],
+  "Accepted by project": [
+    "Aceptado por el proyecto",
+    "Vom Projekt angenommen",
+    "项目已通过",
+    "परियोजना ने स्वीकारा"
+  ],
+  "Received for review": [
+    "Recibido",
+    "Eingegangen",
+    "已接收",
+    "प्राप्त"
+  ],
+  "Under review": [
+    "En revisión",
+    "In Prüfung",
+    "审阅中",
+    "समीक्षाधीन"
+  ],
+  "Revision requested": [
+    "Revisión solicitada",
+    "Überarbeitung nötig",
+    "需要修改",
+    "संशोधन चाहिए"
+  ],
+  "Reviewed": [
+    "Revisado",
+    "Geprüft",
+    "已审阅",
+    "समीक्षित"
+  ],
+  "Declined": [
+    "Rechazado",
+    "Abgelehnt",
+    "未通过",
+    "अस्वीकृत"
+  ],
+  "Save this code to check or withdraw your submission. Receipt does not imply scientific approval.": [
+    "Conserva este código privado para consultar o retirar el envío. El recibo no implica aprobación científica.",
+    "Privaten Code für Status und Rückzug aufbewahren. Empfang bedeutet keine wissenschaftliche Bestätigung.",
+    "请保存私人查询码以跟踪或撤回。回执不表示科学认可。",
+    "स्थिति या वापसी के लिए निजी कोड रखें। रसीद वैज्ञानिक मान्यता नहीं है।"
+  ],
+  "Start": [
+    "Empezar",
+    "Start",
+    "开始",
+    "शुरू"
+  ],
+  "Drafts": [
+    "Borradores",
+    "Entwürfe",
+    "草稿",
+    "मसौदे"
+  ],
+  "Tracking": [
+    "Seguimiento",
+    "Verfolgung",
+    "跟踪",
+    "स्थिति"
+  ],
+  "Everyone": [
+    "Para todos",
+    "Für alle",
+    "大众",
+    "सभी"
+  ],
+  "Science": [
+    "Ciencia",
+    "Forschung",
+    "科学",
+    "विज्ञान"
+  ],
+  "Development": [
+    "Desarrollo",
+    "Entwicklung",
+    "开发",
+    "विकास"
+  ],
+  "Organizations": [
+    "Organizaciones",
+    "Organisationen",
+    "机构",
+    "संस्थाएँ"
+  ],
+  "Community": [
+    "Comunidad",
+    "Gemeinschaft",
+    "社区",
+    "समुदाय"
+  ],
+  "Reviewer": [
+    "Revisor",
+    "Gutachter",
+    "审阅人",
+    "समीक्षक"
+  ],
+  "Maintainer": [
+    "Responsable",
+    "Verantwortliche",
+    "负责人",
+    "जिम्मेदार"
+  ],
+  "Approve": [
+    "Aprobar",
+    "Annehmen",
+    "通过",
+    "स्वीकार"
+  ],
+  "Reject": [
+    "Rechazar",
+    "Ablehnen",
+    "拒绝",
+    "अस्वीकार"
+  ],
+  "Owner": [
+    "Propietario",
+    "Inhaber",
+    "所有者",
+    "स्वामी"
+  ],
+  "Comment": [
+    "Comentar",
+    "Kommentieren",
+    "评论",
+    "टिप्पणी"
+  ],
+  "Pending": [
+    "Pendiente",
+    "Ausstehend",
+    "待处理",
+    "लंबित"
+  ],
+  "Received": [
+    "Recibido",
+    "Erhalten",
+    "已接收",
+    "प्राप्त"
+  ],
+  "Yes": [
+    "Sí",
+    "Ja",
+    "是",
+    "हाँ"
+  ],
+  "No": [
+    "No",
+    "Nein",
+    "否",
+    "नहीं"
+  ],
+  "Expired": [
+    "Caducado",
+    "Abgelaufen",
+    "已过期",
+    "समाप्त"
+  ],
+  "Stopped": [
+    "Detenido",
+    "Gestoppt",
+    "已停止",
+    "रुका"
+  ],
+  "Active": [
+    "Activo",
+    "Aktiv",
+    "活跃",
+    "सक्रिय"
+  ],
+  "Editing": [
+    "Edición",
+    "Bearbeitung",
+    "编辑",
+    "संपादन"
+  ],
+  "Open for review": [
+    "En revisión",
+    "Zur Prüfung offen",
+    "审阅中",
+    "समीक्षा खुली है"
+  ],
+  "Scientific reviewer": [
+    "Revisor científico",
+    "Fachgutachter",
+    "科学审阅人",
+    "वैज्ञानिक समीक्षक"
+  ],
+  "Scientific opinion needed": [
+    "Se necesita evaluación científica",
+    "Fachgutachten benötigt",
+    "需科学评议",
+    "वैज्ञानिक राय चाहिए"
+  ],
+  "Independent arbitration needed": [
+    "Arbitraje independiente necesario",
+    "Unabhängige Klärung erforderlich",
+    "需要独立仲裁",
+    "स्वतंत्र मध्यस्थता चाहिए"
+  ],
+  "Final decision needed": [
+    "Decisión pendiente",
+    "Entscheidung ausstehend",
+    "等待最终决定",
+    "अंतिम निर्णय बाकी"
+  ],
+  "AI & exercises": [
+    "IA y ejercicios",
+    "KI und Übungen",
+    "AI 和练习",
+    "AI और अभ्यास"
+  ],
+  "Papers to screen": [
+    "Artículos por revisar",
+    "Artikel sichten",
+    "筛选文章",
+    "लेखों की जाँच"
+  ],
+  "One mission": [
+    "Una tarea",
+    "Eine Aufgabe",
+    "单次任务",
+    "एक कार्य"
+  ],
+  "Spare quota": [
+    "Cuota libre",
+    "Freies Kontingent",
+    "剩余额度",
+    "शेष कोटा"
+  ],
+  "Idle computer": [
+    "Equipo inactivo",
+    "Inaktiver Rechner",
+    "空闲电脑",
+    "निष्क्रिय कंप्यूटर"
+  ],
+  "Web agent": [
+    "Agente web",
+    "Web-Agent",
+    "网络智能体",
+    "वेब एजेंट"
+  ],
+  "Propose a mission": [
+    "Proponer una tarea",
+    "Aufgabe vorschlagen",
+    "建议任务",
+    "कार्य सुझाएँ"
+  ],
+  "Appraise a paper": [
+    "Evaluar un artículo",
+    "Artikel bewerten",
+    "评估文章",
+    "लेख का आकलन"
+  ],
+  "Build the community": [
+    "Crear comunidad",
+    "Gemeinschaft aufbauen",
+    "建设社区",
+    "समुदाय बनाना"
+  ],
+  "Form a scientific board": [
+    "Formar comité científico",
+    "Fachbeirat gründen",
+    "组建科学委员会",
+    "वैज्ञानिक समिति"
+  ],
+  "Choose research questions": [
+    "Elegir preguntas",
+    "Fragen auswählen",
+    "选择研究问题",
+    "शोध प्रश्न चुनना"
+  ],
+  "Reproduce findings": [
+    "Reproducir resultados",
+    "Befunde reproduzieren",
+    "复现结果",
+    "नतीजे दोहराना"
+  ],
+  "Investigate new findings": [
+    "Investigar hallazgos",
+    "Neue Befunde untersuchen",
+    "调查新发现",
+    "नए निष्कर्ष जाँचना"
+  ],
+  "Independent validation": [
+    "Validación independiente",
+    "Unabhängige Prüfung",
+    "独立验证",
+    "स्वतंत्र सत्यापन"
+  ],
+  "Clinical studies": [
+    "Estudios clínicos",
+    "Klinische Studien",
+    "临床研究",
+    "नैदानिक अध्ययन"
+  ],
+  "Patient benefit": [
+    "Beneficio para pacientes",
+    "Patientennutzen",
+    "患者获益",
+    "रोगी लाभ"
+  ],
+  "Long-term recovery": [
+    "Recuperación duradera",
+    "Langzeitverlauf",
+    "长期康复",
+    "दीर्घकालीन स्वास्थ्य"
+  ],
+  "Sign in before open review, or uncheck public review. Save your text first.": [
+    "Inicia sesión o desactiva revisión pública. Copia antes el texto.",
+    "Anmelden oder öffentliche Prüfung abwählen. Text vorher sichern.",
+    "请登录或取消公开审阅。登录前请复制文本。",
+    "लॉग इन करें या सार्वजनिक समीक्षा हटाएँ। पहले पाठ सहेजें।"
+  ],
+  "Receipt not found.": [
+    "Recibo no encontrado",
+    "Beleg nicht gefunden",
+    "未找到回执",
+    "रसीद नहीं मिली"
+  ],
+  "Check lengths and remove contact or sensitive details.": [
+    "Revisa longitud y datos privados.",
+    "Länge und private Angaben prüfen.",
+    "检查长度及隐私信息。",
+    "लंबाई और निजी विवरण जाँचें।"
+  ],
+  "Supply a public https link.": [
+    "Indica una fuente HTTPS pública.",
+    "Öffentliche HTTPS-Quelle angeben.",
+    "请提供公开 HTTPS 来源。",
+    "सार्वजनिक HTTPS स्रोत दें।"
+  ],
+  "Inbox limit reached. Try tomorrow.": [
+    "Buzón lleno. Inténtalo más tarde.",
+    "Postfach voll. Später versuchen.",
+    "已达到提交上限，请稍后重试。",
+    "सीमा पूरी। बाद में प्रयास करें।"
+  ],
+  "No confirmation. Keep your text and retry.": [
+    "Sin confirmación. Guarda tu texto.",
+    "Keine Bestätigung. Text sichern.",
+    "未确认，请保存内容。",
+    "पुष्टि नहीं हुई। पाठ सहेजें।"
+  ],
+  "Copied": [
+    "Copiado",
+    "Kopiert",
+    "已复制",
+    "कॉपी हुआ"
+  ],
+  "Copy the code above manually.": [
+    "Copia el código manualmente.",
+    "Code manuell kopieren.",
+    "请手动复制代码。",
+    "कोड स्वयं कॉपी करें।"
+  ],
+  "Delete this submission from the private inbox?": [
+    "¿Retirar y borrar este aporte del buzón privado?",
+    "Beitrag aus privatem Postfach löschen?",
+    "是否从私人收件箱删除此提交？",
+    "निजी इनबॉक्स से योगदान हटाएँ?"
+  ],
+  "Withdrawn.": [
+    "Retirado",
+    "Zurückgezogen",
+    "已撤回",
+    "वापस लिया"
+  ]
+}
+function translate6(a,b){
+ if(loc6==='fr')return b
+ if(loc6==='en')return a
+ if(Array.isArray(a))return a.map((v,i)=>translate6(v,b?.[i]))
+ if(a==='en')return loc6
+ if(a==='en-GB')return loc6==='zh'?'zh-CN':loc6
+ return Object.hasOwn(words6,a)?words6[a][lang6()-2]:a
+}
+const select6=()=>`<select class="language6" aria-label="Language" onchange="switch6(this.value)">${Object.entries(locales6).map(([v,n])=>`<option value="${v}" ${v===loc6?'selected':''}>${n}</option>`).join('')}</select>`
+const fields6=()=>[
+ tr6('Obstacle','Obstacle','Obstáculo','Hürde','障碍','बाधा'),
+ tr6('Who to involve','Personnes à mobiliser','A quién movilizar','Beteiligte','参与人员','जरूरी लोग'),
+ tr6('Preparation tasks','Tâches de préparation','Tareas preparatorias','Vorbereitung','准备任务','तैयारी के कार्य'),
+ tr6('Proceed when','Critère de passage','Para avanzar','Voraussetzung','通过条件','आगे बढ़ने की शर्त'),
+ tr6('If blocked','Si le critère n’est pas rempli','Si hay un bloqueo','Bei Hindernissen','未满足时','रुकावट आने पर'),
+ tr6('Evidence required','Preuve attendue','Falta evidencia','Nachweis ausstehend','等待证据','साक्ष्य चाहिए')]
+const titles6=()=>[
+tr6('Map the evidence','Établir le socle commun','Reunir la evidencia','Evidenz erfassen','整合证据','साक्ष्य जुटाएँ'),
+tr6('Choose a patient priority','Choisir une priorité pour les patients','Elegir una prioridad','Patientenpriorität wählen','确定患者优先事项','रोगी की प्राथमिकता चुनें'),
+tr6('Reproduce the finding','Reproduire le résultat','Reproducir el hallazgo','Ergebnis reproduzieren','复现结果','नतीजा दोहराएँ'),
+tr6('Obtain a centre decision','Obtenir une décision d’un centre expert','Decisión del centro','Entscheidung eines Zentrums','专科中心决策','विशेषज्ञ केंद्र का फैसला'),
+tr6('Preclinical assessment','Évaluation préclinique','Evaluación preclínica','Präklinische Prüfung','临床前评估','पूर्व-नैदानिक जाँच'),
+tr6('Secure a sponsor','Trouver un promoteur','Conseguir promotor','Sponsor finden','确定申办方','प्रायोजक खोजें'),
+tr6('Clinical trials','Essais cliniques','Ensayos clínicos','Klinische Studien','临床试验','नैदानिक परीक्षण'),
+tr6('Verify access','Vérifier l’accès','Comprobar el acceso','Zugang prüfen','核实可及性','पहुँच जाँचें'),
+tr6('Long-term follow-up','Suivi à long terme','Seguimiento a largo plazo','Langzeitbeobachtung','长期随访','दीर्घकालीन निगरानी')]
+const tasks6={
+  "en": [
+    [
+      "Missing outcomes, overlapping cohorts and pooled cancers can distort results.",
+      "Medical librarian, two independent readers, biostatistician and institutional privacy lead.",
+      "Link reports to trials and flag overlapping cohorts. Provide identifiers, dates and reasons for exclusions.",
+      "Compare registered and reported rEECur outcomes. List missing data, custodians and access conditions.",
+      "Two readers reconcile extractions. Record the source, denominator, follow-up and usage rights per outcome or explicitly accept limitations.",
+      "If critical data are missing, seek institutional access or narrow the question. Never upload individual records."
+    ],
+    [
+      "The question may be answered already or have no bearing on care.",
+      "Ewing relapse specialist, patient advocate, methodologist and radiologist for imaging questions.",
+      "Compare the rEECur question with guidance and ongoing trials. Cite prior answers and gaps.",
+      "Draft one page covering population, comparator, expected benefit, time frame and decisions for three possible outcomes.",
+      "A clinician and patient advocate document relevance. A scientific lead accepts responsibility and specifies what would change a decision.",
+      "If nothing would change, publish the synthesis and choose a different problem."
+    ],
+    [
+      "Several agents may repeat the same error.",
+      "Two independent analysts, external statistician and independent sarcoma specialist.",
+      "Test UC-09 on two reports of the same trial. Document errors and disagreements with precise sources.",
+      "Describe how to reproduce a published estimate. Look for conflicting findings and record assumptions and limitations.",
+      "Independent reproduction meets a predefined tolerance. Report discrepancies, missing data and sensitivity to assumptions.",
+      "Suspend conclusions and request external arbitration for unresolved material conflicts."
+    ],
+    [
+      "A promising result may have no institutional lead.",
+      "Specialist investigator, independent scientific board, families and clinical research lead.",
+      "Compile a handoff with sources, negative findings, uncertainty, usage limits and decision requested.",
+      "List skills and resources needed, proposed roles and review date. Do not imply a partnership.",
+      "A centre agrees to the scope, names a lead and documents its decision. A literature project may end with a public synthesis.",
+      "Without a lead or testable hypothesis do not announce a therapeutic programme."
+    ],
+    [
+      "A laboratory effect may be unreliable, unsafe or fail to translate.",
+      "Institutional lab, pharmacologist, toxicologist, independent replication team and ethics body.",
+      "List positive and negative public studies for the selected lead. Separate preclinical and human evidence.",
+      "Prepare a register of safety, feasibility and translation concerns for experts.",
+      "An institutional report addresses reproducibility, limitations and safety. Experts justify any move toward a trial application.",
+      "Stop and document failed replication or unjustifiable risks."
+    ],
+    [
+      "Funding, sponsorship or realistic recruitment may be lacking.",
+      "Academic or industry sponsor, specialist network, rare disease expert, funder, authorities and ethics committee.",
+      "Map sites using public registries. Outline low and high recruitment estimates with assumptions. No patient contact.",
+      "List responsibilities, funding, manufacturing, protections for minors and necessary approvals to confirm.",
+      "Sponsor confirms budget, supply, centres and feasibility. Registration and all required permissions precede enrolment.",
+      "Revise the protocol or network if recruitment is unrealistic. No recruitment on this platform."
+    ],
+    [
+      "Tumour shrinkage can coexist with poor survival or severe toxicity.",
+      "Investigators, biostatistician, patient advocates and independent oversight as specified by protocol.",
+      "Compare registered endpoints with patient priorities. Separate response, recurrence, survival, toxicity and quality of life.",
+      "Identify stopping rules, planned analyses and publication of negative findings in public protocols.",
+      "Qualified teams assess each phase against the protocol. Evidence must support meaningful clinical benefit relative to harms before seeking access.",
+      "Safety or futility signals trigger protocol review or stopping. No public votes on care."
+    ],
+    [
+      "Authorisation alone does not ensure coverage or access.",
+      "Regulators, assessment bodies, payers, hospital pharmacies and patient groups.",
+      "For one country document approval, benefit assessment, funding and availability with official sources.",
+      "Map geographic, financial and organisational barriers and propose a measure for each.",
+      "Verify official decisions and actual availability with centres for each indication and territory.",
+      "Report restrictions. Do not claim availability until verified."
+    ],
+    [
+      "Incomplete follow-up can hide late relapse and long-term harm.",
+      "Survivorship teams, epidemiologists, authorised registries and patient groups.",
+      "Specify an aggregate follow-up table with time points, denominators, losses, recurrence, survival, harms and quality of life.",
+      "Compare short and long reports from the same cohort. Document changes and unresolved questions.",
+      "Independent teams assess long-term outcomes, uncertainty and follow-up losses. Reassess on each update.",
+      "Extend observation if needed. Never infer an individual cure from a group average."
+    ]
+  ],
+  "fr": [
+    [
+      "Les articles peuvent omettre des résultats, décrire les mêmes patients ou mélanger plusieurs maladies.",
+      "Documentaliste médical, deux lecteurs indépendants, biostatisticien et délégué à la protection des données de l’institut.",
+      "Relier les articles à leur essai et distinguer les cohortes qui se chevauchent. Livrer un tableau avec identifiants, dates et motifs d’exclusion.",
+      "Comparer pour rEECur les critères du registre aux résultats publiés. Lister données manquantes, détenteurs et conditions d’accès.",
+      "Deux lecteurs ont réconcilié les extractions. Pour chaque critère retenu, la source, le dénominateur, le suivi et les droits d’usage sont documentés ou une limite est explicitement acceptée.",
+      "Si une donnée indispensable manque, demander un accès institutionnel ou réduire la question. Aucune donnée individuelle sur le site."
+    ],
+    [
+      "Une réponse peut déjà exister ou ne rien changer pour les familles.",
+      "Oncologue spécialiste des rechutes d’Ewing, représentant de patients, méthodologiste et radiologue si la question porte sur l’imagerie.",
+      "Comparer la question rEECur aux recommandations récentes et aux essais en cours. Citer les réponses existantes et la lacune restante.",
+      "Préparer une fiche d’une page avec population, comparaison, bénéfice attendu, délai et décision prévue selon trois résultats possibles.",
+      "Un spécialiste et un représentant de patients confirment par écrit l’utilité de la question. Un responsable scientifique accepte de la porter et précise ce qui changerait la décision.",
+      "Si la réponse existe ou si aucune décision ne changerait, publier la synthèse et choisir un autre problème."
+    ],
+    [
+      "Plusieurs agents peuvent reproduire la même erreur de source, de calcul ou d’interprétation.",
+      "Deux analystes indépendants, statisticien externe et expert du sarcome sans conflit d’intérêts.",
+      "Tester la grille UC-09 sur deux articles du même essai. Rendre un relevé des erreurs et des divergences, sources précises à l’appui.",
+      "Décrire comment reproduire une estimation publiée et rechercher un résultat contradictoire. Documenter les hypothèses et les limites.",
+      "Une équipe indépendante reproduit le résultat dans la tolérance définie à l’avance. Les écarts, les données manquantes et l’effet des hypothèses alternatives sont publiés.",
+      "Si une contradiction importante persiste, suspendre la conclusion et demander un arbitrage externe."
+    ],
+    [
+      "Un résultat intéressant peut ne déboucher sur aucune décision institutionnelle.",
+      "Investigateur d’un centre expert, comité scientifique indépendant, représentants des familles et responsable de la recherche clinique.",
+      "Assembler un dossier de transfert avec sources, résultats négatifs, incertitudes, limites d’usage et décision demandée au centre.",
+      "Cartographier les compétences et ressources manquantes. Proposer un responsable par fonction et une date de réexamen, sans annoncer de partenariat.",
+      "Un centre accepte le périmètre, identifie un responsable et motive par écrit la suite retenue. Un travail documentaire peut se terminer par une synthèse publique.",
+      "En l’absence d’un porteur ou d’une hypothèse testable, ne pas annoncer de programme thérapeutique."
+    ],
+    [
+      "Un effet observé en laboratoire peut ne pas être reproductible, transposable ou suffisamment sûr.",
+      "Laboratoire institutionnel, pharmacologue, toxicologue, équipe indépendante de réplication et comité éthique compétent.",
+      "Recenser les études publiques positives et négatives sur la piste retenue. Distinguer preuves précliniques et observations chez l’humain.",
+      "Préparer un registre des incertitudes de sécurité, de faisabilité et de transposition à soumettre aux experts.",
+      "Un rapport institutionnel documente la reproductibilité, les limites et les données de sécurité. Les experts justifient la préparation éventuelle d’un dossier d’essai.",
+      "Si la réplication échoue ou si le risque paraît injustifié, interrompre cette piste et documenter le résultat."
+    ],
+    [
+      "Un essai peut échouer faute de promoteur, de financement, de centres ou de patients éligibles.",
+      "Promoteur académique ou industriel, réseau de centres experts, spécialiste des maladies rares, financeur, autorités et comité d’éthique.",
+      "Cartographier les centres à partir des registres publics et estimer la faisabilité du recrutement avec hypothèses basse et haute. Ne contacter aucun patient.",
+      "Préparer une liste des responsabilités, financements, exigences de fabrication, protections des mineurs et autorisations à confirmer.",
+      "Le promoteur confirme budget, approvisionnement, centres et faisabilité. Le protocole est enregistré et les autorisations requises sont obtenues avant inclusion.",
+      "En cas de recrutement irréaliste, revoir le protocole ou élargir le réseau. Aucun recrutement par la plateforme."
+    ],
+    [
+      "Une tumeur peut diminuer sans gain durable de survie ou avec une toxicité excessive.",
+      "Investigateurs, biostatisticien, représentants de patients et instance indépendante de surveillance selon le protocole.",
+      "Comparer les critères publics des essais avec les priorités des familles. Séparer réponse tumorale, rechute, survie, toxicité et qualité de vie.",
+      "Relever dans les protocoles publics les règles d’arrêt, les analyses prévues et les modalités de publication des résultats négatifs.",
+      "À chaque phase, l’équipe habilitée examine sécurité et résultats selon le protocole. Pour envisager l’accès, les données doivent étayer un bénéfice clinique pertinent au regard des risques.",
+      "Signaux de sécurité ou futilité déclenchent la procédure de réexamen ou d’arrêt du protocole. Aucun vote public sur les soins."
+    ],
+    [
+      "Une autorisation ne garantit ni remboursement, ni disponibilité, ni accès équitable.",
+      "Autorités compétentes, organismes d’évaluation, payeurs, pharmacies hospitalières et associations de patients.",
+      "Distinguer pour un pays donné autorisation, évaluation du bénéfice, financement et disponibilité. Sourcer chaque statut auprès des organismes compétents.",
+      "Recenser les obstacles géographiques, financiers et organisationnels à l’accès et proposer un indicateur pour chacun.",
+      "Pour le territoire et l’indication visés, les décisions officielles et les conditions réelles d’accès sont vérifiées avec les centres.",
+      "Signaler toute restriction. Ne pas annoncer un traitement disponible tant que l’accès effectif reste incertain."
+    ],
+    [
+      "Un suivi court ou incomplet peut masquer des rechutes tardives ou des séquelles.",
+      "Oncologues de suivi, épidémiologistes, registres autorisés et associations de patients et anciens patients.",
+      "Définir un tableau de suivi agrégé avec horizons, effectifs suivis, perdus de vue, rechutes, survie, séquelles et qualité de vie.",
+      "Comparer les suivis courts et longs d’une même cohorte. Décrire ce qui change et ce qui reste impossible à conclure.",
+      "Des résultats à long terme avec incertitudes et pertes de suivi sont évalués par des équipes indépendantes. Les conclusions sont révisées à chaque mise à jour.",
+      "Si le suivi est insuffisant, prolonger l’observation. Ne jamais déduire une guérison individuelle d’une moyenne de groupe."
+    ]
+  ],
+  "es": [
+    [
+      "Faltan datos o se cuentan pacientes dos veces.",
+      "Documentalista, dos lectores independientes, bioestadístico y responsable de privacidad.",
+      "Vincular artículos y ensayos. Anotar cohortes solapadas, identificadores, fechas y exclusiones justificadas.",
+      "Comparar el registro de rEECur con las publicaciones. Anotar datos ausentes, responsables y condiciones de acceso.",
+      "Dos lectores concilian las extracciones y documentan fuente, denominador, seguimiento, derechos de uso y limitaciones.",
+      "Pedir acceso institucional o acotar la pregunta. Nunca subir datos individuales."
+    ],
+    [
+      "La respuesta podría conocerse o no cambiar ninguna decisión.",
+      "Oncólogo experto en recaídas, representante de pacientes, metodólogo y radiólogo si procede.",
+      "Contrastar la pregunta de rEECur con guías y ensayos activos. Citar respuestas y lagunas.",
+      "Redactar una página con población, comparación, beneficio, plazo y decisiones para tres desenlaces posibles.",
+      "Un clínico y un representante de pacientes confirman por escrito la utilidad. Un investigador asume la responsabilidad y define qué decisión cambiaría.",
+      "Si nada cambiaría, publicar la síntesis y reformular la pregunta."
+    ],
+    [
+      "Varios agentes pueden repetir el mismo error.",
+      "Dos analistas independientes, estadístico externo y especialista en sarcomas sin conflictos.",
+      "Probar UC-09 en dos artículos del mismo ensayo. Documentar errores y discrepancias con referencias exactas.",
+      "Explicar cómo reproducir una estimación y buscar resultados contradictorios. Indicar supuestos y límites.",
+      "Un equipo independiente reproduce el resultado dentro del margen acordado. Se publican diferencias, datos ausentes y análisis de sensibilidad.",
+      "Suspender las conclusiones y solicitar arbitraje externo si persiste una discrepancia importante."
+    ],
+    [
+      "Falta una institución responsable.",
+      "Investigador de un centro experto, comité independiente, familias y responsable de investigación clínica.",
+      "Preparar el expediente con fuentes, resultados negativos, incertidumbres, límites de uso y decisión solicitada.",
+      "Identificar competencias, recursos y funciones necesarios y una fecha de revisión. No dar por hecho ninguna colaboración.",
+      "Un centro acepta el alcance, nombra responsable y justifica la decisión por escrito. Una síntesis puede ser el resultado final.",
+      "Sin responsable ni hipótesis comprobable, no anunciar un programa terapéutico."
+    ],
+    [
+      "Un efecto de laboratorio puede no reproducirse o ser inseguro.",
+      "Laboratorio institucional, farmacólogo, toxicólogo, equipo independiente y comité ético.",
+      "Inventariar trabajos favorables y negativos sobre la hipótesis. Separar estudios preclínicos y humanos.",
+      "Preparar para expertos una lista de dudas sobre seguridad, viabilidad y aplicación clínica.",
+      "Un informe institucional evalúa reproducibilidad, límites y seguridad. Expertos justifican la preparación de una solicitud de ensayo.",
+      "Detener y documentar si falla la réplica o el riesgo es injustificable."
+    ],
+    [
+      "Pueden faltar promotor, fondos, centros o participantes.",
+      "Promotor académico o industrial, red clínica, especialistas, financiador, autoridades y comité ético.",
+      "Localizar centros en registros públicos y estimar dos escenarios de reclutamiento con supuestos. No contactar con pacientes.",
+      "Enumerar obligaciones, financiación, fabricación, protección de menores y permisos por confirmar.",
+      "El promotor confirma presupuesto, suministro, centros y viabilidad. Registro y permisos antes de incluir participantes.",
+      "Revisar protocolo o red si el reclutamiento es inviable. No reclutar aquí."
+    ],
+    [
+      "Reducir el tumor puede no mejorar la supervivencia o causar toxicidad grave.",
+      "Investigadores, bioestadístico, representantes de pacientes y supervisión independiente según protocolo.",
+      "Contrastar criterios registrados con prioridades familiares. Distinguir respuesta, recaída, supervivencia, toxicidad y calidad de vida.",
+      "Identificar reglas de parada, análisis previstos y publicación de resultados negativos en protocolos públicos.",
+      "El equipo autorizado evalúa cada fase según protocolo. Para solicitar acceso, demostrar beneficio clínicamente relevante frente a riesgos.",
+      "Ante riesgos o inutilidad, aplicar las reglas de revisión o parada. Ninguna votación pública sobre cuidados."
+    ],
+    [
+      "La autorización no garantiza financiación ni acceso.",
+      "Reguladores, evaluadores, financiadores, farmacias hospitalarias y asociaciones.",
+      "Documentar autorización, evaluación, financiación y disponibilidad en un país con fuentes oficiales.",
+      "Identificar barreras geográficas, económicas y organizativas con un indicador para cada una.",
+      "Verificar decisiones oficiales y disponibilidad real con los centros para cada indicación y territorio.",
+      "Comunicar restricciones y evitar afirmar que existe acceso sin verificarlo."
+    ],
+    [
+      "Un seguimiento incompleto puede ocultar recaídas o secuelas tardías.",
+      "Equipos de seguimiento, epidemiólogos, registros autorizados y asociaciones.",
+      "Definir una tabla agregada con plazos, denominadores, pérdidas, recaídas, supervivencia, secuelas y calidad de vida.",
+      "Comparar seguimientos cortos y largos de una cohorte. Anotar cambios y dudas pendientes.",
+      "Evaluación independiente de resultados a largo plazo, incertidumbre y pérdidas. Revisar cada actualización.",
+      "Prolongar el seguimiento si es necesario. Una media grupal no demuestra una curación individual."
+    ]
+  ],
+  "de": [
+    [
+      "Fehlende Angaben und doppelt gezählte Patientengruppen verzerren Ergebnisse.",
+      "Medizinische Bibliothek, zwei unabhängige Leser, Biostatistik und Datenschutz.",
+      "Artikel mit Studien verknüpfen. Überschneidungen, Kennungen, Zeiträume und Ausschlussgründe erfassen.",
+      "Register und Publikationen von rEECur vergleichen. Fehlende Daten, Zuständigkeiten und Zugriff klären.",
+      "Zwei Leser gleichen Daten ab und dokumentieren Quelle, Nenner, Nachbeobachtung, Nutzungsrechte und Grenzen.",
+      "Institutionellen Zugang beantragen oder Frage eingrenzen. Keine Einzeldaten hochladen."
+    ],
+    [
+      "Die Antwort ist bekannt oder ändert keine Entscheidung.",
+      "Rezidivexperten, Patientenvertretung, Methodiker und bei Bedarf Radiologie.",
+      "Die rEECur-Frage mit Leitlinien und laufenden Studien abgleichen. Antworten und Lücken belegen.",
+      "Eine Seite zu Population, Vergleich, Nutzen, Zeitraum und Entscheidungen für drei mögliche Ergebnisse erstellen.",
+      "Facharzt und Patientenvertretung bestätigen den Nutzen schriftlich. Eine wissenschaftliche Leitung übernimmt und benennt die betroffene Entscheidung.",
+      "Ohne Konsequenz die Übersicht veröffentlichen und eine andere Frage wählen."
+    ],
+    [
+      "Mehrere Agenten können denselben Fehler machen.",
+      "Zwei unabhängige Analysten, externe Statistik und unabhängige Sarkomexpertise.",
+      "UC-09 an zwei Artikeln derselben Studie testen. Fehler und Abweichungen genau belegen.",
+      "Nachrechnung eines Schätzwerts beschreiben und Gegenbelege suchen. Annahmen und Grenzen dokumentieren.",
+      "Unabhängige Reproduktion innerhalb vorab definierter Toleranz. Abweichungen, fehlende Daten und Sensitivität offenlegen.",
+      "Bei wesentlichen Konflikten Schlussfolgerung aussetzen und externe Beurteilung einholen."
+    ],
+    [
+      "Es fehlt ein verantwortliches Zentrum.",
+      "Studienleitung, unabhängiger Fachbeirat, Familien und klinische Forschung.",
+      "Dossier mit Quellen, negativen Befunden, Unsicherheit, Nutzungsgrenzen und Entscheidungsfrage erstellen.",
+      "Kompetenzen, Ressourcen, Rollen und Prüftermin vorschlagen. Keine Partnerschaft voraussetzen.",
+      "Zentrum bestätigt Umfang, benennt Leitung und begründet die Entscheidung schriftlich. Eine Übersicht kann den Abschluss bilden.",
+      "Ohne Leitung und prüfbare Hypothese kein Therapieprogramm ankündigen."
+    ],
+    [
+      "Ein Laborbefund kann unzuverlässig oder klinisch nicht sicher sein.",
+      "Institutslabor, Pharmakologie, Toxikologie, unabhängiges Team und Ethikkommission.",
+      "Positive und negative Studien zum Ansatz auflisten. Präklinische und klinische Daten trennen.",
+      "Offene Fragen zu Sicherheit, Machbarkeit und Übertragbarkeit für Experten sammeln.",
+      "Institutioneller Bericht zu Reproduzierbarkeit, Grenzen und Sicherheit. Fachleute begründen die Vorbereitung eines Studienantrags.",
+      "Bei fehlender Replikation oder unvertretbarem Risiko stoppen und dokumentieren."
+    ],
+    [
+      "Sponsor, Geld, Zentren oder Teilnehmer könnten fehlen.",
+      "Sponsor aus Forschung oder Industrie, Kliniknetz, Geldgeber, Behörden und Ethikkommission.",
+      "Zentren in öffentlichen Registern suchen und zwei Rekrutierungsszenarien mit Annahmen schätzen. Kein Patientenkontakt.",
+      "Zuständigkeiten, Budget, Herstellung, Schutz Minderjähriger und Genehmigungen auflisten.",
+      "Sponsor bestätigt Budget, Versorgung, Zentren und Machbarkeit. Registrierung und Genehmigungen vor Einschluss.",
+      "Bei unrealistischer Rekrutierung Protokoll oder Netzwerk ändern. Keine Rekrutierung hier."
+    ],
+    [
+      "Ein kleinerer Tumor garantiert weder längeres Leben noch geringe Toxizität.",
+      "Prüfärzte, Biostatistik, Patientenvertretung und unabhängige Aufsicht gemäß Protokoll.",
+      "Endpunkte mit Familienprioritäten vergleichen. Ansprechen, Rückfall, Überleben, Toxizität und Lebensqualität unterscheiden.",
+      "Abbruchregeln, geplante Analysen und Veröffentlichung negativer Befunde in Protokollen suchen.",
+      "Fachteams prüfen jede Phase gemäß Protokoll. Ein klinisch relevanter Nutzen im Verhältnis zu Risiken muss belegt sein.",
+      "Bei Gefahr oder Aussichtslosigkeit Abbruchregeln anwenden. Keine öffentliche Abstimmung über Behandlungen."
+    ],
+    [
+      "Zulassung garantiert weder Erstattung noch Zugang.",
+      "Behörden, Bewertungsstellen, Kostenträger, Klinikapotheken und Patientenverbände.",
+      "Zulassung, Nutzenbewertung, Finanzierung und Verfügbarkeit eines Landes offiziell belegen.",
+      "Regionale, finanzielle und organisatorische Hürden mit je einer Messgröße erfassen.",
+      "Offizielle Entscheidungen und realen Zugang pro Gebiet und Indikation mit Zentren bestätigen.",
+      "Einschränkungen nennen. Verfügbarkeit erst nach Prüfung melden."
+    ],
+    [
+      "Eine kurze Nachbeobachtung kann Rückfälle und Spätfolgen übersehen.",
+      "Nachsorgeteams, Epidemiologie, zugelassene Register und Patientenverbände.",
+      "Aggregierte Tabelle für Zeitpunkte, Fallzahlen, Ausfälle, Rezidive, Überleben, Spätfolgen und Lebensqualität entwerfen.",
+      "Kurze und lange Beobachtung derselben Kohorte vergleichen. Änderungen und Grenzen angeben.",
+      "Unabhängige Bewertung langfristiger Ergebnisse, Unsicherheit und Ausfälle. Regelmäßige Neubewertung.",
+      "Beobachtung bei Bedarf verlängern. Gruppenmittel belegen keine individuelle Heilung."
+    ]
+  ],
+  "zh": [
+    [
+      "数据缺失或同一批患者被重复统计。",
+      "医学图书馆员、两名独立审阅人、生物统计师和机构数据保护专员。",
+      "将论文对应到试验，列明重叠队列、编号、日期及排除理由。",
+      "对照 rEECur 注册信息与发表结果，记录缺失数据、管理方和使用条件。",
+      "两名审阅人核对提取结果，注明来源、分母、随访、使用权限和局限。",
+      "通过机构申请数据或缩小问题范围。严禁上传个人数据。"
+    ],
+    [
+      "已有答案，或答案不会改变任何决定。",
+      "尤文肉瘤复发专科医生、患者代表、方法学专家，必要时请放射科医生参与。",
+      "对照指南和在研试验，列出 rEECur 问题已有的答案和证据空白。",
+      "用一页说明人群、对照、预期获益、时间范围及三种结果对应的决策。",
+      "医生与患者代表书面确认价值，科研负责人明确哪些决策会改变。",
+      "若不会改变决策，发表综述并另选问题。"
+    ],
+    [
+      "多个智能体可能重复同一错误。",
+      "两名独立分析人员、外部统计师和无利益冲突的肉瘤专家。",
+      "用同一试验的两篇论文测试 UC-09，逐项注明差异、错误和来源。",
+      "说明如何复核已发表的估计值，查找反面证据并记录假设和局限。",
+      "独立团队在预设误差内复现结果，公开差异、缺失数据和敏感性分析。",
+      "重大分歧未解决时暂停下结论，申请外部评议。"
+    ],
+    [
+      "没有机构负责后续研究。",
+      "专科中心研究者、独立科学委员会、患者家庭及临床研究负责人。",
+      "整理移交材料，包括来源、阴性结果、不确定性、使用限制和待决事项。",
+      "列出所需能力、资源、职责和复核日期。不得假定合作已成立。",
+      "中心确认范围，指定负责人并书面说明决策。文献综述可以是最终成果。",
+      "若无负责人或可检验假设，不宣称已启动治疗项目。"
+    ],
+    [
+      "实验室结果可能无法重复或无法安全用于人体。",
+      "机构实验室、药理学家、毒理学家、独立复核团队和伦理委员会。",
+      "列举相关正反研究，区分临床前和人体证据。",
+      "为专家整理安全性、可行性及临床转化方面的问题清单。",
+      "机构报告说明重复性、局限和安全性，专家论证是否准备试验申请。",
+      "若无法复现或风险不可接受，停止并记录。"
+    ],
+    [
+      "申办方、资金、中心或可入组人数可能不足。",
+      "学术或产业申办方、专科中心网络、资助方、监管及伦理机构。",
+      "用公共注册库列出中心，并说明招募人数的高低估计和假设。不得联系患者。",
+      "列出职责、经费、生产要求、未成年人保护及审批事项。",
+      "申办方确认预算、供应、中心和可行性。入组前完成注册和必要审批。",
+      "调整方案或扩大网络。不得在本站招募患者。"
+    ],
+    [
+      "肿瘤缩小未必延长寿命，还可能伴随严重毒性。",
+      "研究者、生物统计师、患者代表和方案规定的独立监督方。",
+      "对照家庭优先事项，区分肿瘤反应、复发、生存、毒性和生活质量。",
+      "查阅公开方案，提取停止规则、分析计划和阴性结果发表方式。",
+      "专业团队按方案审查各阶段。申请使用前须有与风险相称的临床获益证据。",
+      "出现安全或无效信号时按方案复核或停止。公众不对治疗投票。"
+    ],
+    [
+      "获批并不保证报销和实际可及性。",
+      "监管机构、评估机构、支付方、医院药房和患者组织。",
+      "引用官方资料，区分一个国家的批准、获益评估、支付和实际供应。",
+      "列出地域、经济和组织障碍，各提出一项指标。",
+      "按地区和适应证与中心核实官方决定及实际可及性。",
+      "说明限制，未经核实不得声称可获得治疗。"
+    ],
+    [
+      "随访不足可能遗漏晚期复发或后遗症。",
+      "随访团队、流行病学家、获授权的登记机构及患者组织。",
+      "设计汇总表，记录时间、人数、失访、复发、生存、后遗症和生活质量。",
+      "对比同一队列的短期和长期报告，注明变化和未解决的问题。",
+      "独立团队评估长期结果、不确定性及失访。每次更新重新评估。",
+      "必要时延长随访。群体平均值不能证明个人治愈。"
+    ]
+  ],
+  "hi": [
+    [
+      "अधूरे आँकड़े या एक ही समूह की दोहरी गिनती।",
+      "चिकित्सा पुस्तकालय विशेषज्ञ, दो स्वतंत्र पाठक, जैवसांख्यिकी और गोपनीयता विशेषज्ञ।",
+      "लेखों को परीक्षणों से जोड़ें। साझा समूह, पहचान संख्या, तारीख और हटाने के कारण लिखें।",
+      "rEECur रजिस्टर और प्रकाशनों की तुलना करें। गुम आँकड़े, संरक्षक और पहुँच की शर्तें लिखें।",
+      "दो पाठक स्रोत, कुल संख्या, अनुवर्ती अवधि, अधिकार और सीमाओं का मिलान करें।",
+      "संस्था से अनुमति लें या सवाल सीमित करें। निजी आँकड़े न डालें।"
+    ],
+    [
+      "जवाब पहले से हो या उससे निर्णय न बदले।",
+      "ईविंग के दोबारा होने के विशेषज्ञ, रोगी प्रतिनिधि, पद्धति विशेषज्ञ और ज़रूरत पर रेडियोलॉजिस्ट।",
+      "rEECur के सवाल को दिशानिर्देशों और चल रहे परीक्षणों से मिलाएँ। उत्तर और कमियाँ लिखें।",
+      "एक पन्ने में समूह, तुलना, लाभ, अवधि और तीन संभावित नतीजों पर फैसले लिखें।",
+      "डॉक्टर और रोगी प्रतिनिधि लिखित उपयोगिता बताएं। वैज्ञानिक प्रमुख जिम्मेदारी लें और बताएं कि कौन सा फैसला बदलेगा।",
+      "कुछ न बदले तो सार प्रकाशित कर नया सवाल चुनें।"
+    ],
+    [
+      "कई एजेंट एक ही गलती दोहरा सकते हैं।",
+      "दो स्वतंत्र विश्लेषक, बाहरी सांख्यिकीविद और निष्पक्ष सारकोमा विशेषज्ञ।",
+      "एक परीक्षण के दो लेखों पर UC-09 जाँचें। गलती और अंतर के सटीक स्रोत दें।",
+      "प्रकाशित अनुमान की पुनर्गणना समझाएँ। विपरीत साक्ष्य, धारणाएँ और सीमाएँ लिखें।",
+      "स्वतंत्र टीम तय सीमा में नतीजा दोहराए। अंतर, अधूरे आँकड़े और धारणाओं का असर प्रकाशित करें।",
+      "बड़ा मतभेद हो तो निष्कर्ष रोककर बाहरी समीक्षा लें।"
+    ],
+    [
+      "आगे की जिम्मेदारी लेने वाला केंद्र न मिले।",
+      "विशेषज्ञ केंद्र के शोधकर्ता, स्वतंत्र समिति, परिवार और नैदानिक शोध प्रमुख।",
+      "स्रोत, नकारात्मक परिणाम, अनिश्चितता, उपयोग की सीमा और अपेक्षित निर्णय का दस्तावेज़ बनाएँ।",
+      "कौशल, संसाधन, भूमिकाएँ और समीक्षा की तारीख सुझाएँ। साझेदारी का दावा न करें।",
+      "केंद्र दायरा स्वीकारे, प्रमुख तय करे और लिखित कारण दे। साहित्य समीक्षा भी अंतिम परिणाम हो सकती है।",
+      "जिम्मेदार टीम या जाँच योग्य परिकल्पना न हो तो उपचार परियोजना घोषित न करें।"
+    ],
+    [
+      "प्रयोगशाला का असर दोहराना कठिन या मानव के लिए असुरक्षित हो सकता है।",
+      "संस्थागत प्रयोगशाला, औषधि और विष विज्ञान विशेषज्ञ, स्वतंत्र दल और नैतिक समिति।",
+      "सकारात्मक और नकारात्मक अध्ययन गिनें। मानव और पूर्व-नैदानिक साक्ष्य अलग रखें।",
+      "सुरक्षा, व्यावहारिकता और नैदानिक उपयोग के खुले सवाल विशेषज्ञों के लिए लिखें।",
+      "संस्था दोहराव, सीमाओं और सुरक्षा पर रिपोर्ट दे। विशेषज्ञ परीक्षण आवेदन की वजह बताएं।",
+      "नतीजा न दोहरे या जोखिम अस्वीकार्य हो तो रोककर दर्ज करें।"
+    ],
+    [
+      "प्रायोजक, धन, केंद्र या पर्याप्त प्रतिभागी न मिलें।",
+      "शैक्षिक या औद्योगिक प्रायोजक, अस्पताल नेटवर्क, वित्तदाता, नियामक और नैतिक समिति।",
+      "सार्वजनिक रजिस्टर से केंद्र खोजें। भर्ती के दो अनुमान और आधार दें। मरीजों से संपर्क न करें।",
+      "जिम्मेदारी, बजट, उत्पादन, नाबालिगों की सुरक्षा और अनुमतियों की सूची बनाएं।",
+      "प्रायोजक बजट, आपूर्ति, केंद्र और व्यवहार्यता की पुष्टि करे। भर्ती से पहले पंजीकरण और सभी मंजूरियाँ हों।",
+      "योजना या नेटवर्क बदलें। यहाँ भर्ती न करें।"
+    ],
+    [
+      "ट्यूमर घटने पर भी उम्र न बढ़े या गंभीर दुष्प्रभाव हों।",
+      "शोधकर्ता, जैवसांख्यिकीविद, रोगी प्रतिनिधि और स्वतंत्र निगरानी दल।",
+      "परिवार की प्राथमिकताओं से तुलना करें। प्रतिक्रिया, पुनरावृत्ति, जीवनकाल, विषाक्तता और जीवन गुणवत्ता अलग रखें।",
+      "सार्वजनिक प्रोटोकॉल से रोकने के नियम, विश्लेषण और नकारात्मक नतीजों का प्रकाशन दर्ज करें।",
+      "विशेषज्ञ हर चरण की समीक्षा करें। जोखिम की तुलना में सार्थक नैदानिक लाभ का प्रमाण आवश्यक है।",
+      "खतरे या लाभ न मिलने पर प्रोटोकॉल के अनुसार समीक्षा या रोक। इलाज पर जनमत नहीं।"
+    ],
+    [
+      "मंजूरी से खर्च और उपलब्धता की गारंटी नहीं मिलती।",
+      "नियामक, मूल्यांकन संस्थाएँ, भुगतानकर्ता, अस्पताल फार्मेसी और रोगी संगठन।",
+      "एक देश में मंजूरी, लाभ मूल्यांकन, भुगतान और उपलब्धता के आधिकारिक स्रोत दें।",
+      "भौगोलिक, आर्थिक और संगठनात्मक बाधाओं के लिए एक-एक सूचक दें।",
+      "केंद्रों से हर क्षेत्र और उपयोग के लिए निर्णय और वास्तविक पहुँच जाँचें।",
+      "सीमाएँ बताएं। पुष्टि से पहले उपलब्धता का दावा न करें।"
+    ],
+    [
+      "कम निगरानी से देर से लौटने वाला रोग या दीर्घकालीन नुकसान छूट सकता है।",
+      "अनुवर्ती टीम, महामारी विशेषज्ञ, अधिकृत रजिस्टर और रोगी संगठन।",
+      "समय, संख्या, संपर्क टूटना, पुनरावृत्ति, जीवनकाल, दीर्घकालीन असर और जीवन गुणवत्ता की सारणी बनाएँ।",
+      "एक समूह की छोटी और लंबी अवधि की रिपोर्ट मिलाएँ। बदलाव और अनसुलझे सवाल लिखें।",
+      "स्वतंत्र टीम दीर्घकालीन परिणाम, अनिश्चितता और अधूरे अनुवर्तन की समीक्षा करे। हर बदलाव पर फिर जाँचें।",
+      "ज़रूरत हो तो निगरानी बढ़ाएँ। समूह के औसत से किसी व्यक्ति की पूर्ण स्वस्थता सिद्ध नहीं होती।"
+    ]
+  ]
+}
+const prep6=()=>tasks6[loc6].flatMap((a,k)=>a.slice(2,4).map((text,j)=>({key:'R0'+(k+1)+'-'+(j+1),time:j?30:20,role:6,step:k,title:text,topic:titles6()[k],search:a.join(' ')})))
+const gatesList6=()=>prep6().map((x,i)=>({key:x.key,task:[6,x.step,x.time,titles6()[x.step],titles6()[x.step],x.title,x.title]}))
+
+
+
+const list=__LIST__, $=id=>document.getElementById(id)
+let data={}
+try{data=JSON.parse(decodeURIComponent(location.hash.slice(1)))}catch{}
+history.replaceState(null,'',location.pathname+location.search)
+const litId=new URLSearchParams(location.search).get('pmid')
+if(/^[1-9][0-9]{0,7}$/.test(litId)){
+ const key='PMID-'+litId
+ list.push({key,task:[0,0,20,'Appraise a paper','Analyser un article','Identify study, population, comparison, endpoint, time, estimate and uncertainty, missing data, overlap with other papers and exact location. Separate a reported result from your interpretation.','Identifiez étude, population, comparaison, critère, horizon, estimation et incertitude, données manquantes, doublons et emplacement exact. Séparez résultat et interprétation.']})
+ data={...data,mission:key,source:'https://pubmed.ncbi.nlm.nih.gov/'+litId+'/'}
+ const link=null
+ if(link)link.href='/signin-with-chatgpt?return_to='+encodeURIComponent('/?pmid='+litId)
+}
+if(!initial6)loc6=data?.fr===true?'fr':data?.fr===false?'en':Object.hasOwn(locales6,navigator.language.slice(0,2))?navigator.language.slice(0,2):'en'
+const chosen8=new URLSearchParams(location.search).get('mission')
+if(/^J-[a-f0-9]{16}$/.test(chosen8)){
+ list.push({key:chosen8,task:[0,0,20,'Journal assignment','Mission du journal','Loading…','Chargement…']})
+}
+const originalList6=JSON.parse(JSON.stringify(list))
+let fr=loc6==='fr',ticket=crypto.randomUUID()
+const t=translate6
+function update(){
+ const m=list.find(x=>x.key===$('mission').value)
+ $('question').textContent=m.task[5+Number(fr)]
+ if(m.key.startsWith('J-')&&m.task[7])$('source').value=m.task[7]
+ $('source').required=m.key.startsWith('J-')||m.key.startsWith('PMID-')||['UC-02','UC-04','UC-10'].includes(m.key)
+ $('needed').textContent=$('source').required?t('required','obligatoire'):t('optional','facultatif')
+}
+function translate(){
+ list.splice(0,list.length,...JSON.parse(JSON.stringify(originalList6)),...gatesList6())
+ for(const obj of list){
+ const d=obj.task
+ d[3]=t(d[3],d[4]);d[5]=t(d[5],d[6])
+ if(obj.key.startsWith('PMID-')&&lang6()>1)d[5]=tr6('','','Documenta población, comparación, resultados, plazos, incertidumbre, lagunas, duplicados y fuente exacta.','Population, Vergleich, Ergebnisse, Zeitpunkt, Unsicherheit, Lücken, Duplikate und genaue Quelle angeben.','注明人群、对照、结果、时间、不确定性、缺失、重复及准确来源。','समूह, तुलना, नतीजे, समय, अनिश्चितता, गुम डेटा, दोहराव और सटीक स्रोत दें।')
+ }
+ 
+ document.documentElement.lang=t('en','fr');$('lang').innerHTML=select6()
+ document.querySelectorAll('[data-fr]').forEach(x=>{x.dataset.en??=x.textContent;x.textContent=t(x.dataset.en,x.dataset.fr)})
+ const par=new URLSearchParams(location.search)
+ par.set('lang',loc6)
+ const login=document.querySelector('[href^="/signin-with-chatgpt"]')
+ if(login)login.href='/signin-with-chatgpt?return_to='+encodeURIComponent('/?'+par)
+ const choice=$('mission').value||par.get('mission')||data?.mission
+ $('mission').replaceChildren(...list.filter(x=>!x.proof).map(x=>new Option(x.task[3+Number(fr)],x.key,false,x.key===choice)))
+ update()
+}
+translate()
+function switch6(v){loc6=v;fr=v==='fr';translate()}
+$('mission').onchange=update
+if(typeof data?.body==='string')$('contribution').value=data.body.slice(0,2600)
+if(data?.ai)$('assistance').value='ai'
+if(typeof data?.source==='string')$('source').value=data.source
+async function api(path,body){
+ $('notice').textContent=''
+ try{
+ const r=await fetch('/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(14000)})
+ if(!r.ok)throw Error(r.status)
+ return await r.json()
+ }catch(e){$('notice').textContent=({'401':t('Sign in before open review, or uncheck public review. Save your text first.','Connectez-vous ou décochez la relecture publique. Copiez votre texte avant connexion.'),'404':t('Receipt not found.','Reçu introuvable.'),'400':t('Check lengths and remove contact or sensitive details.','Vérifiez les longueurs et retirez les données sensibles ou coordonnées.'),'422':t('Supply a public https link.','Ajoutez un lien public https.'),'429':t('Inbox limit reached. Try tomorrow.','Boîte pleine. Réessayez demain.')})[e.message]||t('No confirmation. Keep your text and retry.','Aucune confirmation. Conservez votre texte et réessayez.');return null}
+}
+function receipt(id,status){
+ $('work').hidden=$('track').hidden=true;$('receipt').hidden=false
+ $('key').textContent=id;$('result').textContent=({'accepted':t('Accepted by project','Accepté par le projet'),'pending':t('Received for review','Reçu pour relecture'),'reviewing':t('Under review','En relecture'),'revision requested':t('Revision requested','Révision demandée'),'reviewed':t('Reviewed','Relu'),'declined':t('Declined','Refusé')})[status]||status
+ $('explain').textContent=t('Save this code to check or withdraw your submission. Receipt does not imply scientific approval.','Conservez ce code pour suivre ou retirer votre proposition. La réception ne vaut pas validation scientifique.')
+ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(id);$('copy').textContent=t('Copied','Copié')}catch{$('notice').textContent=t('Copy the code above manually.','Copiez manuellement le code ci-dessus.')}}
+ $('withdraw').onclick=async()=>{if(confirm(t('Delete this submission from the private inbox?','Supprimer cette proposition de la boîte privée ?'))&&(await api('withdraw',{ticket:id}))?.removed){$('receipt').textContent=t('Withdrawn.','Proposition retirée.')}}
+ scrollTo(0,0)
+}
+$('work').onsubmit=async e=>{
+ e.preventDefault();$('send').disabled=true
+ const p={ticket,share:$('share').checked,approved:$('accept').checked}
+ for(const k of ['mission','contribution','source','limitations','assistance','website'])p[k]=$(k).value.trim()
+ const r=await api('submit',p);$('send').disabled=false
+ if(r?.received)receipt(ticket,'pending');else if(data?.metrics===true)fetch('/count',{method:'POST',body:'submit_error',credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{})
+}
+$('find').onclick=async()=>{const id=$('lookup').value.trim(),r=await api('status',{ticket:id});if(r?.status)receipt(id,r.status)}
+async function desk(offset=0){
+ const r=await api('review',{ticket,action:'queue',offset})
+ if(!r?.queue){
+ $('notice').textContent='Access restricted to the project owner. '
+ const link=document.createElement('a');link.href='/signin-with-chatgpt?return_to=%2F%3Fdesk';link.target='_top';link.textContent='Sign in with ChatGPT';$('notice').append(link);$('work').hidden=$('track').hidden=true
+ return}
+ const {queue,stats,results}=r
+ const el=document.createElement('main');document.querySelector('main').replaceWith(el)
+ const title=document.createElement('h1');title.textContent='Review inbox · '+queue.length;el.append(title);const link=document.createElement('a');link.textContent='Review roles and moderation';link.href='/review?admin=1';el.append(link)
+ const note=document.createElement('p');note.style.whiteSpace='pre-line'
+ note.textContent='Last 30 days · retained submissions\nReceived '+results.received+' · AI-assisted '+(results.ai||0)+' · Reviewed or in progress '+results.handled+' · Average to first action '+(results.hours===null?'—':results.hours+' h')+'\n\nOpt-in navigation · events, not visitors\n'+(stats.map(x=>x.event+'  '+x.n).join('   /   ')||'No events yet')
+ el.append(note)
+ for(const dir of [-250,250])if((dir<0&&offset>0)||(dir>0&&queue.length===250)){const btn=document.createElement('button');btn.textContent=dir<0?'Previous':'Next';btn.onclick=()=>desk(offset+dir);el.append(btn)}
+ for(const x of queue){
+ const a=document.createElement('article')
+ a.style='border-top:1px solid #444;padding:16px 0;white-space:pre-wrap;overflow-wrap:anywhere'
+ a.textContent=[x.mission,x.status,new Date(x.created*1000).toISOString(),x.contribution,x.source,x.limitations,x.assistance].join('\n')
+ const s=document.createElement('select')
+ for(const action of ['pending','reviewing','revision requested','reviewed','declined'])s.add(new Option(action,action,false,x.status===action))
+ const b=document.createElement('button');b.textContent='Save review status';b.onclick=async()=>{b.disabled=true;const r=await api('review',{ticket:x.ticket,action:s.value}).catch(()=>null);b.textContent=r?.ok?'Saved':'Failed';b.disabled=false}
+ a.append(s,b);el.append(a)}
+ el.append(document.createElement('p'));el.lastChild.id='notice'
+}
+if(location.search==='?desk'){document.querySelector('header button').hidden=true;desk()}
+if(location.search==='?track'){
+ $('work').hidden=true;$('track').open=true;$('lookup').focus()
+}
+if(/^J-[a-f0-9]{16}$/.test(chosen8)){
+ $('send').disabled=true
+ fetch('/v8/journal').then(r=>r.json()).then(j=>{
+  const item=j.queue.find(v=>v.id===chosen8)
+  if(!item)throw Error()
+  originalList6.find(x=>x.key===chosen8).task=[0,0,20,...item.title,...item.brief,item.source]
+  translate();$('send').disabled=false
+ }).catch(()=>{$('notice').textContent=t('Task unavailable. Return to the journal.','Mission indisponible. Revenez au journal.')})
+}
+</script></html>

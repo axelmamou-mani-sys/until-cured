@@ -3,32 +3,811 @@
 <title>Until Cured · Review</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE2IiBmaWxsPSIjMDYwYjE0Ii8+CjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjIyIiBmaWxsPSJub25lIiBzdHJva2U9IiNkM2VhZmYiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWRhc2hhcnJheT0iLjEgMTMuNzIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iOSIgZmlsbD0iIzgwYmFmZiIvPjwvc3ZnPgo=">
 <style>
-*{box-sizing:border-box}html{color-scheme:dark;scroll-behavior:smooth;--ice:#b6dcff;--muted:#a9bace;--line:#253040}body{margin:0 auto;width:min(92%,1160px);background:#06090e;color:#f6f9ff;font:16px/1.57 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:80px}
+
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth;--ice:#b6dcff;--muted:#a9bace;--line:#253040}
+body{margin:0 auto;width:min(92%,1160px);background:#06090e;color:#f6f9ff;font:16px/1.57 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:80px}
+
 header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-header{padding:18px 0;border-bottom:1px solid var(--line)}.brand{font-size:23px;letter-spacing:-.05em;font-weight:680;display:flex;align-items:center;gap:10px;color:white}.brand:before{content:'';border:4px dotted #baddfa;border-radius:50%;width:19px;height:19px}
-button,input,textarea,select{font:inherit;color:inherit}button,a,summary{cursor:pointer}a,summary{color:var(--ice);text-decoration:none}a:hover{text-decoration:underline}button,.btn{border-radius:34px;background:none;border:1px solid #43536b;padding:10px 17px;font-size:15px;font-weight:560;display:inline-block}button:hover,.btn:hover{border-color:var(--ice);text-decoration:none}button:disabled{opacity:.5}.primary{background:var(--ice);color:#091729;border-color:transparent}.ghost{border:0;padding:8px 0;color:var(--ice)}
-h1,h2,h3{letter-spacing:-.04em;line-height:1.13}h1{font-size:clamp(34px,4.4vw,60px);margin:14px 0}h2{font-size:26px;margin:6px 0 18px}h3{font-size:20px;margin:10px 0}
-p{margin:9px 0 16px;color:#c1cdde}.heading{padding:40px 0 28px}.heading p{max-width:740px;font-size:17px}
+
+header{padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:23px;letter-spacing:-.05em;font-weight:680;display:flex;align-items:center;gap:10px;color:white}
+.brand:before{content:'';border:4px dotted #baddfa;border-radius:50%;width:19px;height:19px}
+
+button,input,textarea,select{font:inherit;color:inherit}
+button,a,summary{cursor:pointer}
+a,summary{color:var(--ice);text-decoration:none}
+a:hover{text-decoration:underline}
+button,.btn{border-radius:34px;background:none;border:1px solid #43536b;padding:10px 17px;font-size:15px;font-weight:560;display:inline-block}
+button:hover,.btn:hover{border-color:var(--ice);text-decoration:none}
+button:disabled{opacity:.5}
+.primary{background:var(--ice);color:#091729;border-color:transparent}
+.ghost{border:0;padding:8px 0;color:var(--ice)}
+
+h1,h2,h3{letter-spacing:-.04em;line-height:1.13}
+h1{font-size:clamp(34px,4.4vw,60px);margin:14px 0}
+h2{font-size:26px;margin:6px 0 18px}
+h3{font-size:20px;margin:10px 0}
+
+p{margin:9px 0 16px;color:#c1cdde}
+.heading{padding:40px 0 28px}
+.heading p{max-width:740px;font-size:17px}
+
 small,.eyebrow{font-size:13px;font-weight:560;color:var(--ice);letter-spacing:.065em;text-transform:uppercase}
+
 .layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(310px,1fr);gap:30px;align-items:start}
+
 section,article,.card{padding:24px;border:1px solid var(--line);border-radius:19px;background:#0d131c;margin-bottom:16px}
-article{background:none}.body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}.note{font-size:14px;color:var(--muted)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:18px 0 8px}.steps i{height:5px;border-radius:8px;background:#2c3948}.steps .yes{background:#90d5bb}
+
+article{background:none}
+.body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+.note{font-size:14px;color:var(--muted)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:18px 0 8px}
+.steps i{height:5px;border-radius:8px;background:#2c3948}
+.steps .yes{background:#90d5bb}
+
 .mini{border-top:1px solid var(--line);margin-top:16px;padding-top:16px;overflow-wrap:anywhere}
-label{display:block;margin:16px 0}textarea,select,input:not([type=checkbox]){background:#070b11;padding:11px;width:100%;border:1px solid #425066;border-radius:10px;margin-top:7px;min-width:0}textarea{resize:vertical}input[type=checkbox]{width:17px;height:17px;vertical-align:-2px;accent-color:var(--ice)}
-details{margin-top:18px}details[open] summary{margin-bottom:14px}#msg:not(:empty){position:sticky;z-index:9;top:8px;padding:12px;background:#243853;border-radius:12px;box-shadow:0 10px 40px #000b}
-#admin{scroll-margin:20px}.adminItem{padding:20px 0;border-bottom:1px solid var(--line)}
+
+label{display:block;margin:16px 0}
+textarea,select,input:not([type=checkbox]){background:#070b11;padding:11px;width:100%;border:1px solid #425066;border-radius:10px;margin-top:7px;min-width:0}
+textarea{resize:vertical}
+input[type=checkbox]{width:17px;height:17px;vertical-align:-2px;accent-color:var(--ice)}
+
+details{margin-top:18px}
+details[open] summary{margin-bottom:14px}
+#msg:not(:empty){position:sticky;z-index:9;top:8px;padding:12px;background:#243853;border-radius:12px;box-shadow:0 10px 40px #000b}
+
+#admin{scroll-margin:20px}
+.adminItem{padding:20px 0;border-bottom:1px solid var(--line)}
+
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #92cfff;outline-offset:3px}
-@media(max-width:820px){.layout{grid-template-columns:1fr;gap:0}article,section{padding:18px}.heading{padding:24px 0 8px}header{gap:10px}nav{gap:10px;font-size:14px}.brand{font-size:20px}.btn,button{padding:9px 13px}.body{line-height:1.55}}
-</style><style>.language6{font:14px/1.3 Arial,sans-serif;width:auto;max-width:126px;background:#0d141e;color:#e3efff;border:1px solid #3c4658;border-radius:20px;margin:0;padding:9px 12px}.language6:focus-visible{outline:2px solid #adf}header{flex-wrap:wrap;height:auto;gap:12px}html:lang(hi) h1,html:lang(hi) h2,html:lang(hi) h3,html:lang(zh) h1{line-height:1.28;letter-spacing:0}html:lang(hi) small,html:lang(zh) small{letter-spacing:0}header nav{flex-wrap:wrap}a,button,h1,h2,h3{overflow-wrap:anywhere}</style></head>
-<body><header><a class=brand href="https://untilcured.org/">Until Cured</a><nav id=nav></nav></header>
+
+@media(max-width:820px){.layout{grid-template-columns:1fr;gap:0}
+article,section{padding:18px}
+.heading{padding:24px 0 8px}
+header{gap:10px}
+nav{gap:10px;font-size:14px}
+.brand{font-size:20px}
+.btn,button{padding:9px 13px}
+.body{line-height:1.55}
+}
+
+
+</style><style>
+.language6{font:14px/1.3 Arial,sans-serif;width:auto;max-width:126px;background:#0d141e;color:#e3efff;border:1px solid #3c4658;border-radius:20px;margin:0;padding:9px 12px}
+.language6:focus-visible{outline:2px solid #adf}
+header{flex-wrap:wrap;height:auto;gap:12px}
+html:lang(hi) h1,html:lang(hi) h2,html:lang(hi) h3,html:lang(zh) h1{line-height:1.28;letter-spacing:0}
+html:lang(hi) small,html:lang(zh) small{letter-spacing:0}
+header nav{flex-wrap:wrap}
+a,button,h1,h2,h3{overflow-wrap:anywhere}
+
+</style></head>
+<body><header><a class=brand href="https://untilcured.org/">Until Cured</a><nav id=nav></nav></header><p><a id="linksTo9" href="https://untilcured.org/problems.html">Conseil scientifique · Scientific council</a></p>
 <div id=msg role=status></div><main id=main>Loading reviews…</main>
-<script>const locales6={en:'English',fr:'Français',es:'Español',de:'Deutsch',zh:'简体中文',hi:'हिन्दी'}
+<script>
+const locales6={en:'English',fr:'Français',es:'Español',de:'Deutsch',zh:'简体中文',hi:'हिन्दी'}
 const initial6=new URLSearchParams(location.search).get('lang')
 let loc6=Object.hasOwn(locales6,initial6)?initial6:'en'
 const lang6=()=>Object.keys(locales6).indexOf(loc6)
 const tr6=(en,frText,es,de,zh,hi)=>[en,frText,es,de,zh,hi][lang6()]||en
-const words6={"Read source":["Ver fuente","Quelle ansehen","查看来源","स्रोत देखें"],"Queue":["Cola","Warteliste","审阅队列","कतार"],"Sign out":["Salir","Abmelden","退出","लॉग आउट"],"Sign in":["Entrar","Anmelden","登录","लॉग इन"],"Apply for a role":["Solicitar rol","Rolle beantragen","申请角色","भूमिका का अनुरोध"],"The owner checks your identity, relevant expertise and independence outside this form. Provide a public institutional page or ORCID. Evidence is visible to the owner only.":["El responsable comprueba identidad y experiencia antes de conceder permisos.","Identität und Fachkenntnisse werden vor Freigabe geprüft.","管理员核实身份与专长后授予权限。","अनुमति से पहले पहचान और विशेषज्ञता की जाँच होगी।"],"Pending":["Pendiente","Ausstehend","待处理","लंबित"],"Role":["Rol","Rolle","角色","भूमिका"],"Expertise and scope":["Experiencia y ámbito","Fachgebiet und Umfang","专长和范围","विशेषज्ञता और दायरा"],"Public profile without query string":["Perfil público sin parámetros","Öffentliches Profil ohne Parameter","公开个人资料，不含查询参数","सार्वजनिक प्रोफ़ाइल, बिना पैरामीटर"],"Send application":["Enviar solicitud","Antrag senden","提交申请","आवेदन भेजें"],"Read freely. Sign in with ChatGPT to comment, request a verified role or submit an independent assessment.":["Lectura libre. Inicia sesión con ChatGPT para comentar, solicitar un rol o evaluar de forma independiente.","Frei lesbar. Mit ChatGPT anmelden für Kommentare, Rollen und unabhängige Prüfung.","可自由阅读。使用 ChatGPT 登录后可评论、申请角色或独立审阅。","पढ़ना खुला है। टिप्पणी, भूमिका या स्वतंत्र समीक्षा के लिए ChatGPT से लॉग इन करें।"],"Sign in to review":["Entrar para revisar","Zur Prüfung anmelden","登录并审阅","समीक्षा के लिए लॉग इन"],"No GitHub account required.":["Sin cuenta de GitHub.","Kein GitHub nötig.","无需 GitHub。","GitHub की जरूरत नहीं।"],"Independent assessment":["Evaluación independiente","Unabhängiges Gutachten","独立审阅","स्वतंत्र समीक्षा"],"Community feedback":["Comentario público","Rückmeldung","社区反馈","सामुदायिक सुझाव"],"Recommendation":["Recomendación","Empfehlung","建议","सिफारिश"],"Evidence, limitations and changes needed":["Evidencia, límites y cambios","Belege, Grenzen und Änderungen","证据、局限及修改建议","साक्ष्य, सीमा और बदलाव"],"Public reference":["Referencia pública","Öffentliche Quelle","公开参考资料","सार्वजनिक संदर्भ"],"AI assistance":["Ayuda de IA","KI-Hilfe","AI 辅助","AI सहायता"],"Yes":["Sí","Ja","是","हाँ"],"No":["No","Nein","否","नहीं"],"No personal or clinical records. I allow pseudonymous publication under CC BY-SA 4.0 after moderation.":["Sin datos personales ni clínicos. Autorizo publicación con seudónimo bajo CC BY-SA 4.0 tras moderación.","Keine persönlichen oder klinischen Daten. Veröffentlichung unter Pseudonym nach Moderation mit CC BY-SA 4.0 erlaubt.","不含个人或临床记录。同意审核后以化名按 CC BY-SA 4.0 发布。","निजी या नैदानिक रिकॉर्ड नहीं। मॉडरेशन के बाद छद्म नाम से CC BY-SA 4.0 प्रकाशन स्वीकार है।"],"Submit assessment":["Enviar evaluación","Gutachten einreichen","提交评议","समीक्षा भेजें"],"I did not author, commission or assist this submission. I have relevant expertise and no conflict of interest. Otherwise, abstain.":["No escribí, encargué ni ayudé a preparar este aporte. Tengo experiencia pertinente y ningún conflicto de interés. En otro caso debo abstenerme.","Ich habe diesen Beitrag weder erstellt noch beauftragt noch daran mitgewirkt. Ich bin fachkundig und ohne Interessenkonflikt. Andernfalls enthalte ich mich.","我未撰写、委托或协助此项提交。我具备相关专业知识且无利益冲突，否则应回避。","मैंने इसे लिखा, बनवाया या इसमें मदद नहीं की। मेरे पास संबंधित विशेषज्ञता है और हितों का टकराव नहीं है। अन्यथा मैं भाग नहीं लूँगा।"],"How should reviewers report uncertainty?":["¿Cómo comunicar la incertidumbre?","Unsicherheit richtig dokumentieren","如何报告不确定性？","अनिश्चितता कैसे दर्ज करें?"],"Review a contribution":["Revisar un aporte","Beitrag prüfen","审阅贡献","योगदान जाँचें"],"Can another reader find the evidence, identify the main uncertainty and explain what would change the verdict? The original draft is in French.":["¿Se puede encontrar la fuente, señalar la incertidumbre y explicar qué cambiaría la conclusión? Original en francés.","Sind Quelle, Unsicherheit und Gründe für eine andere Entscheidung erkennbar? Original auf Französisch.","能否找到证据、识别主要不确定性并说明什么会改变结论？原文为法语。","क्या स्रोत, अनिश्चितता और निष्कर्ष बदलने की शर्त स्पष्ट हैं? मूल फ्रेंच में है।"],"AI-assisted":["Con IA","Mit KI","AI 辅助","AI सहायक"],"Human":["Humano","Mensch","人工","मानव"],"Copy public link":["Copiar enlace","Link kopieren","复制链接","लिंक कॉपी करें"],"Limitations":["Limitaciones","Grenzen","局限","सीमाएँ"],"Reports & decisions":["Informes y decisiones","Gutachten und Entscheidungen","评议与决定","रिपोर्ट और फैसले"],"Independent reports stay hidden from other reviewers until a decision. Community comments are moderated.":["Los informes independientes se ocultan hasta decidir. Comentarios moderados.","Unabhängige Gutachten bleiben bis zur Entscheidung verborgen. Kommentare werden moderiert.","独立意见在决定前不向其他审阅者展示。社区评论需审核。","निर्णय तक स्वतंत्र समीक्षाएँ दूसरों से छिपी रहती हैं। टिप्पणियाँ जाँची जाती हैं।"],"Review status":["Estado","Prüfstatus","审阅状态","समीक्षा स्थिति"],"formal opinion(s)":["informes formales","Gutachten","份正式意见","औपचारिक मत"],"comment(s)":["comentarios","Kommentare","条评论","टिप्पणियाँ"],"Two independent reviews, including a verified scientific reviewer. Disagreement requires another scientist. An independent maintainer records the decision.":["Dos revisiones independientes, una científica. Un segundo científico arbitra desacuerdos. Un responsable independiente registra la decisión.","Zwei unabhängige Gutachten, eines wissenschaftlich. Bei Dissens weiteres Fachgutachten. Unabhängige Leitung dokumentiert die Entscheidung.","两份独立评议，至少一名经核验的科学审阅人。分歧由另一名科学专家仲裁，独立负责人记录决定。","दो स्वतंत्र समीक्षाएँ, एक वैज्ञानिक की। मतभेद में दूसरा वैज्ञानिक और निर्णय दर्ज करने के लिए स्वतंत्र जिम्मेदार व्यक्ति।"],"Project acceptance applies to this work only. It is not clinical validation.":["La aceptación solo afecta a este trabajo. No es validación clínica.","Annahme gilt nur für den Beitrag. Keine klinische Bestätigung.","项目通过仅针对这份工作，不是临床验证。","स्वीकृति केवल इस काम के लिए है। नैदानिक सत्यापन नहीं।"],"Download public record":["Descargar registro público","Öffentlichen Bericht laden","下载公开记录","सार्वजनिक रिकॉर्ड डाउनलोड"],"Review queue":["Cola de revisión","Prüfliste","待审队列","समीक्षा कतार"],"report(s)":["informes","Berichte","份意见","रिपोर्ट"],"Reviewer credits":["Créditos de revisión","Anerkennung","审阅贡献","समीक्षा श्रेय"],"One credit per published independent review, including corrections and negative findings.":["Un crédito por revisión independiente publicada, incluidas correcciones y resultados negativos.","Ein Punkt pro veröffentlichtem unabhängigem Gutachten, auch für Korrekturen und negative Befunde.","每份已发表独立评议计一分，包括更正和阴性结果。","प्रति प्रकाशित स्वतंत्र समीक्षा एक श्रेय, सुधार और नकारात्मक निष्कर्ष सहित।"],"Start":["Empezar","Start","开始","शुरू"],"Drafts":["Borradores","Entwürfe","草稿","मसौदे"],"Tracking":["Seguimiento","Verfolgung","跟踪","स्थिति"],"Everyone":["Para todos","Für alle","大众","सभी"],"Science":["Ciencia","Forschung","科学","विज्ञान"],"Development":["Desarrollo","Entwicklung","开发","विकास"],"Organizations":["Organizaciones","Organisationen","机构","संस्थाएँ"],"Community":["Comunidad","Gemeinschaft","社区","समुदाय"],"Reviewer":["Revisor","Gutachter","审阅人","समीक्षक"],"Maintainer":["Responsable","Verantwortliche","负责人","जिम्मेदार"],"Approve":["Aprobar","Annehmen","通过","स्वीकार"],"Reject":["Rechazar","Ablehnen","拒绝","अस्वीकार"],"Owner":["Propietario","Inhaber","所有者","स्वामी"],"Comment":["Comentar","Kommentieren","评论","टिप्पणी"],"Received":["Recibido","Erhalten","已接收","प्राप्त"],"Expired":["Caducado","Abgelaufen","已过期","समाप्त"],"Stopped":["Detenido","Gestoppt","已停止","रुका"],"Active":["Activo","Aktiv","活跃","सक्रिय"],"Editing":["Edición","Bearbeitung","编辑","संपादन"],"Open for review":["Abrir revisión","Prüfung öffnen","开放审阅","समीक्षा खोलें"],"Scientific reviewer":["Revisor científico","Fachgutachter","科学审阅人","वैज्ञानिक समीक्षक"],"Scientific opinion needed":["Se necesita evaluación científica","Fachgutachten benötigt","需科学评议","वैज्ञानिक राय चाहिए"],"Independent arbitration needed":["Arbitraje independiente necesario","Unabhängige Klärung erforderlich","需要独立仲裁","स्वतंत्र मध्यस्थता चाहिए"],"Final decision needed":["Decisión pendiente","Entscheidung ausstehend","等待最终决定","अंतिम निर्णय बाकी"],"Revision requested":["Revisión solicitada","Überarbeitung nötig","需要修改","संशोधन चाहिए"],"AI & exercises":["IA y ejercicios","KI und Übungen","AI 和练习","AI और अभ्यास"],"Papers to screen":["Artículos por revisar","Artikel sichten","筛选文章","लेखों की जाँच"],"One mission":["Una tarea","Eine Aufgabe","单次任务","एक कार्य"],"Spare quota":["Cuota libre","Freies Kontingent","剩余额度","शेष कोटा"],"Idle computer":["Equipo inactivo","Inaktiver Rechner","空闲电脑","निष्क्रिय कंप्यूटर"],"Web agent":["Agente web","Web-Agent","网络智能体","वेब एजेंट"],"Propose a mission":["Proponer una tarea","Aufgabe vorschlagen","建议任务","कार्य सुझाएँ"],"Appraise a paper":["Evaluar un artículo","Artikel bewerten","评估文章","लेख का आकलन"],"Build the community":["Crear comunidad","Gemeinschaft aufbauen","建设社区","समुदाय बनाना"],"Form a scientific board":["Formar comité científico","Fachbeirat gründen","组建科学委员会","वैज्ञानिक समिति"],"Choose research questions":["Elegir preguntas","Fragen auswählen","选择研究问题","शोध प्रश्न चुनना"],"Reproduce findings":["Reproducir resultados","Befunde reproduzieren","复现结果","नतीजे दोहराना"],"Investigate new findings":["Investigar hallazgos","Neue Befunde untersuchen","调查新发现","नए निष्कर्ष जाँचना"],"Independent validation":["Validación independiente","Unabhängige Prüfung","独立验证","स्वतंत्र सत्यापन"],"Clinical studies":["Estudios clínicos","Klinische Studien","临床研究","नैदानिक अध्ययन"],"Patient benefit":["Beneficio para pacientes","Patientennutzen","患者获益","रोगी लाभ"],"Long-term recovery":["Recuperación duradera","Langzeitverlauf","长期康复","दीर्घकालीन स्वास्थ्य"],"Roadmap":["Hoja de ruta","Fahrplan","路线图","कार्ययोजना"],"Manage roles and releases":["Gestionar roles y publicaciones","Rollen und Freigaben","管理角色和发布","भूमिकाएँ और प्रकाशन"],"You sponsored or authored this contribution. You cannot vote or make the decision.":["Eres autor o promotor. No puedes votar ni decidir.","Als Autor oder Auftraggeber darfst du weder abstimmen noch entscheiden.","你是作者或委托人，不能投票或作出决定。","लेखक या प्रायोजक मतदान या निर्णय नहीं कर सकता।"],"Your assessment is recorded for this version.":["Tu evaluación está registrada para esta versión.","Gutachten für diese Fassung erfasst.","此版本的审阅已记录。","इस संस्करण की आपकी समीक्षा दर्ज हुई।"],"Record decision":["Registrar decisión","Entscheidung erfassen","记录决定","फैसला दर्ज करें"],"Read the reports below. Resolve objections and record dissent. The outcome is constrained by independent votes.":["Lee los informes, resuelve objeciones y documenta desacuerdos. Los votos independientes limitan la decisión.","Gutachten lesen, Einwände klären, Dissens dokumentieren. Unabhängige Stimmen begrenzen die Entscheidung.","阅读评议，处理异议并记录分歧。决定受独立意见约束。","रिपोर्ट पढ़ें, आपत्तियाँ सुलझाएँ और मतभेद दर्ज करें। निर्णय स्वतंत्र मतों से तय होता है।"],"Public rationale":["Justificación pública","Öffentliche Begründung","公开理由","सार्वजनिक कारण"],"I checked all formal reviews and reasons for privacy, source accuracy, relevant expertise and independence. Publish these reports and the decision.":["He comprobado privacidad, fuentes, competencia e independencia de todos los informes formales y motivos. Publicar informes y decisión.","Ich habe alle Gutachten und Gründe auf Datenschutz, Quellen, Fachkenntnis und Unabhängigkeit geprüft. Berichte und Entscheidung veröffentlichen.","我已核查所有正式评议和理由的隐私、来源准确性、相关专长与独立性。同意发布评议和决定。","सभी औपचारिक मतों और तर्कों की गोपनीयता, स्रोत, विशेषज्ञता और निष्पक्षता जाँची। रिपोर्ट और निर्णय प्रकाशित करें।"],"Publish decision":["Publicar decisión","Entscheidung veröffentlichen","发布决定","निर्णय प्रकाशित करें"],"A different role is needed for the next opinion.":["El siguiente informe requiere otro rol.","Für das nächste Gutachten ist eine andere Rolle nötig.","下一份评议需要其他角色。","अगले मत के लिए अलग भूमिका चाहिए।"],"Assess one version independently. One final opinion per account.":["Un dictamen independiente por cuenta y versión.","Ein unabhängiges Gutachten pro Konto und Fassung.","每个账户每版只能提交一份独立评议。","हर संस्करण पर एक खाते से एक स्वतंत्र मत।"],"Feedback does not count towards acceptance. If applying to be a formal reviewer, wait for role approval before commenting.":["Los comentarios no cuentan para aceptar. Si solicitas rol de revisor espera la aprobación antes de comentar.","Kommentare zählen nicht zur Annahme. Bei Rollenantrag erst die Freigabe abwarten, dann kommentieren.","评论不计入正式评议。若申请正式审阅，请等待角色获批后再发言。","टिप्पणी स्वीकृति मत नहीं है। औपचारिक समीक्षक बनना हो तो पहले भूमिका की मंजूरी लें।"],"required":["obligatorio","erforderlich","必填","अनिवार्य"],"optional":["opcional","optional","可选","वैकल्पिक"],"Check the primary source and the limits of each claim.":["Comprueba la fuente, los límites y la afirmación.","Quelle, Grenzen und Aussage prüfen.","核实原始来源、局限及结论。","मूल स्रोत, सीमाएँ और दावा जाँचें।"],"Not public":["No público","Nicht öffentlich","未公开","गैर सार्वजनिक"],"Hide":["Ocultar","Ausblenden","隐藏","छिपाएँ"],"Publish comment":["Publicar comentario","Kommentar veröffentlichen","发布评论","टिप्पणी प्रकाशित करें"],"Copied":["Copiado","Kopiert","已复制","कॉपी हुआ"],"Record changed. Reload before continuing.":["Registro modificado. Vuelve a cargar.","Eintrag geändert. Neu laden.","记录已更改，请刷新。","रिकॉर्ड बदला। दोबारा लोड करें।"],"Not confirmed. Check your role, text lengths and plain HTTPS references, then retry.":["Sin confirmar. Verifica tu rol, la longitud y los enlaces HTTPS.","Nicht bestätigt. Rolle, Länge und HTTPS-Links prüfen.","未确认。请检查角色、长度和 HTTPS 链接。","पुष्टि नहीं हुई। भूमिका, लंबाई और HTTPS लिंक जाँचें।"],"Saved.":["Guardado","Gespeichert","已保存","सहेजा गया"],"Owner controls":["Administración","Verwaltung","管理","प्रशासन"],"Verify identity, experience in the relevant field and conflicts outside this form. A URL alone is insufficient. Assign only trusted roles.":["Verifica identidad, experiencia y conflictos fuera del formulario. Un enlace no basta. Solo roles de confianza.","Identität, Fachkenntnis und Konflikte extern prüfen. Ein Link reicht nicht. Nur vertrauenswürdige Personen zulassen.","在表单外核实身份、相关经验和利益冲突。仅凭网址不足以授权。","पहचान, अनुभव और हितों की जाँच अलग से करें। केवल लिंक पर्याप्त नहीं। विश्वसनीय लोगों को ही जिम्मेदारी दें।"],"Roles":["Roles","Rollen","角色","भूमिकाएँ"],"Verify and assign":["Verificar y asignar","Prüfen und zuweisen","核验并授权","जाँचकर सौंपें"],"Revoke / decline":["Revocar o rechazar","Entziehen oder ablehnen","撤销或拒绝","हटाएँ या अस्वीकारें"],"Opted-in drafts":["Borradores autorizados","Freigegebene Entwürfe","同意公开的草稿","सहमति वाले मसौदे"],"Recent actions":["Acciones recientes","Letzte Aktionen","最近操作","हाल की गतिविधि"],"Confirm verification and this role change?":["¿Confirmas verificación y cambio de rol?","Prüfung und Rollenwechsel bestätigen?","确认核验和角色变更？","सत्यापन और भूमिका बदलने की पुष्टि करें?"],"No sensitive data or unsupported medical claims? Make draft public?":["¿Verificaste que no hay datos sensibles ni afirmaciones sin respaldo? ¿Publicar?","Keine sensiblen Daten oder unbelegten Behauptungen? Veröffentlichen?","已确认不含敏感数据或无依据的医学主张？是否公开？","संवेदनशील डेटा या अप्रमाणित चिकित्सा दावा नहीं है? प्रकाशित करें?"],"No active review files.":["Sin revisiones activas","Keine laufenden Prüfungen","暂无审阅","कोई समीक्षा नहीं"],"Open review workspace":["Abrir revisión","Prüfbereich öffnen","打开审阅区","समीक्षा खोलें"]}
+const words6={
+  "Read source": [
+    "Ver fuente",
+    "Quelle ansehen",
+    "查看来源",
+    "स्रोत देखें"
+  ],
+  "Queue": [
+    "Cola",
+    "Warteliste",
+    "审阅队列",
+    "कतार"
+  ],
+  "Sign out": [
+    "Salir",
+    "Abmelden",
+    "退出",
+    "लॉग आउट"
+  ],
+  "Sign in": [
+    "Entrar",
+    "Anmelden",
+    "登录",
+    "लॉग इन"
+  ],
+  "Apply for a role": [
+    "Solicitar rol",
+    "Rolle beantragen",
+    "申请角色",
+    "भूमिका का अनुरोध"
+  ],
+  "The owner checks your identity, relevant expertise and independence outside this form. Provide a public institutional page or ORCID. Evidence is visible to the owner only.": [
+    "El responsable comprueba identidad y experiencia antes de conceder permisos.",
+    "Identität und Fachkenntnisse werden vor Freigabe geprüft.",
+    "管理员核实身份与专长后授予权限。",
+    "अनुमति से पहले पहचान और विशेषज्ञता की जाँच होगी।"
+  ],
+  "Pending": [
+    "Pendiente",
+    "Ausstehend",
+    "待处理",
+    "लंबित"
+  ],
+  "Role": [
+    "Rol",
+    "Rolle",
+    "角色",
+    "भूमिका"
+  ],
+  "Expertise and scope": [
+    "Experiencia y ámbito",
+    "Fachgebiet und Umfang",
+    "专长和范围",
+    "विशेषज्ञता और दायरा"
+  ],
+  "Public profile without query string": [
+    "Perfil público sin parámetros",
+    "Öffentliches Profil ohne Parameter",
+    "公开个人资料，不含查询参数",
+    "सार्वजनिक प्रोफ़ाइल, बिना पैरामीटर"
+  ],
+  "Send application": [
+    "Enviar solicitud",
+    "Antrag senden",
+    "提交申请",
+    "आवेदन भेजें"
+  ],
+  "Read freely. Sign in with ChatGPT to comment, request a verified role or submit an independent assessment.": [
+    "Lectura libre. Inicia sesión con ChatGPT para comentar, solicitar un rol o evaluar de forma independiente.",
+    "Frei lesbar. Mit ChatGPT anmelden für Kommentare, Rollen und unabhängige Prüfung.",
+    "可自由阅读。使用 ChatGPT 登录后可评论、申请角色或独立审阅。",
+    "पढ़ना खुला है। टिप्पणी, भूमिका या स्वतंत्र समीक्षा के लिए ChatGPT से लॉग इन करें।"
+  ],
+  "Sign in to review": [
+    "Entrar para revisar",
+    "Zur Prüfung anmelden",
+    "登录并审阅",
+    "समीक्षा के लिए लॉग इन"
+  ],
+  "No GitHub account required.": [
+    "Sin cuenta de GitHub.",
+    "Kein GitHub nötig.",
+    "无需 GitHub。",
+    "GitHub की जरूरत नहीं।"
+  ],
+  "Independent assessment": [
+    "Evaluación independiente",
+    "Unabhängiges Gutachten",
+    "独立审阅",
+    "स्वतंत्र समीक्षा"
+  ],
+  "Community feedback": [
+    "Comentario público",
+    "Rückmeldung",
+    "社区反馈",
+    "सामुदायिक सुझाव"
+  ],
+  "Recommendation": [
+    "Recomendación",
+    "Empfehlung",
+    "建议",
+    "सिफारिश"
+  ],
+  "Evidence, limitations and changes needed": [
+    "Evidencia, límites y cambios",
+    "Belege, Grenzen und Änderungen",
+    "证据、局限及修改建议",
+    "साक्ष्य, सीमा और बदलाव"
+  ],
+  "Public reference": [
+    "Referencia pública",
+    "Öffentliche Quelle",
+    "公开参考资料",
+    "सार्वजनिक संदर्भ"
+  ],
+  "AI assistance": [
+    "Ayuda de IA",
+    "KI-Hilfe",
+    "AI 辅助",
+    "AI सहायता"
+  ],
+  "Yes": [
+    "Sí",
+    "Ja",
+    "是",
+    "हाँ"
+  ],
+  "No": [
+    "No",
+    "Nein",
+    "否",
+    "नहीं"
+  ],
+  "No personal or clinical records. I allow pseudonymous publication under CC BY-SA 4.0 after moderation.": [
+    "Sin datos personales ni clínicos. Autorizo publicación con seudónimo bajo CC BY-SA 4.0 tras moderación.",
+    "Keine persönlichen oder klinischen Daten. Veröffentlichung unter Pseudonym nach Moderation mit CC BY-SA 4.0 erlaubt.",
+    "不含个人或临床记录。同意审核后以化名按 CC BY-SA 4.0 发布。",
+    "निजी या नैदानिक रिकॉर्ड नहीं। मॉडरेशन के बाद छद्म नाम से CC BY-SA 4.0 प्रकाशन स्वीकार है।"
+  ],
+  "Submit assessment": [
+    "Enviar evaluación",
+    "Gutachten einreichen",
+    "提交评议",
+    "समीक्षा भेजें"
+  ],
+  "I did not author, commission or assist this submission. I have relevant expertise and no conflict of interest. Otherwise, abstain.": [
+    "No escribí, encargué ni ayudé a preparar este aporte. Tengo experiencia pertinente y ningún conflicto de interés. En otro caso debo abstenerme.",
+    "Ich habe diesen Beitrag weder erstellt noch beauftragt noch daran mitgewirkt. Ich bin fachkundig und ohne Interessenkonflikt. Andernfalls enthalte ich mich.",
+    "我未撰写、委托或协助此项提交。我具备相关专业知识且无利益冲突，否则应回避。",
+    "मैंने इसे लिखा, बनवाया या इसमें मदद नहीं की। मेरे पास संबंधित विशेषज्ञता है और हितों का टकराव नहीं है। अन्यथा मैं भाग नहीं लूँगा।"
+  ],
+  "How should reviewers report uncertainty?": [
+    "¿Cómo comunicar la incertidumbre?",
+    "Unsicherheit richtig dokumentieren",
+    "如何报告不确定性？",
+    "अनिश्चितता कैसे दर्ज करें?"
+  ],
+  "Review a contribution": [
+    "Revisar un aporte",
+    "Beitrag prüfen",
+    "审阅贡献",
+    "योगदान जाँचें"
+  ],
+  "Can another reader find the evidence, identify the main uncertainty and explain what would change the verdict? The original draft is in French.": [
+    "¿Se puede encontrar la fuente, señalar la incertidumbre y explicar qué cambiaría la conclusión? Original en francés.",
+    "Sind Quelle, Unsicherheit und Gründe für eine andere Entscheidung erkennbar? Original auf Französisch.",
+    "能否找到证据、识别主要不确定性并说明什么会改变结论？原文为法语。",
+    "क्या स्रोत, अनिश्चितता और निष्कर्ष बदलने की शर्त स्पष्ट हैं? मूल फ्रेंच में है।"
+  ],
+  "AI-assisted": [
+    "Con IA",
+    "Mit KI",
+    "AI 辅助",
+    "AI सहायक"
+  ],
+  "Human": [
+    "Humano",
+    "Mensch",
+    "人工",
+    "मानव"
+  ],
+  "Copy public link": [
+    "Copiar enlace",
+    "Link kopieren",
+    "复制链接",
+    "लिंक कॉपी करें"
+  ],
+  "Limitations": [
+    "Limitaciones",
+    "Grenzen",
+    "局限",
+    "सीमाएँ"
+  ],
+  "Reports & decisions": [
+    "Informes y decisiones",
+    "Gutachten und Entscheidungen",
+    "评议与决定",
+    "रिपोर्ट और फैसले"
+  ],
+  "Independent reports stay hidden from other reviewers until a decision. Community comments are moderated.": [
+    "Los informes independientes se ocultan hasta decidir. Comentarios moderados.",
+    "Unabhängige Gutachten bleiben bis zur Entscheidung verborgen. Kommentare werden moderiert.",
+    "独立意见在决定前不向其他审阅者展示。社区评论需审核。",
+    "निर्णय तक स्वतंत्र समीक्षाएँ दूसरों से छिपी रहती हैं। टिप्पणियाँ जाँची जाती हैं।"
+  ],
+  "Review status": [
+    "Estado",
+    "Prüfstatus",
+    "审阅状态",
+    "समीक्षा स्थिति"
+  ],
+  "formal opinion(s)": [
+    "informes formales",
+    "Gutachten",
+    "份正式意见",
+    "औपचारिक मत"
+  ],
+  "comment(s)": [
+    "comentarios",
+    "Kommentare",
+    "条评论",
+    "टिप्पणियाँ"
+  ],
+  "Two independent reviews, including a verified scientific reviewer. Disagreement requires another scientist. An independent maintainer records the decision.": [
+    "Dos revisiones independientes, una científica. Un segundo científico arbitra desacuerdos. Un responsable independiente registra la decisión.",
+    "Zwei unabhängige Gutachten, eines wissenschaftlich. Bei Dissens weiteres Fachgutachten. Unabhängige Leitung dokumentiert die Entscheidung.",
+    "两份独立评议，至少一名经核验的科学审阅人。分歧由另一名科学专家仲裁，独立负责人记录决定。",
+    "दो स्वतंत्र समीक्षाएँ, एक वैज्ञानिक की। मतभेद में दूसरा वैज्ञानिक और निर्णय दर्ज करने के लिए स्वतंत्र जिम्मेदार व्यक्ति।"
+  ],
+  "Project acceptance applies to this work only. It is not clinical validation.": [
+    "La aceptación solo afecta a este trabajo. No es validación clínica.",
+    "Annahme gilt nur für den Beitrag. Keine klinische Bestätigung.",
+    "项目通过仅针对这份工作，不是临床验证。",
+    "स्वीकृति केवल इस काम के लिए है। नैदानिक सत्यापन नहीं।"
+  ],
+  "Download public record": [
+    "Descargar registro público",
+    "Öffentlichen Bericht laden",
+    "下载公开记录",
+    "सार्वजनिक रिकॉर्ड डाउनलोड"
+  ],
+  "Review queue": [
+    "Cola de revisión",
+    "Prüfliste",
+    "待审队列",
+    "समीक्षा कतार"
+  ],
+  "report(s)": [
+    "informes",
+    "Berichte",
+    "份意见",
+    "रिपोर्ट"
+  ],
+  "Reviewer credits": [
+    "Créditos de revisión",
+    "Anerkennung",
+    "审阅贡献",
+    "समीक्षा श्रेय"
+  ],
+  "One credit per published independent review, including corrections and negative findings.": [
+    "Un crédito por revisión independiente publicada, incluidas correcciones y resultados negativos.",
+    "Ein Punkt pro veröffentlichtem unabhängigem Gutachten, auch für Korrekturen und negative Befunde.",
+    "每份已发表独立评议计一分，包括更正和阴性结果。",
+    "प्रति प्रकाशित स्वतंत्र समीक्षा एक श्रेय, सुधार और नकारात्मक निष्कर्ष सहित।"
+  ],
+  "Start": [
+    "Empezar",
+    "Start",
+    "开始",
+    "शुरू"
+  ],
+  "Drafts": [
+    "Borradores",
+    "Entwürfe",
+    "草稿",
+    "मसौदे"
+  ],
+  "Tracking": [
+    "Seguimiento",
+    "Verfolgung",
+    "跟踪",
+    "स्थिति"
+  ],
+  "Everyone": [
+    "Para todos",
+    "Für alle",
+    "大众",
+    "सभी"
+  ],
+  "Science": [
+    "Ciencia",
+    "Forschung",
+    "科学",
+    "विज्ञान"
+  ],
+  "Development": [
+    "Desarrollo",
+    "Entwicklung",
+    "开发",
+    "विकास"
+  ],
+  "Organizations": [
+    "Organizaciones",
+    "Organisationen",
+    "机构",
+    "संस्थाएँ"
+  ],
+  "Community": [
+    "Comunidad",
+    "Gemeinschaft",
+    "社区",
+    "समुदाय"
+  ],
+  "Reviewer": [
+    "Revisor",
+    "Gutachter",
+    "审阅人",
+    "समीक्षक"
+  ],
+  "Maintainer": [
+    "Responsable",
+    "Verantwortliche",
+    "负责人",
+    "जिम्मेदार"
+  ],
+  "Approve": [
+    "Aprobar",
+    "Annehmen",
+    "通过",
+    "स्वीकार"
+  ],
+  "Reject": [
+    "Rechazar",
+    "Ablehnen",
+    "拒绝",
+    "अस्वीकार"
+  ],
+  "Owner": [
+    "Propietario",
+    "Inhaber",
+    "所有者",
+    "स्वामी"
+  ],
+  "Comment": [
+    "Comentar",
+    "Kommentieren",
+    "评论",
+    "टिप्पणी"
+  ],
+  "Received": [
+    "Recibido",
+    "Erhalten",
+    "已接收",
+    "प्राप्त"
+  ],
+  "Expired": [
+    "Caducado",
+    "Abgelaufen",
+    "已过期",
+    "समाप्त"
+  ],
+  "Stopped": [
+    "Detenido",
+    "Gestoppt",
+    "已停止",
+    "रुका"
+  ],
+  "Active": [
+    "Activo",
+    "Aktiv",
+    "活跃",
+    "सक्रिय"
+  ],
+  "Editing": [
+    "Edición",
+    "Bearbeitung",
+    "编辑",
+    "संपादन"
+  ],
+  "Open for review": [
+    "Abrir revisión",
+    "Prüfung öffnen",
+    "开放审阅",
+    "समीक्षा खोलें"
+  ],
+  "Scientific reviewer": [
+    "Revisor científico",
+    "Fachgutachter",
+    "科学审阅人",
+    "वैज्ञानिक समीक्षक"
+  ],
+  "Scientific opinion needed": [
+    "Se necesita evaluación científica",
+    "Fachgutachten benötigt",
+    "需科学评议",
+    "वैज्ञानिक राय चाहिए"
+  ],
+  "Independent arbitration needed": [
+    "Arbitraje independiente necesario",
+    "Unabhängige Klärung erforderlich",
+    "需要独立仲裁",
+    "स्वतंत्र मध्यस्थता चाहिए"
+  ],
+  "Final decision needed": [
+    "Decisión pendiente",
+    "Entscheidung ausstehend",
+    "等待最终决定",
+    "अंतिम निर्णय बाकी"
+  ],
+  "Revision requested": [
+    "Revisión solicitada",
+    "Überarbeitung nötig",
+    "需要修改",
+    "संशोधन चाहिए"
+  ],
+  "AI & exercises": [
+    "IA y ejercicios",
+    "KI und Übungen",
+    "AI 和练习",
+    "AI और अभ्यास"
+  ],
+  "Papers to screen": [
+    "Artículos por revisar",
+    "Artikel sichten",
+    "筛选文章",
+    "लेखों की जाँच"
+  ],
+  "One mission": [
+    "Una tarea",
+    "Eine Aufgabe",
+    "单次任务",
+    "एक कार्य"
+  ],
+  "Spare quota": [
+    "Cuota libre",
+    "Freies Kontingent",
+    "剩余额度",
+    "शेष कोटा"
+  ],
+  "Idle computer": [
+    "Equipo inactivo",
+    "Inaktiver Rechner",
+    "空闲电脑",
+    "निष्क्रिय कंप्यूटर"
+  ],
+  "Web agent": [
+    "Agente web",
+    "Web-Agent",
+    "网络智能体",
+    "वेब एजेंट"
+  ],
+  "Propose a mission": [
+    "Proponer una tarea",
+    "Aufgabe vorschlagen",
+    "建议任务",
+    "कार्य सुझाएँ"
+  ],
+  "Appraise a paper": [
+    "Evaluar un artículo",
+    "Artikel bewerten",
+    "评估文章",
+    "लेख का आकलन"
+  ],
+  "Build the community": [
+    "Crear comunidad",
+    "Gemeinschaft aufbauen",
+    "建设社区",
+    "समुदाय बनाना"
+  ],
+  "Form a scientific board": [
+    "Formar comité científico",
+    "Fachbeirat gründen",
+    "组建科学委员会",
+    "वैज्ञानिक समिति"
+  ],
+  "Choose research questions": [
+    "Elegir preguntas",
+    "Fragen auswählen",
+    "选择研究问题",
+    "शोध प्रश्न चुनना"
+  ],
+  "Reproduce findings": [
+    "Reproducir resultados",
+    "Befunde reproduzieren",
+    "复现结果",
+    "नतीजे दोहराना"
+  ],
+  "Investigate new findings": [
+    "Investigar hallazgos",
+    "Neue Befunde untersuchen",
+    "调查新发现",
+    "नए निष्कर्ष जाँचना"
+  ],
+  "Independent validation": [
+    "Validación independiente",
+    "Unabhängige Prüfung",
+    "独立验证",
+    "स्वतंत्र सत्यापन"
+  ],
+  "Clinical studies": [
+    "Estudios clínicos",
+    "Klinische Studien",
+    "临床研究",
+    "नैदानिक अध्ययन"
+  ],
+  "Patient benefit": [
+    "Beneficio para pacientes",
+    "Patientennutzen",
+    "患者获益",
+    "रोगी लाभ"
+  ],
+  "Long-term recovery": [
+    "Recuperación duradera",
+    "Langzeitverlauf",
+    "长期康复",
+    "दीर्घकालीन स्वास्थ्य"
+  ],
+  "Roadmap": [
+    "Hoja de ruta",
+    "Fahrplan",
+    "路线图",
+    "कार्ययोजना"
+  ],
+  "Manage roles and releases": [
+    "Gestionar roles y publicaciones",
+    "Rollen und Freigaben",
+    "管理角色和发布",
+    "भूमिकाएँ और प्रकाशन"
+  ],
+  "You sponsored or authored this contribution. You cannot vote or make the decision.": [
+    "Eres autor o promotor. No puedes votar ni decidir.",
+    "Als Autor oder Auftraggeber darfst du weder abstimmen noch entscheiden.",
+    "你是作者或委托人，不能投票或作出决定。",
+    "लेखक या प्रायोजक मतदान या निर्णय नहीं कर सकता।"
+  ],
+  "Your assessment is recorded for this version.": [
+    "Tu evaluación está registrada para esta versión.",
+    "Gutachten für diese Fassung erfasst.",
+    "此版本的审阅已记录。",
+    "इस संस्करण की आपकी समीक्षा दर्ज हुई।"
+  ],
+  "Record decision": [
+    "Registrar decisión",
+    "Entscheidung erfassen",
+    "记录决定",
+    "फैसला दर्ज करें"
+  ],
+  "Read the reports below. Resolve objections and record dissent. The outcome is constrained by independent votes.": [
+    "Lee los informes, resuelve objeciones y documenta desacuerdos. Los votos independientes limitan la decisión.",
+    "Gutachten lesen, Einwände klären, Dissens dokumentieren. Unabhängige Stimmen begrenzen die Entscheidung.",
+    "阅读评议，处理异议并记录分歧。决定受独立意见约束。",
+    "रिपोर्ट पढ़ें, आपत्तियाँ सुलझाएँ और मतभेद दर्ज करें। निर्णय स्वतंत्र मतों से तय होता है।"
+  ],
+  "Public rationale": [
+    "Justificación pública",
+    "Öffentliche Begründung",
+    "公开理由",
+    "सार्वजनिक कारण"
+  ],
+  "I checked all formal reviews and reasons for privacy, source accuracy, relevant expertise and independence. Publish these reports and the decision.": [
+    "He comprobado privacidad, fuentes, competencia e independencia de todos los informes formales y motivos. Publicar informes y decisión.",
+    "Ich habe alle Gutachten und Gründe auf Datenschutz, Quellen, Fachkenntnis und Unabhängigkeit geprüft. Berichte und Entscheidung veröffentlichen.",
+    "我已核查所有正式评议和理由的隐私、来源准确性、相关专长与独立性。同意发布评议和决定。",
+    "सभी औपचारिक मतों और तर्कों की गोपनीयता, स्रोत, विशेषज्ञता और निष्पक्षता जाँची। रिपोर्ट और निर्णय प्रकाशित करें।"
+  ],
+  "Publish decision": [
+    "Publicar decisión",
+    "Entscheidung veröffentlichen",
+    "发布决定",
+    "निर्णय प्रकाशित करें"
+  ],
+  "A different role is needed for the next opinion.": [
+    "El siguiente informe requiere otro rol.",
+    "Für das nächste Gutachten ist eine andere Rolle nötig.",
+    "下一份评议需要其他角色。",
+    "अगले मत के लिए अलग भूमिका चाहिए।"
+  ],
+  "Assess one version independently. One final opinion per account.": [
+    "Un dictamen independiente por cuenta y versión.",
+    "Ein unabhängiges Gutachten pro Konto und Fassung.",
+    "每个账户每版只能提交一份独立评议。",
+    "हर संस्करण पर एक खाते से एक स्वतंत्र मत।"
+  ],
+  "Feedback does not count towards acceptance. If applying to be a formal reviewer, wait for role approval before commenting.": [
+    "Los comentarios no cuentan para aceptar. Si solicitas rol de revisor espera la aprobación antes de comentar.",
+    "Kommentare zählen nicht zur Annahme. Bei Rollenantrag erst die Freigabe abwarten, dann kommentieren.",
+    "评论不计入正式评议。若申请正式审阅，请等待角色获批后再发言。",
+    "टिप्पणी स्वीकृति मत नहीं है। औपचारिक समीक्षक बनना हो तो पहले भूमिका की मंजूरी लें।"
+  ],
+  "required": [
+    "obligatorio",
+    "erforderlich",
+    "必填",
+    "अनिवार्य"
+  ],
+  "optional": [
+    "opcional",
+    "optional",
+    "可选",
+    "वैकल्पिक"
+  ],
+  "Check the primary source and the limits of each claim.": [
+    "Comprueba la fuente, los límites y la afirmación.",
+    "Quelle, Grenzen und Aussage prüfen.",
+    "核实原始来源、局限及结论。",
+    "मूल स्रोत, सीमाएँ और दावा जाँचें।"
+  ],
+  "Not public": [
+    "No público",
+    "Nicht öffentlich",
+    "未公开",
+    "गैर सार्वजनिक"
+  ],
+  "Hide": [
+    "Ocultar",
+    "Ausblenden",
+    "隐藏",
+    "छिपाएँ"
+  ],
+  "Publish comment": [
+    "Publicar comentario",
+    "Kommentar veröffentlichen",
+    "发布评论",
+    "टिप्पणी प्रकाशित करें"
+  ],
+  "Copied": [
+    "Copiado",
+    "Kopiert",
+    "已复制",
+    "कॉपी हुआ"
+  ],
+  "Record changed. Reload before continuing.": [
+    "Registro modificado. Vuelve a cargar.",
+    "Eintrag geändert. Neu laden.",
+    "记录已更改，请刷新。",
+    "रिकॉर्ड बदला। दोबारा लोड करें।"
+  ],
+  "Not confirmed. Check your role, text lengths and plain HTTPS references, then retry.": [
+    "Sin confirmar. Verifica tu rol, la longitud y los enlaces HTTPS.",
+    "Nicht bestätigt. Rolle, Länge und HTTPS-Links prüfen.",
+    "未确认。请检查角色、长度和 HTTPS 链接。",
+    "पुष्टि नहीं हुई। भूमिका, लंबाई और HTTPS लिंक जाँचें।"
+  ],
+  "Saved.": [
+    "Guardado",
+    "Gespeichert",
+    "已保存",
+    "सहेजा गया"
+  ],
+  "Owner controls": [
+    "Administración",
+    "Verwaltung",
+    "管理",
+    "प्रशासन"
+  ],
+  "Verify identity, experience in the relevant field and conflicts outside this form. A URL alone is insufficient. Assign only trusted roles.": [
+    "Verifica identidad, experiencia y conflictos fuera del formulario. Un enlace no basta. Solo roles de confianza.",
+    "Identität, Fachkenntnis und Konflikte extern prüfen. Ein Link reicht nicht. Nur vertrauenswürdige Personen zulassen.",
+    "在表单外核实身份、相关经验和利益冲突。仅凭网址不足以授权。",
+    "पहचान, अनुभव और हितों की जाँच अलग से करें। केवल लिंक पर्याप्त नहीं। विश्वसनीय लोगों को ही जिम्मेदारी दें।"
+  ],
+  "Roles": [
+    "Roles",
+    "Rollen",
+    "角色",
+    "भूमिकाएँ"
+  ],
+  "Verify and assign": [
+    "Verificar y asignar",
+    "Prüfen und zuweisen",
+    "核验并授权",
+    "जाँचकर सौंपें"
+  ],
+  "Revoke / decline": [
+    "Revocar o rechazar",
+    "Entziehen oder ablehnen",
+    "撤销或拒绝",
+    "हटाएँ या अस्वीकारें"
+  ],
+  "Opted-in drafts": [
+    "Borradores autorizados",
+    "Freigegebene Entwürfe",
+    "同意公开的草稿",
+    "सहमति वाले मसौदे"
+  ],
+  "Recent actions": [
+    "Acciones recientes",
+    "Letzte Aktionen",
+    "最近操作",
+    "हाल की गतिविधि"
+  ],
+  "Confirm verification and this role change?": [
+    "¿Confirmas verificación y cambio de rol?",
+    "Prüfung und Rollenwechsel bestätigen?",
+    "确认核验和角色变更？",
+    "सत्यापन और भूमिका बदलने की पुष्टि करें?"
+  ],
+  "No sensitive data or unsupported medical claims? Make draft public?": [
+    "¿Verificaste que no hay datos sensibles ni afirmaciones sin respaldo? ¿Publicar?",
+    "Keine sensiblen Daten oder unbelegten Behauptungen? Veröffentlichen?",
+    "已确认不含敏感数据或无依据的医学主张？是否公开？",
+    "संवेदनशील डेटा या अप्रमाणित चिकित्सा दावा नहीं है? प्रकाशित करें?"
+  ],
+  "No active review files.": [
+    "Sin revisiones activas",
+    "Keine laufenden Prüfungen",
+    "暂无审阅",
+    "कोई समीक्षा नहीं"
+  ],
+  "Open review workspace": [
+    "Abrir revisión",
+    "Prüfbereich öffnen",
+    "打开审阅区",
+    "समीक्षा खोलें"
+  ]
+}
 function translate6(a,b){
  if(loc6==='fr')return b
  if(loc6==='en')return a
@@ -143,6 +922,7 @@ function bindAI7(p){
 const simpleNames8={"UC-01": ["Explain the project in one sentence", "Expliquer le projet en une phrase"], "UC-02": ["Check a scientific reference", "Vérifier une référence scientifique"], "UC-03": ["Audit the synthetic check", "Auditer le contrôle fictif"], "UC-04": ["Review an imaging question", "Évaluer une question en imagerie"], "UC-05": ["Test the contribution workflow", "Tester le parcours de contribution"], "UC-06": ["Offer a community workshop", "Proposer un atelier participatif"], "UC-07": ["Define fair review rules", "Définir les règles de relecture"], "UC-08": ["Compare two conflicting studies", "Comparer deux études qui se contredisent"], "UC-09": ["How do we describe uncertainty?", "Comment signaler une incertitude ?"], "UC-10": ["Make trial terminology clearer", "Simplifier le langage des essais"], "UC-11": ["Prepare a question for patient groups", "Préparer une question pour les associations"], "UC-12": ["Check how long patients were followed", "Vérifier la durée du suivi"], "UC-13": ["Design a dataset license checklist", "Créer une grille de licences"], "UC-14": ["Map missing expertise", "Identifier les expertises manquantes"]}
 function plain8(k){
  const key=String(k).replace(/-v[0-9]+$/,'')
+ if(['imaging','survival','relapse'].includes(key))return ({imaging:'IRM / MRI',survival:t('Survival','Survie'),relapse:t('Trials','Essais')})[key]
  if(simpleNames8[key])return t(...simpleNames8[key])
  if(key.startsWith('PMID-'))return 'PubMed · '+key.slice(5)
  if(key.startsWith('J-'))return t('Research log assignment','Mission du journal')
@@ -150,6 +930,20 @@ function plain8(k){
  return t('Contribution','Contribution')
 }
 
+function requestReview11(p){
+ if(p.decision||!/^(?:UC-\d\d|PMID-\d{1,8}|R0[1-9]-[12]|J-[a-f0-9]{16}|imaging|survival|relapse)(?:-v\d+)?$/.test(p.paper))return ''
+ return `<details><summary>${t('Request expert review on X','Demander une relecture sur X')}</summary>
+ <p class=note>${t('Check expertise and conflicts before tagging one person. Only a signed review here counts.','Vérifiez la spécialité et les conflits d’intérêts avant de mentionner une personne. Seul un avis signé ici peut valider la mission.')}</p>
+ <label>${t('Expert’s X handle','Compte X de l’expert')}<input type=text id=handle11 placeholder="@…" maxlength=16 autocomplete=off></label>
+ <p id=message11></p><a id=compose11 hidden target="_blank" rel="noopener noreferrer" class=btn>${t('Review post on X','Relire le post sur X')} ↗</a></details>`
+}
+function xDraft11(handle,id){
+ const tag=handle.trim().replace(/^@/,'')
+ if(!/^[A-Za-z0-9_]{1,15}$/.test(tag))return null
+ const text='@'+tag+' '+t('Would you be willing to review the sources and limitations of this public Ewing sarcoma research contribution on Until Cured? It awaits independent review.','Accepteriez-vous de vérifier les sources et les limites de cette contribution sur le sarcome d’Ewing ? Elle attend une relecture indépendante sur Until Cured.')
+ const link='https://untilcured.org/review.html'+url(id)
+ return {text,link,href:'https://twitter.com/intent/tweet?'+new URLSearchParams({text,url:link})}
+}
 function render6(){
  nav()
  const d=detail,p=d.paper,u=d.user
@@ -159,20 +953,27 @@ function render6(){
  $('main').innerHTML=`<div class=heading><small>${esc(plain8(p.mission))} · V${p.version} · ${when(p.created)}</small><h1>${title}</h1>
  <p>${p.mission==='UC-09'?t('Can another reader find the evidence, identify the main uncertainty and explain what would change the verdict? The original draft is in French.','Une autre personne peut-elle retrouver la preuve, identifier la limite décisive et dire ce qui changerait le verdict ?'):t('Check the primary source and the limits of each claim.','Vérifiez la source et les limites de chaque affirmation.')}</p></div>
  <div class=layout><div><article><div class=row><small>${esc(p.author)} · ${p.assistance==='ai'?t('AI-assisted','Avec IA'):t('Human','Sans IA')}</small><button class=ghost id=share>${t('Copy public link','Copier le lien public')}</button></div>
- <p class=body>${esc(p.contribution)}</p><h3>${t('Limitations','Limites')}</h3><p class=body>${esc(p.limitations)}</p>${source(p.source)}${aiReview7()}</article>
+ <p class=body>${esc(p.contribution)}</p><h3>${t('Limitations','Limites')}</h3><p class=body>${esc(p.limitations)}</p>${source(p.source)}${requestReview11(p)}${aiReview7()}</article>
  <section><h2>${t('Reports & decisions','Avis et décisions')}</h2>
  ${p.decision?`<small>${label(p.decision)} · ${esc(p.chair)} · ${when(p.decided)}</small><p class=body>${esc(p.reason)}</p>`:''}
  <p class=note>${t('Independent reports stay hidden from other reviewers until a decision. Community comments are moderated.','Les avis indépendants restent masqués aux autres relecteurs jusqu’à la décision. Les commentaires sont modérés.')}</p>
  ${d.reports.map(x=>`<div class=mini><small>${esc(x.id)} · ${label(x.role)} · ${when(x.created)}${x.ai?' · IA':''}</small><h3>${label(x.verdict)}</h3><p class=body>${esc(x.reason)}</p>${source(x.source)}${x.visible?'':'<p class=note>'+t('Not public','Non public')+'</p>'}${u?.owner&&x.role==='community'?'<button data-alias="'+esc(x.id)+'" data-show="'+(!x.visible)+'">'+(x.visible?t('Hide','Masquer'):t('Publish comment','Publier le commentaire'))+'</button>':''}</div>`).join('')}
  </section></div><aside><section><small>${t('Review status','État de la relecture')}</small>
- <h2>${label(d.state)}</h2><div class=steps><i class="${d.count?'yes':''}"></i><i class="${d.count>=2&&d.expert?'yes':''}"></i><i class="${p.decision?'yes':''}"></i></div>
+ <h2>${label(d.state)}</h2><div class=steps><i class="${d.count?'yes':''}"></i><i class="${d.expert?'yes':''}"></i><i class="${p.decision?'yes':''}"></i></div>
  <b>${d.count} ${t('formal opinion(s)','avis formel(s)')} · ${d.community} ${t('comment(s)','commentaire(s)')}</b>
- <p>${t('Two independent reviews, including a verified scientific reviewer. Disagreement requires another scientist. An independent maintainer records the decision.','Deux avis indépendants dont un scientifique vérifié. En cas de désaccord, un autre scientifique arbitre. Un responsable indépendant acte la décision.')}</p>
+ <p>${t('An independent verified scientist can approve a mission. Disagreement requires arbitration. The signed-in author earns one point per accepted agent mission.','Un scientifique indépendant vérifié peut valider une mission. Un désaccord impose un arbitrage. Une mission d’agent validée rapporte un point au compte qui l’a lancée.')}</p>
  <p class=note>${t('Project acceptance applies to this work only. It is not clinical validation.','L’acceptation porte sur ce travail uniquement. Elle ne constitue pas une validation clinique.')}</p><button class=ghost id=export>${t('Download public record','Exporter le dossier public')}</button></section>
  <section id=your>${actions(d)}</section>
  <section id=queue><h3>${t('Review queue','File de relecture')} · ${active}</h3>${queue.map(x=>`<div class=mini><a href="${url(x.paper)}">${esc(plain8(x.mission))} · V${x.version}</a><br>${label(x.decision||'open')} · ${x.counted} ${t('report(s)','avis')}</div>`).join('')}</section>
  <section><h3>${t('Reviewer credits','Crédits de relecture')}</h3><p class=note>${t('One credit per published independent review, including corrections and negative findings.','Un crédit par avis indépendant publié, y compris les corrections et les résultats négatifs.')}</p>${d.credits.map(x=>esc(x.alias)+' · '+x.n).join('<br>')}</section>
  </aside></div><div id=admin></div><p class=note>Until Cured · CC BY-SA 4.0 · <a href="https://github.com/axelmamou-mani-sys/until-cured/tree/main/docs">GitHub</a></p>`
+ if($('handle11'))$('handle11').oninput=()=>{
+  const draft=xDraft11($('handle11').value,p.paper),a=$('compose11')
+  $('message11').textContent=draft?draft.text+' '+draft.link:t('Enter one valid handle.','Indiquez un seul compte valide.')
+  a.hidden=!draft
+  if(draft)a.href=draft.href
+  else a.removeAttribute('href')
+ }
  bindAI7(p)
  $('share').onclick=async()=>{try{await navigator.clipboard.writeText(link);$('share').textContent=t('Copied','Copié')}catch{$('msg').textContent=link}}
  $('export').onclick=async()=>{try{const record=await get('paper?paper='+encodeURIComponent(key))

@@ -1,0 +1,74 @@
+{
+  "R01-1": {
+    "title": "Link reports to trials and flag overlapping cohorts. Provide identifiers, dates and reasons for exclusions.",
+    "assignment": "Link reports to trials and flag overlapping cohorts. Provide identifiers, dates and reasons for exclusions. Use public evidence only. Provide a planning note. Two readers reconcile extractions. Record the source, denominator, follow-up and usage rights per outcome or explicitly accept limitations."
+  },
+  "R01-2": {
+    "title": "Compare registered and reported rEECur outcomes. List missing data, custodians and access conditions.",
+    "assignment": "Compare registered and reported rEECur outcomes. List missing data, custodians and access conditions. Use public evidence only. Provide a planning note. Two readers reconcile extractions. Record the source, denominator, follow-up and usage rights per outcome or explicitly accept limitations."
+  },
+  "R02-1": {
+    "title": "Compare the rEECur question with guidance and ongoing trials. Cite prior answers and gaps.",
+    "assignment": "Compare the rEECur question with guidance and ongoing trials. Cite prior answers and gaps. Use public evidence only. Provide a planning note. A clinician and patient advocate document relevance. A scientific lead accepts responsibility and specifies what would change a decision."
+  },
+  "R02-2": {
+    "title": "Draft one page covering population, comparator, expected benefit, time frame and decisions for three possible outcomes.",
+    "assignment": "Draft one page covering population, comparator, expected benefit, time frame and decisions for three possible outcomes. Use public evidence only. Provide a planning note. A clinician and patient advocate document relevance. A scientific lead accepts responsibility and specifies what would change a decision."
+  },
+  "R03-1": {
+    "title": "Test UC-09 on two reports of the same trial. Document errors and disagreements with precise sources.",
+    "assignment": "Test UC-09 on two reports of the same trial. Document errors and disagreements with precise sources. Use public evidence only. Provide a planning note. Independent reproduction meets a predefined tolerance. Report discrepancies, missing data and sensitivity to assumptions."
+  },
+  "R03-2": {
+    "title": "Describe how to reproduce a published estimate. Look for conflicting findings and record assumptions and limitations.",
+    "assignment": "Describe how to reproduce a published estimate. Look for conflicting findings and record assumptions and limitations. Use public evidence only. Provide a planning note. Independent reproduction meets a predefined tolerance. Report discrepancies, missing data and sensitivity to assumptions."
+  },
+  "R04-1": {
+    "title": "Compile a handoff with sources, negative findings, uncertainty, usage limits and decision requested.",
+    "assignment": "Compile a handoff with sources, negative findings, uncertainty, usage limits and decision requested. Use public evidence only. Provide a planning note. A centre agrees to the scope, names a lead and documents its decision. A literature project may end with a public synthesis."
+  },
+  "R04-2": {
+    "title": "List skills and resources needed, proposed roles and review date. Do not imply a partnership.",
+    "assignment": "List skills and resources needed, proposed roles and review date. Do not imply a partnership. Use public evidence only. Provide a planning note. A centre agrees to the scope, names a lead and documents its decision. A literature project may end with a public synthesis."
+  },
+  "R05-1": {
+    "title": "List positive and negative public studies for the selected lead. Separate preclinical and human evidence.",
+    "assignment": "List positive and negative public studies for the selected lead. Separate preclinical and human evidence. Use public evidence only. Provide a planning note. An institutional report addresses reproducibility, limitations and safety. Experts justify any move toward a trial application."
+  },
+  "R05-2": {
+    "title": "Prepare a register of safety, feasibility and translation concerns for experts.",
+    "assignment": "Prepare a register of safety, feasibility and translation concerns for experts. Use public evidence only. Provide a planning note. An institutional report addresses reproducibility, limitations and safety. Experts justify any move toward a trial application."
+  },
+  "R06-1": {
+    "title": "Map sites using public registries. Outline low and high recruitment estimates with assumptions. No patient contact.",
+    "assignment": "Map sites using public registries. Outline low and high recruitment estimates with assumptions. No patient contact. Use public evidence only. Provide a planning note. Sponsor confirms budget, supply, centres and feasibility. Registration and all required permissions precede enrolment."
+  },
+  "R06-2": {
+    "title": "List responsibilities, funding, manufacturing, protections for minors and necessary approvals to confirm.",
+    "assignment": "List responsibilities, funding, manufacturing, protections for minors and necessary approvals to confirm. Use public evidence only. Provide a planning note. Sponsor confirms budget, supply, centres and feasibility. Registration and all required permissions precede enrolment."
+  },
+  "R07-1": {
+    "title": "Compare registered endpoints with patient priorities. Separate response, recurrence, survival, toxicity and quality of life.",
+    "assignment": "Compare registered endpoints with patient priorities. Separate response, recurrence, survival, toxicity and quality of life. Use public evidence only. Provide a planning note. Qualified teams assess each phase against the protocol. Evidence must support meaningful clinical benefit relative to harms before seeking access."
+  },
+  "R07-2": {
+    "title": "Identify stopping rules, planned analyses and publication of negative findings in public protocols.",
+    "assignment": "Identify stopping rules, planned analyses and publication of negative findings in public protocols. Use public evidence only. Provide a planning note. Qualified teams assess each phase against the protocol. Evidence must support meaningful clinical benefit relative to harms before seeking access."
+  },
+  "R08-1": {
+    "title": "For one country document approval, benefit assessment, funding and availability with official sources.",
+    "assignment": "For one country document approval, benefit assessment, funding and availability with official sources. Use public evidence only. Provide a planning note. Verify official decisions and actual availability with centres for each indication and territory."
+  },
+  "R08-2": {
+    "title": "Map geographic, financial and organisational barriers and propose a measure for each.",
+    "assignment": "Map geographic, financial and organisational barriers and propose a measure for each. Use public evidence only. Provide a planning note. Verify official decisions and actual availability with centres for each indication and territory."
+  },
+  "R09-1": {
+    "title": "Specify an aggregate follow-up table with time points, denominators, losses, recurrence, survival, harms and quality of life.",
+    "assignment": "Specify an aggregate follow-up table with time points, denominators, losses, recurrence, survival, harms and quality of life. Use public evidence only. Provide a planning note. Independent teams assess long-term outcomes, uncertainty and follow-up losses. Reassess on each update."
+  },
+  "R09-2": {
+    "title": "Compare short and long reports from the same cohort. Document changes and unresolved questions.",
+    "assignment": "Compare short and long reports from the same cohort. Document changes and unresolved questions. Use public evidence only. Provide a planning note. Independent teams assess long-term outcomes, uncertainty and follow-up losses. Reassess on each update."
+  }
+}

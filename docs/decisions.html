@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Until Cured · Research log</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:36px 22px 80px;max-width:760px;background:#030507;color:#f5f8fc;font:17px/1.58 system-ui;overflow-wrap:anywhere}
+h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.04em;line-height:1.08}
+a,small{color:#bbdcff}
+p,summary{color:#c6d1de}
+article{border-block:1px solid #293340;margin:24px 0;padding:16px 0}
+textarea,button{background:#0e151d;color:white;border:1px solid #405065;padding:14px;border-radius:12px;font:inherit}
+textarea{width:100%;margin:12px 0}
+label{display:block;margin:10px 0}
+button{cursor:pointer;background:#bbdcff;color:#08121c;font-weight:600;margin-top:16px}
+button:disabled{opacity:.5}
+#status{color:#bbdcff}
+
+</style>
+<a id="back">Until Cured</a><h1 id="h"></h1><main id="box"></main><p id="status" role="status"></p>
+<script>
+
+const param=new URLSearchParams(location.search),fr=param.get('lang')==='fr',t=(a,b)=>fr?b:a,$=x=>document.getElementById(x)
+document.documentElement.lang=t('en','fr')
+$('h').textContent=t('Scientific review','Décision scientifique')
+$('back').href='https://untilcured.org/?lang='+t('en','fr')+'#journal'
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+async function api(action,body={}){
+ const r=await fetch('/v8/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+ const j=await r.json();if(!r.ok)throw Error(j.error);return j
+}
+function error(e){
+ const txt={login:t('Sign in to review this proposal.','Connectez-vous pour examiner cette proposition.'),scientist:t('A verified scientist role is required.','Un rôle scientifique vérifié est requis.'),conflict:t('An author cannot sign this synthesis.','Un auteur de ces travaux ne peut pas valider la synthèse.'),fields:t('Check the declaration and give 40–800 characters of public reasoning. No links or personal data.','Vérifiez la déclaration et indiquez entre 40 et 800 caractères de justification publique, sans lien ni donnée personnelle.')}
+ $('status').textContent=txt[e.message]||t('Unavailable or changed. Return to the journal and refresh.','Indisponible ou modifié. Revenez au journal et actualisez.')
+ if(e.message==='login')$('box').innerHTML='<a target="_top" href="/signin-with-chatgpt?return_to='+encodeURIComponent(location.pathname+location.search)+'">'+t('Sign in with ChatGPT','Se connecter avec ChatGPT')+'</a>'
+ if(e.message==='scientist')$('box').innerHTML='<a href="/review?paper=UC-09&lang='+t('en','fr')+'#your">'+t('Apply for a role','Demander un rôle')+'</a>'
+}
+api('check').then(data=>{
+ const p=data.proposal
+ if(!p||p.id!==param.get('id'))return error(Error('stale'))
+ $('box').innerHTML=`<small>${data.revision} · ${p.id}</small><h2>${p.title[+fr]}</h2><p>${p.brief[+fr]}</p><a target="_blank" rel="noopener" href="${p.source}">${esc(p.reference)}</a> ${p.kind==='overlap'?'<a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/37651654/">PMID 37651654</a>':''}
+ <article>${data.sections.map(s=>`<h3>${esc(s.tag)} · ${s.ids.length}</h3>${s.excerpts.map(e=>`<p>${esc(e.id)} · ${esc(e.text)}</p><p>${esc(e.limit)}</p>`).join('')}`).join('')}${data.signals.map(s=>`<p>${esc(s.key)} · ${esc(s.ids.join(', '))}</p>`).join('')}<b>${t('Accepted contributions','Contributions acceptées')} · ${data.entries.length}</b>${data.entries.map(x=>`<details><summary>${esc(x.paper)}</summary><p>${esc(x.contribution)}</p><p>${esc(x.limitations)}</p><p>${esc(x.reason)}</p><a target="_blank" rel="noopener" href="/review?paper=${encodeURIComponent(x.paper)}">${t('Open record','Dossier complet')}</a></details>`).join('')}<p>${t('Shared references to check','Références communes à vérifier')} · ${data.overlaps.length}</p></article>
+ <form><label><input required type="radio" name="vote" value="release"> ${data.entries.length?t('Accept this digest and open this task','Approuver la synthèse et ouvrir cette mission'):t('Open this initial task only','Ouvrir cette mission initiale uniquement')}</label>
+ <label><input type="radio" name="vote" value="hold"> ${t('Set aside this proposal','Écarter cette proposition')}</label>
+ <label>${t('Public rationale · 40–800 characters, no private data or links','Justification publique · 40 à 800 caractères, sans donnée privée ni lien')}<textarea name="reason" minlength="40" maxlength="800" rows="5" required></textarea></label>
+ <label><input type="checkbox" required> ${t('I have checked the records and the scope. I am independent and agree to publish this final decision under my alias. No clinical endorsement.','J’ai vérifié les dossiers et le périmètre. Je déclare mon indépendance et accepte la publication de cette décision définitive sous pseudonyme. Elle ne vaut pas validation clinique.')}</label>
+ <button>${t('Publish decision','Publier la décision')}</button></form>`
+ const f=document.querySelector('form')
+ f.onsubmit=async e=>{e.preventDefault();const button=f.querySelector('button');button.disabled=true
+ try{await api('decide',{revision:data.revision,id:p.id,independent:true,checked:true,verdict:f.elements.vote.value,reason:f.elements.reason.value})
+ f.remove();$('status').textContent=t('Recorded. Return to the research log to see the decision.','Décision enregistrée. Elle est visible dans le journal.')}
+ catch(e){error(e);button.disabled=false}}
+}).catch(error)
+</script></html>
