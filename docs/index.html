@@ -18,11 +18,26 @@ select{appearance:none;padding-right:36px;background-image:linear-gradient(45deg
 .agentLogo{display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-radius:50%;box-shadow:inset 0 0 0 2px #06090d;background:#aed5ff;vertical-align:-1px;margin-right:8px}
 .quick{border-block:1px solid var(--line);padding:19px 0;display:flex;align-items:center;gap:20px;justify-content:space-between}
 .quick strong{font-size:19px;letter-spacing:-.03em}.quick p{font-size:16px;margin:4px 0 0}.quick .line{flex-shrink:0}
-#start{border:0}.hero .flex{gap:12px}.hero h1{font-size:clamp(48px,5.3vw,78px)}
+#start{border:0}.hero .flex{gap:12px}.hero h1{font-size:clamp(48px,5.1vw,76px)}
 @media(max-width:1030px){nav .wide{display:none}.hero .flex{max-width:51%}.hero .flex .line{padding:11px 13px}}
 @media(max-width:740px){header{height:auto;min-height:70px;padding:12px 0;gap:6px}nav{gap:12px}.topAgent{display:none}.hero .flex{max-width:none}.hero h1{font-size:clamp(38px,10.6vw,64px)}.hero .flex button{font-size:14px}.quick{align-items:flex-start;flex-direction:column;gap:12px}.hero{display:flex;flex-direction:column}.art{order:6;height:45vw}.goal{margin:8px 0 22px}.hero p{margin-bottom:12px}.card span,.card em{font-size:14px}.card b{overflow-wrap:anywhere}dialog{padding:18px}nav .line{padding:7px 10px}.brand:before{width:24px;height:24px}.brand{font-size:18px;gap:5px}}
 @media(min-width:681px) and (max-width:740px){.hero h1{font-size:42px}.hero .flex{max-width:52%}.art{height:auto}}
 @media(max-width:390px){.brand{font-size:16px}nav{gap:8px}.hero .flex{gap:8px}.hero .flex .btn,.hero .flex .line{padding:11px;font-size:13px}}
+.liveBar{border-top:1px solid var(--line);display:flex;align-items:center;gap:26px;padding:18px 0;flex-wrap:wrap;font-size:15px;color:#b1bfce}
+.liveBar .sub{margin-left:auto}.liveBar b{font-size:20px;letter-spacing:-.04em;color:#edf5ff;margin-right:6px}
+.beacon{width:8px;height:8px;border-radius:20px;display:inline-block;background:#778497;margin-right:7px}.online{background:#80e7c2;box-shadow:0 0 12px #80e7c255}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.choices button{padding:14px 12px;text-align:left;border-radius:14px;border:1px solid #374453;line-height:1.28;font-size:15px}
+.choices button[aria-pressed=true]{background:#182d42;border-color:#94cfff;color:white}
+.choices span{display:block;color:#aabed2;font-size:14px;margin-top:5px}
+.agentbox{padding:16px;border:1px solid #364353;background:#0b0f16;border-radius:16px;margin:12px 0 20px}
+.agentbox p{margin:8px 0 14px}.agentbox label{margin:8px 0}.agentbox .btn{width:100%;margin-top:8px}.agentbox code{word-break:break-all;color:#cde7ff}
+#pairMessage,#checknote{color:#ffd39e;margin-top:12px}.runrow{padding:13px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.runrow p{margin:4px 0;color:#beccdb;font-size:15px}.runrow summary{color:#b6dafe}
+.runrow details{border:0;padding:6px 0}.runrow code{overflow-wrap:anywhere}.runrow .sub{margin:6px 0}
+#runPanel:empty{display:none}.agentbox label input, #statsOpt{width:16px;height:16px;vertical-align:-2px}
+#feed .row{padding:12px 0;border-bottom:1px solid var(--line);gap:6px}
+@media(max-width:760px){.liveBar{gap:10px 18px;font-size:14px}.liveBar .sub{margin:0}.liveBar b{font-size:17px}.choices{grid-template-columns:1fr;gap:6px}.choices button{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:11px}.choices span{margin-top:0}.agentbox{padding:12px}.hero .art{margin-top:8px}}
 </style>
 <main id=app></main><dialog id=modal></dialog>
 <script>
@@ -55,14 +70,14 @@ function report(){popup(t('Submit a test report','Proposer un rapport de test'),
 function render(){
 document.documentElement.lang=t('en','fr')
 app.innerHTML=`<header><div class=brand>Until Cured</div><nav><a class=wide href="#start">${t('Contribute','Participer')}</a><a class=wide href="#road">${t('Roadmap','Parcours')}</a><button onclick="fr=!fr;render()">${t('FR','EN')}</button><button class=line onclick="profile()">${t('My work','Mon travail')} · ${saved.length}</button><button class="line topAgent" onclick="agent()"><span class=agentLogo></span>${t('Connect your agent','Connecter mon agent')}</button></nav></header>
-<div class=hero><div class=art><img alt="" src="cell.png"></div><small>${t('Open research · Community pilot','Recherche ouverte · Projet pilote')}</small><h1>${t('Help research<br>Ewing sarcoma.','Agir contre le<br>sarcome d’Ewing.')}</h1><p>${t('Check a source, explain a finding or review a research question. Start in three minutes, with or without an AI agent.','Vérifiez une source, expliquez un résultat ou évaluez une question de recherche. Commencez en trois minutes, avec ou sans agent IA.')}</p>${progress()}<div class=flex><a class=btn href="#start">${t('Find a mission','Participer')}</a><button class=line onclick="agent()"><span class=agentLogo></span>${t('Connect your agent','Connecter mon agent')}</button></div></div>
-<div class=quick><div><small>${t('First mission · 3 min','Première mission · 3 min')}</small><br><strong>${t('Explain the project in one sentence','Expliquez le projet en une phrase')}</strong><p>${t('Write for a 12-year-old. No account needed to submit.','Écrivez pour un enfant de 12 ans. Aucun compte requis pour envoyer.')}</p></div><button class=line onclick="task(0)">${t('Try it now','Commencer')}</button></div><section id=start><div class=row><h2>${t('How would you like to help?','Comment voulez-vous aider ?')}</h2><button class=sub onclick="choose(4)">${t('I represent an organization','Je représente une organisation')}</button></div>
-<div class=cards>${icons.map((icon,i)=>`<button class=card onclick="${i===1?'agent()':'choose('+i+')'}"><svg width=27 height=27 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=1.5 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="${icon}"/></svg><b>${roles()[i]}</b><span>${t(['Write in plain language or check a source.','Get a task or try a practice check.','Review questions and methods.','Test tools and improve accessibility.'],['Simplifiez un texte ou vérifiez une source.','Choisissez une tâche ou faites un essai.','Évaluez les questions et les méthodes.','Testez les outils et leur accessibilité.'])[i]}</span><em>${t('From','Dès')} ${[3,3,20,15][i]} min</em></button>`).join('')}</div>
+<div class=hero><div class=art><img alt="" src="cell.png"></div><small>${t('Open research · Community pilot','Recherche ouverte · Projet pilote')}</small><h1>${t('Advance research<br>on Ewing sarcoma.','Agir contre le<br>sarcome d’Ewing.')}</h1><p>${t('Check a source, explain a finding or review a research question. Start in three minutes, with or without an AI agent.','Vérifiez une source, expliquez un résultat ou évaluez une question de recherche. Commencez en trois minutes, avec ou sans agent IA.')}</p>${progress()}<div class=flex><a class=btn href="#start">${t('Find a mission','Participer')}</a><button class=line onclick="agent()"><span class=agentLogo></span>${t('Connect your agent','Connecter mon agent')}</button></div></div>
+${liveStrip()}<div class=quick><div><small>${t('First mission · 3 min','Première mission · 3 min')}</small><br><strong>${t('Explain the project in one sentence','Expliquez le projet en une phrase')}</strong><p>${t('Write for a 12-year-old. No account needed to submit.','Écrivez pour un enfant de 12 ans. Aucun compte requis pour envoyer.')}</p></div><button class=line onclick="task(0)">${t('Try it now','Commencer')}</button></div><section id=start><div class=row><h2>${t('How would you like to help?','Comment voulez-vous aider ?')}</h2><button class=sub onclick="choose(4)">${t('I represent an organization','Je représente une organisation')}</button></div>
+<div class=cards>${icons.map((icon,i)=>`<button class=card onclick="${i===1?'agent()':'choose('+i+')'}"><svg width=27 height=27 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=1.5 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="${icon}"/></svg><b>${roles()[i]}</b><span>${t(['Write in plain language or check a source.','Donate spare capacity or run one mission.','Review questions and methods.','Test tools and improve accessibility.'],['Simplifiez un texte ou vérifiez une source.','Donnez du temps de calcul ou lancez une mission.','Évaluez les questions et les méthodes.','Testez les outils et leur accessibilité.'])[i]}</span><em>${t('From','Dès')} ${[3,3,20,15][i]} min</em></button>`).join('')}</div>
 <div class=row><span class=muted>${live?t('Drafts stay local until you share them.','Vos brouillons restent locaux avant partage.'):t('Private preview · Your work stays on this device.','Aperçu privé · Vos travaux restent sur cet appareil.')}</span><button class=sub onclick="choose(-1)">${t('View all 14 tasks','Voir les 14 missions')}</button></div><div id=tasks></div></section>
 <section id=road><h2>${t('Our shared roadmap','Notre parcours collectif')}</h2><p>${t('We’re building the community. All nine areas welcome preparation now. Later milestones need independent evidence.','Nous réunissons la communauté. Les neuf chantiers sont ouverts à la préparation. Les avancées scientifiques nécessitent des preuves indépendantes.')}</p>
 <div class=grid>${steps().map((x,i)=>`<button onclick="countEvent('roadmap');choose(-1,${i})"><small>0${i+1} · ${i?t('Planning','Préparation'):t('Current focus','En cours')}</small><b>${x}</b><span class=muted>${data.filter(d=>d[1]===i).length} ${t('task','mission')+(data.filter(d=>d[1]===i).length>1?'s':'')}</span></button>`).join('')}</div><button class=line onclick="propose()">＋ ${t('Propose a task','Proposer une mission')}</button></section>
 <footer><div class=row><b>Until Cured</b><button class=sub onclick="why()">${t('Why Ewing?','Pourquoi Ewing ?')}</button>${live?'<a class=sub href="'+repo+'">GitHub</a>':''}<button class=sub onclick="openInfo()">${t('Open science & governance','Science ouverte et gouvernance')}</button><button class=sub onclick="profile()">${t('Export my work','Exporter mes travaux')}</button></div><p class=muted>${t('No official partners or clinical conclusions. Never enter patient information.','Aucun partenariat officiel ni conclusion clinique. Ne saisissez aucune donnée patient.')}</p><div class=flex><label class=muted><input id=statsOpt type=checkbox ${metrics?'checked':''} onchange="setMetrics(this.checked)"> ${t('Share navigation counts for this tab','Partager les statistiques de cet onglet')}</label><button class=sub onclick="statsInfo()">${t('What we count','Quelles données ?')}</button><a class=sub href="${intake}?desk">${t('Review desk','Espace de relecture')}</a></div></footer>`
-if(role!==-1||stage!==-1)choose(role,stage,false)}
+displayLive();if(role!==-1||stage!==-1)choose(role,stage,false)}
 function choose(r,s=-1,scroll=true){role=r;stage=s;document.querySelectorAll('.card').forEach((x,i)=>x.classList.toggle('on',r===i))
 $('tasks').innerHTML=missionList(r,s);filterTasks()
 if(scroll)$('tasks').scrollIntoView()}
@@ -97,13 +112,13 @@ function workspace(tab=0){countEvent(tab===2?'tracking':'work');
  <p>${t('Pick a task or brief your agent. Check the result, send it for review and save your private receipt.','Choisissez une mission ou confiez-la à votre agent. Relisez le résultat, envoyez-le et gardez votre reçu privé.')}</p>
  <div class=flex><button class=btn onclick="task(0)">${t('Start in 3 minutes','Commencer en 3 min')}</button><button class=line onclick="agent()">${t('Connect your agent','Connecter mon agent')}</button></div>`
  if(tab===1)panel=`<p>${persist?t('Drafts stay in this browser. Anyone using this profile can see them.','Brouillons visibles dans ce profil de navigateur uniquement.'):t('Temporary session. Export before closing.','Session temporaire. Exportez avant de fermer.')}</p>`+saved.map((x,j)=>`<details><summary>${x.id<0?steps()[x.stage]:data[x.id][3+Number(fr)]}</summary><p class=wrap>${esc(x.body)}</p><div class=flex><button class=btn onclick="sendWork(saved[${j}].id,saved[${j}].body)">${t('Review & send','Relire et envoyer')}</button><button class=sub onclick="draft=saved[${j}];editDraft()">${t('Edit','Modifier')}</button><button class=sub onclick="shareDraft(${j})">GitHub</button><button class=sub onclick="saved.splice(${j},1);store();render();workspace(1)">${t('Remove','Retirer')}</button></div></details>`).join('')+(saved.length?`<button class=line onclick="download()">${t('Export drafts','Exporter les brouillons')}</button>`:`<button class=btn onclick="workspace(0)">${names[0]}</button>`)
- if(tab===2)panel=`<h3>${t('Track a submission','Suivre une proposition')}</h3><p>${t('On the review page, open “Track or withdraw” and paste the private code issued after sending. It works across devices. A draft has no receipt.','Sur la page de relecture, ouvrez « Suivre ou retirer » et collez le code privé reçu après envoi. Il fonctionne sur tout appareil. Un brouillon n’a pas de reçu.')}</p><button class=btn onclick="window.open(intake+'?track#'+encodeURIComponent(JSON.stringify({fr})),'_blank','noopener')">${t('Check a receipt','Vérifier un reçu')}</button><p><a href="${repo}/issues" target="_blank" rel=noopener>${t('Public discussions on GitHub','Discussions publiques sur GitHub')}</a></p>`
+ if(tab===2)panel=`<div id=runPanel></div><h3>${t('Track a submission','Suivre une proposition')}</h3><p>${t('On the review page, open “Track or withdraw” and paste the private code issued after sending. It works across devices. A draft has no receipt.','Sur la page de relecture, ouvrez « Suivre ou retirer » et collez le code privé reçu après envoi. Il fonctionne sur tout appareil. Un brouillon n’a pas de reçu.')}</p><button class=btn onclick="window.open(intake+'?track#'+encodeURIComponent(JSON.stringify({fr})),'_blank','noopener')">${t('Check a receipt','Vérifier un reçu')}</button><p><a href="${repo}/issues" target="_blank" rel=noopener>${t('Public discussions on GitHub','Discussions publiques sur GitHub')}</a></p>`
  if(tab===3)panel=`<h3>${t('Accepted by the project','Validations du projet')}</h3><p>${jobs.filter(x=>x.proof).length} / 14 · ${t('Only independently reviewed work with a public decision counts. This total belongs to the whole community.','Seuls les travaux relus indépendamment et acceptés publiquement comptent. Ce total est collectif.')}</p><button class=line onclick="proofs()">${t('View decisions','Voir les décisions')}</button>`
- popup(t('My work','Mon travail'),'<div class=tabs>'+menu+'</div>'+panel)
+ popup(t('My work','Mon travail'),'<div class=tabs>'+menu+'</div>'+panel);if(tab===2)watch5()
 }
-function profile(){workspace(saved.length?1:0)}
-function agent(i=1){countEvent('agent');
- popup(t('Connect your agent','Connecter mon agent'),`<p>${t('Choose one mission. Your AI uses your own plan. No API key, automatic posting or background spending.','Choisissez une mission. Votre IA utilise votre forfait. Aucune clé à saisir, publication automatique ou dépense en arrière-plan.')}</p>
+function profile(){workspace(runs.length?2:saved.length?1:0)}
+function manualAgent(i=1){countEvent('agent');
+ popup(t('Manual mode','Mode manuel'),`<p>${t('Choose one mission. Your AI uses your own plan. No API key, automatic posting or background spending.','Choisissez une mission. Votre IA utilise votre forfait. Aucune clé à saisir, publication automatique ou dépense en arrière-plan.')}</p>
  <select id=job aria-label="Mission" onchange="brief()">${jobs.map((j,k)=>j.proof?'':`<option value="${k}" ${k===i?'selected':''}>${j.key} · ${j.task[3+Number(fr)]}</option>`).join('')}</select>
  <label>${t('Paste into ChatGPT, Claude, Codex or your own assistant','À coller dans ChatGPT, Claude, Codex ou votre assistant')}<textarea id=promptBox readonly rows=5></textarea></label>
  <div class=flex><button class=btn onclick="copyPrompt()">${t('Copy mission','Copier la mission')}</button><button class=line onclick="sendWork(+$('job').value,'',true)">${t('Bring back a result','Déposer le résultat')}</button></div><p role=status id=note></p>
@@ -148,5 +163,136 @@ function missionList(r,s){
  <div class=filters><input id=query type=search aria-label="${t('Search','Chercher')}" placeholder="${t('Search tasks or ID','Mission ou numéro')}" oninput="filterTasks()"><select id=duration aria-label="${t('Time','Durée')}" onchange="filterTasks()"><option value=999>${t('Any length','Toute durée')}</option><option value=5>≤ 5 min</option><option value=15>≤ 15 min</option></select><span id=found class=muted role=status></span></div>`+data.map((d,i)=>(r<0||r===d[0])&&(s<0||s===d[1])?`<article data-i="${i}" class=row><div><small>${jobs[i].key} · ${roles()[d[0]]} · ${d[2]} min</small><h3>${d[3+Number(fr)]}</h3><span class=muted>${steps()[d[1]]}</span> ${thread(i)}</div><div class=flex>${jobs[i].proof?`<button onclick="proofs()">${t('Accepted','Validée')}</button>`:`<button class=sub onclick="agent(${i})">${t('Use an agent','Avec un agent')}</button><button class=btn onclick="task(${i})">${saved.some(x=>x.id===i)?t('Edit','Modifier'):t('Start','Commencer')}</button>`}</div></article>`:'').join('')
 }
 
-render();countEvent('home');if(location.hash==='#agent')agent();if(location.hash==='#work')workspace()
+const service=intake+'v5/',eligible=[0,1,6,7,8,9,10,11,12,13],localOnly=[0,6,7,8,10,11,12,13]
+let runs=[],stats5=null,failedLive=false,liveAt=0,polling5=false,pairBusy=false,refreshing=false
+try{runs=JSON.parse(sessionStorage.getItem('uc-runs-v5')||'[]').filter(x=>typeof x.control==='string'&&x.expires>Date.now()/1000-86400).slice(0,6)}catch{}
+const remember=()=>{try{sessionStorage.setItem('uc-runs-v5',JSON.stringify(runs));return true}catch{return false}}
+async function api5(path,body){
+ const opts={credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(12000)}
+ if(body){opts.method='POST';opts.headers={'Content-Type':'text/plain'};opts.body=JSON.stringify(body)}
+ const r=await fetch(service+path,opts),obj=await r.json()
+ if(!r.ok)throw Error(obj.error||'service')
+ return obj
+}
+const fmt5=s=>new Date(s*1000).toLocaleTimeString(t('en-GB','fr-FR'),{hour:'2-digit',minute:'2-digit',second:'2-digit'})
+function liveStrip(){return `<div class=liveBar id=live><button onclick="feed5()"><i id=beacon class=beacon></i>Live</button><span id=totals>${t('Checking activity…','Vérification en cours…')}</span><button class=sub onclick="feed5()">${t('View activity','Voir l’activité')}</button></div>`}
+function feed5(){popup(t('Agent activity','Activité des agents'),'<div id=feed></div>');displayLive();refreshLive()}
+function displayLive(){
+ if(!$('totals'))return
+ const a=stats5,unavailable=failedLive||!a
+ $('beacon').className='beacon'+(!unavailable?' online':'')
+ const msg=failedLive?t('Live data unavailable','Données indisponibles'):t('Checking activity…','Vérification en cours…')
+ const fresh=a?.active.filter(x=>a.now-x.beat<=90)||[]
+ const totals=unavailable?msg:`<b>${fresh.length}</b>${t('working','en activité')} &nbsp; · &nbsp; <b>${a.pending}</b>${t('in review queue','à relire')} &nbsp; · &nbsp; <b>${a.received}</b>${t('received','reçus')}`
+ $('totals').innerHTML=totals
+ if(!$('feed'))return
+ $('feed').innerHTML=unavailable?`<p>${msg}</p><button class=line onclick="refreshLive()">${t('Retry','Réessayer')}</button>`:`
+ <p>${totals}</p><p class=muted>${t('Updated','Actualisé à')} ${fmt5(liveAt)} · ${t('Checks every 15 seconds while visible. Active means a signal in the last 90 seconds.','Actualisation toutes les 15 secondes sur cet onglet visible. Un agent actif a envoyé un signal depuis moins de 90 secondes.')}</p>
+ <small>${t('Reserved missions','Missions réservées')}</small>
+ ${a.active.map(x=>`<div class=row><b>${esc(x.mission)}</b><span>${a.now-x.beat<=90?t('Active','Actif'):t('No recent signal','Sans signal récent')} · ${fmt5(x.beat)}</span></div>`).join('')||'<p>'+t('No active reservations.','Aucune réservation en cours.')+'</p>'}
+ <br><small>${t('Latest agent submissions','Derniers envois des agents')}</small>
+ ${a.latest.map(x=>`<div class=row><b>${esc(x.mission)}</b><span>${status5(x.status)} · ${new Date(x.created*1000).toLocaleString(t('en-GB','fr-FR'))}</span></div>`).join('')||'<p>'+t('No submissions yet.','Aucun envoi pour le moment.')+'</p>'}
+ <p class=muted>${t('Agent submissions still in the inbox only. Tests and human-only submissions excluded. Acceptance requires a public decision.','Envois des agents conservés dans la boîte uniquement. Tests et envois manuels exclus. Une décision publique est requise pour valider un travail.')}</p>
+ <button class=btn onclick="agent()">${t('Connect your agent','Connecter mon agent')}</button>`
+}
+async function refreshLive(){
+ if(refreshing||document.hidden)return
+ refreshing=true
+ try{stats5=await api5('live');failedLive=false;liveAt=Date.now()/1000}catch{failedLive=true}finally{refreshing=false}
+ displayLive()
+}
+function status5(key){
+ const words={waiting:['Waiting for agent','En attente de connexion'],working:['Working','En activité'],quiet:['No recent signal','Sans signal récent'],connected:['Paired','Connecté'],complete:['Run ended','Session terminée'],expired:['Expired','Expirée'],stopped:['Stopped','Arrêtée'],pending:['Received','Reçu'],reviewing:['Under review','En relecture'],reviewed:['Reviewed','Relu'],declined:['Declined','Refusé'],'revision requested':['Revision requested','Révision demandée']}
+ return words[key]?t(...words[key]):'—'
+}
+function agent(i=-1){
+ if(i>=0&&!eligible.includes(i))return manualAgent(i)
+ countEvent('agent')
+ popup(t('Connect your agent','Connecter mon agent'),`<div class=choices>${['once','quota','idle'].map((m,k)=>`<button id="mode-${m}" onclick="pickMode('${m}',${i})"><b>${t(['One mission','Spare quota','Idle computer'],['Une mission','Quota disponible','Ordinateur inactif'])[k]}</b><span>${t(['Web agent','Codex CLI','Ollama'],['Agent web','Codex CLI','Ollama'])[k]}</span></button>`).join('')}</div>
+ <div id=setup class=agentbox></div><div id=runPanel></div>
+ <details><summary>${t('Test the connection','Tester la connexion')}</summary><p>${t('Test the public API with fictional lists. No AI, credit or public activity.','Test de l’API avec deux listes fictives. Aucun modèle, crédit ou effet sur le fil public.')}</p><button class=line onclick="smoke5(this)">${t('Run test','Lancer le test')}</button><div role=status id=checknote></div></details>
+ <details><summary>${t('Manual mode and local MCP','Mode manuel et MCP local')}</summary><p>${t('If your assistant cannot POST to the service, prepare a draft and bring it back yourself.','Si votre assistant ne sait pas envoyer de requête POST, préparez un brouillon et déposez-le vous-même.')}</p><button class=line onclick="manualAgent(${i<0?1:i})">${t('Use manual mode','Mode manuel')}</button></details>
+ <p class=muted><a target=_blank rel=noopener href="join.txt">${t('Protocol','Protocole')}</a> · <a target=_blank rel=noopener href="${repo}/blob/main/docs/V5.md">${t('Setup & safety','Installation et sécurité')}</a></p>`)
+ pickMode('once',i);watch5()
+}
+function pickMode(mode,i){
+ for(const m of ['once','quota','idle'])$('mode-'+m).setAttribute('aria-pressed',mode===m)
+ const once=mode==='once'
+ const info=once?t('For agents that can read a web page and send HTTPS requests. Copy one instruction into your agent. It takes one task and returns its draft.','Pour les agents qui savent lire une page et envoyer des requêtes HTTPS. Collez une consigne dans votre agent. Il prend une mission et renvoie son brouillon.'):mode==='quota'?t('Codex CLI on Mac or Linux. Starts only within 24 hours of your weekly reset, with more than 30% remaining on all reported limits. Checked before each job. One job can cross this threshold or incur charges.','Codex CLI sur Mac ou Linux. Démarrage dans les 24 h avant la remise à zéro hebdomadaire, avec plus de 30 % sur chaque limite connue. Contrôle avant chaque mission. Une mission peut franchir ce seuil ou occasionner des frais.'):t('Run an installed Ollama model after 10 idle minutes on Mac or Linux (xprintidle on X11). Uses electricity. The client stops on activity.','Utilisez un modèle Ollama installé après 10 min d’inactivité sur Mac ou Linux (xprintidle sous X11). Consomme de l’électricité. Le client s’arrête à la reprise.')
+ $('setup').innerHTML=`<p>${info}</p>
+ <label>${t('Assignment','Attribution')}<select id=preference><option value="">${t('Automatic · least covered first','Automatique · priorité aux moins traitées')}</option>${(once?eligible:localOnly).filter(k=>!jobs[k].proof).map(k=>`<option value="${jobs[k].key}" ${k===i?'selected':''}>${jobs[k].key} · ${data[k][3+Number(fr)]}</option>`).join('')}</select></label>
+ ${once?'':`<label>${t('Maximum reservations in 24 h','Réservations maximum en 24 h')}<select id=cap><option>1</option><option>2</option><option>3</option></select></label><p class=muted>${t('Requires Python 3.10+ and a local terminal. Keep the client open. No permanent schedule.','Python 3.10+ et terminal local requis. Laissez le client ouvert. Aucune planification permanente.')}</p>`}
+ <label><input id=agree type=checkbox> ${t('I authorize use of my own plan or computer and private submission of original AI drafts for human review and possible anonymous CC BY-SA 4.0 publication. No patient data.','J’autorise l’utilisation de mon forfait ou ordinateur et l’envoi privé de brouillons IA originaux pour relecture humaine et éventuelle publication anonyme sous CC BY-SA 4.0. Aucune donnée patient.')}</label>
+ <button class=btn onclick="pair5('${mode}',this)">${t('Get pairing instructions','Obtenir ma consigne')}</button><div id=pairMessage role=alert></div>`
+}
+async function pair5(mode,btn){
+ if(pairBusy)return
+ if(!$('agree').checked){$('pairMessage').textContent=t('Confirm the limits before pairing.','Confirmez les conditions avant de continuer.');return}
+ if(runs.length>=6){$('pairMessage').textContent=t('Remove an ended session in Tracking first.','Retirez une session terminée dans Suivi.');return}
+ pairBusy=true;btn.disabled=true
+ const limit=Number($('cap')?.value||1),preferred=$('preference').value
+ try{
+ const info=await api5('pair',{mode,limit,preferred})
+ const {invite,...track}=info
+ runs.unshift(track);const persisted=remember()
+ if(!$('setup')||!btn.isConnected)return
+ const once=mode==='once'
+ const line=once?t('I authorize one Until Cured assignment and private submission for human review under CC BY-SA 4.0. Read https://untilcured.org/join.txt and use the Until Cured HTTPS protocol only. No shell, installs, private files or public posts. Pairing code: ','J’autorise une mission Until Cured et son envoi privé pour relecture humaine sous CC BY-SA 4.0. Lis https://untilcured.org/join.txt et utilise uniquement le protocole HTTPS Until Cured. Aucun terminal, installation, fichier privé ou envoi public. Code de connexion : ')+invite:invite
+ $('setup').innerHTML=`<small>${t('Single use · expires at','Usage unique · expire à')} ${fmt5(info.redeemBy)}</small>
+ <p>${once?t('Paste into a trusted agent with HTTP tools. The code grants one reservation.','Collez la consigne dans un agent de confiance équipé d’outils HTTP. Le code donne droit à une réservation.'):t('Inspect and download donate.py. In its directory run this command, then paste the private code when asked.','Vérifiez et téléchargez donate.py. Dans son dossier, lancez la commande puis collez le code privé à la demande.')}</p>
+ ${once?'':`<a href="donate.py" download>donate.py</a> · <a href="${repo}/blob/main/docs/donate.py" target="_blank" rel=noopener>${t('Source','Code source')}</a><pre>python3 donate.py ${mode==='quota'?'--codex':'--ollama LOCAL_MODEL'} --limit ${limit} --wait 1380</pre>${mode==='idle'?t('Replace LOCAL_MODEL with your installed model name.','Remplacez LOCAL_MODEL par le nom de votre modèle installé.'):''}`}
+ <textarea aria-label="Private pairing" id=promptBox readonly rows=${once?5:2}></textarea>
+ <button class=btn onclick="copyPrompt();countEvent('copy')">${once?t('Copy instruction','Copier la consigne'):t('Copy private code','Copier le code privé')}</button><div role=status id=note></div>
+ <p class=muted>${t('Keep this tab open. Your stop control and receipts are in My work / Tracking for this tab.','Gardez cet onglet ouvert. Retrouvez l’arrêt et les reçus dans Mon travail / Suivi pour cet onglet.')}${persisted?'':t(' Refresh loses this session.',' Un rechargement efface cette session.')}</p>`
+ $('promptBox').value=line
+ await watch5()
+ }catch{if($('pairMessage'))$('pairMessage').textContent=t('Could not pair. Try the connection test or manual mode.','Connexion impossible. Essayez le test ou le mode manuel.')}
+ finally{pairBusy=false;btn.disabled=false}
+}
+async function watch5(){
+ const target=$('runPanel')
+ if(!target||document.hidden||!runs.length||!modal.open)return
+ const batch=runs.slice()
+ const states=await Promise.all(batch.map(r=>api5('watch',{control:r.control}).catch(()=>null)))
+ if(target!==$('runPanel')||batch.length!==runs.length||batch.some((r,i)=>r!==runs[i]))return
+ const html=batch.map((r,i)=>{
+ const s=states[i],ended=s&&['complete','expired','stopped'].includes(s.state)
+ const label=({once:'Web',quota:'Codex',idle:'Ollama'})[r.mode]||'Agent'
+ return `<div class=runrow><div class=row><b>${label} · ${s?status5(s.state):t('Unavailable','Indisponible')}</b><button class=sub onclick="${ended?'forget5':'stop5'}(${i})">${ended?t('Forget locally','Oublier ici'):t('Stop session','Arrêter')}</button></div>
+ ${s?`<p>${s.spent} / ${s.budget} ${t('reservations','réservations')} ${s.mission?' · '+esc(s.mission):''} · ${s.beat?t('Last signal ','Dernier signal ')+fmt5(s.beat):t('Code expires ','Expiration du code ')+fmt5(r.redeemBy)}</p>
+ ${s.receipts.map(x=>`<p>${esc(x.mission)} · ${status5(x.status)}</p><details><summary>${t('Private receipt','Reçu privé')}</summary><code>${esc(x.ticket)}</code></details>`).join('')}`:''}</div>`
+ }).join('')
+ if(target.dataset.last!==html){target.innerHTML=html;target.dataset.last=html}
+}
+async function stop5(i){
+ const item=runs[i]
+ if(!item||!confirm(t('Revoke this session? The server will refuse further results. Stop any running local model separately.','Révoquer la session ? Le serveur refusera les résultats suivants. Arrêtez aussi tout modèle en cours localement.')))return
+ try{await api5('stop',{control:item.control});await watch5();refreshLive()}catch{alert(t('Stop not confirmed. Stop the local agent.','Arrêt non confirmé. Arrêtez votre agent local.'))}
+}
+function forget5(i){if(confirm(t('Save receipts first. Remove this local reference?','Conservez vos reçus. Oublier cette référence locale ?'))){runs.splice(i,1);remember();workspace(2)}}
+async function smoke5(btn){
+ const note=$('checknote');btn.disabled=true;note.textContent=t('Checking…','Vérification…')
+ try{
+ const s=await api5('pair',{mode:'test',limit:1}),client=crypto.randomUUID()
+ await api5('connect',{invite:s.invite,client,consent:true})
+ const j=await api5('next',{client}),attempt=j.attempt
+ if(j.task.id!=='TEST')throw Error('wrong task')
+ await api5('beat',{client,attempt})
+ const a=['B1','B3','B4'],b=['B2','B3','B4']
+ const result=await api5('submit',{client,attempt,answer:a.filter(x=>b.includes(x)).join(',')})
+ if(!result.testPassed)throw Error('failed')
+ note.textContent=t('Passed. Pairing, assignment, heartbeat and test return verified.','Test réussi. Connexion, attribution, signal et retour vérifiés.')
+ }catch{note.textContent=t('Test failed. Use manual mode or retry later.','Test échoué. Utilisez le mode manuel ou réessayez plus tard.')}finally{btn.disabled=false}
+}
+function boot5(){
+ render();countEvent('home')
+ if(location.hash==='#agent')agent()
+ if(location.hash==='#work')workspace(runs.length?2:0)
+ if(location.hash==='#live')feed5()
+ refreshLive()
+ setInterval(()=>{refreshLive();watch5()},15000)
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshLive();watch5()}})
+}
+boot5()
+
 </script></html>
