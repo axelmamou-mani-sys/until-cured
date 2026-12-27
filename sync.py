@@ -1,18 +1,31 @@
-"""Update hero and public task list from reviewed records."""
-import json,re
+"""Refresh a machine-local snapshot. Only the hosted review service decides status."""
 from pathlib import Path
-def sync(root):
-    path=root/'docs/index.html'
-    jobs=json.loads((root/'docs/missions.json').read_text())
-    if len(jobs)!=14:raise ValueError('Pilot requires 14 records')
-    seen=set()
-    for i,j in enumerate(jobs,1):
-        if j['key']!=f'UC-{i:02}':raise ValueError('Unexpected key')
-        u=j['proof']
-        if u:
-            if not re.fullmatch(r'https://github\.com/axelmamou-mani-sys/until-cured/(issues|pull)/[1-9][0-9]*(#issuecomment-[0-9]+)?',u) or u in seen:raise ValueError('Invalid or duplicate proof')
-            seen.add(u)
-    text=path.read_text()
-    a=text.index('const jobs=');b=text.index('const data=jobs',a)
-    path.write_text(text[:a]+'const jobs='+json.dumps(jobs,ensure_ascii=False).replace('<','\\u003c')+'\n'+text[b:])
-if __name__=='__main__':sync(Path(__file__).parent)
+import json
+import datetime
+import urllib.request
+URL = 'https://until-cured-contributions.rainer-schoo-3713.chatgpt.site/v6/list'
+ROOT = Path(__file__).resolve().parent
+CACHE = ROOT / '.until-cured-snapshot.json'
+
+def unavailable(data):
+    rows = data['papers']
+    if not isinstance(rows, list):
+        raise ValueError('Missing review list')
+    return {p['mission'] for p in rows if p['decision'] in (None, 'accepted')}
+
+def current():
+    with urllib.request.urlopen(URL, timeout=12) as res:
+        if res.geturl() != URL:
+            raise ValueError('Unexpected review redirect')
+        return unavailable(json.loads(res.read(2_000_000)))
+
+def sync():
+    data = dict(at=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                excluded=sorted(current()))
+    pending = CACHE.with_suffix('.tmp')
+    pending.write_text(json.dumps(data))
+    pending.replace(CACHE)
+    print('Local snapshot refreshed', data['at'])
+
+if __name__ == '__main__':
+    sync()

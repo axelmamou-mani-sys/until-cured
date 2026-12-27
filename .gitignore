@@ -4,3 +4,13 @@ __pycache__/
 answer.json
 draft.md
 *.sqlite
+.until-cured-snapshot.json
+.until-cured-snapshot.tmp
+*.pem
+*.key
+.venv/
+node_modules/
+*.sqlite-*
+*.db
+.wrangler/
+
