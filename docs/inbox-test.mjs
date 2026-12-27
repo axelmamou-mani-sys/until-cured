@@ -140,3 +140,17 @@ console.log('PASS publication-specific submission and source match')
 assert.equal((await call('submit',{...litp,ticket:crypto.randomUUID(),mission:'R01-1'})).status,201)
 assert.equal((await call('submit',{...litp,ticket:crypto.randomUUID(),mission:'R09-3'})).status,400)
 console.log('PASS roadmap scope')
+const testWorkerText = readFileSync(new URL('./inbox-worker.mjs',import.meta.url),'utf8')
+const mockedOwner='test-owner@example.org'
+const isolated=testWorkerText.replace(/const OWNER6=[^,]+,SEED6=/,"const OWNER6=await hashForTest(),SEED6=").replace("await hashForTest()","'"+Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(mockedOwner))).toString('hex')+"'")
+const fake=(await import('data:text/javascript;base64,'+Buffer.from(isolated).toString('base64'))).default
+for (const mission of ['PMID-23091096','R01-1']){
+ const item=db.prepare('SELECT rowid AS ref,* FROM submissions WHERE mission=? ORDER BY rowid DESC LIMIT 1').get(mission)
+ const fingerprint=Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify([item.contribution,item.source,item.limitations])))).toString('hex')
+ const release=()=>fake.fetch(new Request('https://test.org/v6/publish',{method:'POST',headers:{Origin:'https://test.org','Content-Type':'application/json','oai-authenticated-user-id':'test-owner','oai-authenticated-user-email':mockedOwner},body:JSON.stringify({ref:item.ref,checked:true,fingerprint})}),{DB})
+ assert.equal((await release()).status,409)
+ db.prepare('UPDATE submissions SET public_author=? WHERE ticket=?').run(author,item.ticket)
+ assert.equal((await release()).status,200)
+ assert.equal((await release()).status,409)
+}
+console.log('PASS moderated release of opted-in PMID and roadmap drafts only')
