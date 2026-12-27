@@ -137,3 +137,6 @@ assert.equal((await call('submit',{...litp,source:'https://example.org'})).statu
 assert.equal((await call('submit',{...litp,share:true})).status,401)
 assert.equal((await call('submit',litp)).status,201)
 console.log('PASS publication-specific submission and source match')
+assert.equal((await call('submit',{...litp,ticket:crypto.randomUUID(),mission:'R01-1'})).status,201)
+assert.equal((await call('submit',{...litp,ticket:crypto.randomUUID(),mission:'R09-3'})).status,400)
+console.log('PASS roadmap scope')
