@@ -38,11 +38,14 @@ select{appearance:none;padding-right:36px;background-image:linear-gradient(45deg
 #runPanel:empty{display:none}.agentbox label input, #statsOpt{width:16px;height:16px;vertical-align:-2px}
 #feed .row{padding:12px 0;border-bottom:1px solid var(--line);gap:6px}
 @media(max-width:760px){.liveBar{gap:10px 18px;font-size:14px}.liveBar .sub{margin:0}.liveBar b{font-size:17px}.choices{grid-template-columns:1fr;gap:6px}.choices button{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:11px}.choices span{margin-top:0}.agentbox{padding:12px}.hero .art{margin-top:8px}}
+header{height:auto;min-height:78px;padding:12px 0}nav{gap:16px}.story{padding:52px 0;scroll-margin-top:12px}.story h2{max-width:880px;margin:12px 0;font-size:clamp(28px,3vw,42px);line-height:1.13}.story p{max-width:810px;line-height:1.6}.story a:not(.btn),.quick a:not(.btn),.story summary small{color:var(--blue)}.story summary small{margin-right:16px}.story summary{font-size:19px}.story details{padding:19px 0}.story details p{margin:12px 0 0}.task6,.notes>div{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;align-items:center;gap:28px;padding:20px 0;overflow-wrap:anywhere}.task6 h3,dialog h3{margin:6px 0;line-height:1.25;font-size:19px;letter-spacing:-.02em;overflow-wrap:anywhere}.task6>div{min-width:0}.notes>div{grid-template-columns:1fr 3fr;align-items:start;color:#c0c9d4}.notes{margin-top:30px}.notes .sub{padding:0 6px;text-decoration:underline}#rows6{margin:16px 0}#chosen6 .row{margin-top:18px;padding:12px 14px;background:#0c1826;border-radius:12px}#pages6 button:disabled{opacity:.35}#start select{max-width:100%}.filters input{background:#0b1118;color:white}.hero .flex{gap:10px}.quick{flex-wrap:wrap}.quick p{max-width:620px}.quick strong{font-size:20px}.hero .links6{margin:18px 0;display:flex;flex-wrap:wrap;gap:18px;color:var(--blue);font-size:15px}.hero .links6 a{color:inherit}.hero .links6 a:hover{text-decoration:underline}
+@media(max-width:850px){.story{padding:30px 0}.notes>div{grid-template-columns:1fr;gap:8px}.task6{gap:8px}.filters input{flex-basis:100%}.hero .flex{max-width:100%}header nav{flex-wrap:wrap}header nav .wide{display:none}.brand{white-space:nowrap}nav{gap:10px}.hero .links6{order:10}.task6 h3{font-size:17px}}@media(max-width:580px){.task6{grid-template-columns:1fr;justify-items:start}.task6 .line{padding:7px 15px}.filters>*{max-width:100%;flex:1 1 130px}.story summary{font-size:17px}.hero .links6{gap:12px}.hero .flex>button,.hero .flex>a{text-align:center}.quick strong{font-size:18px}nav{font-size:13px}}
+.hero .links6{order:0}.hero .links6 button{color:inherit}.hero .links6 button:hover{text-decoration:underline}#g6 .goal{margin-top:8px}.task6:first-child{margin-top:14px}.story a:hover{text-decoration:underline}#rows6 button{white-space:nowrap}nav a:hover{text-decoration:underline}header nav a:not(.wide){color:var(--blue)}.story .filters select{min-width:0}#rows6 .task6 h3{line-height:1.35}#start input{min-width:0}
 </style>
 <main id=app></main><dialog id=modal></dialog>
 <script>
 const $=id=>document.getElementById(id), modal=$('modal'),app=$('app')
-let fr=false,role=-1,stage=-1,saved=[],persist=true;
+let fr=new URLSearchParams(location.search).get('lang')==='fr',role=-1,stage=-1,saved=[],persist=true;
 try{saved=JSON.parse(localStorage.getItem('uc3')||'[]')}catch{persist=false}
 const t=(a,b)=>fr?b:a, esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const icons=['M3 9Q3 2 9 5L12 8L15 5Q21 2 21 9Q21 13 12 21Q3 13 3 9Z','M12 2Q12 12 22 12Q12 12 12 22Q12 12 2 12Q12 12 12 2Z M20 2V7M17.5 4.5H22.5','M8 3H16M10 3V10L4 20Q4 21 6 21H18Q20 21 20 20L14 10V3M8 14H16','M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21']
@@ -54,7 +57,7 @@ const nci='https://www.cancer.gov/types/bone/patient/ewing-treatment-pdq'
 function popup(title,body){modal.innerHTML='<div class=row><small>UNTIL CURED</small><button class=close aria-label="'+t('Close','Fermer')+'" onclick="modal.close()">×</button></div><h2>'+title+'</h2>'+body;if(!modal.open)modal.showModal();modal.scrollTop=0}
 function progress(){
 let n=jobs.filter(j=>j.proof).length,pct=Math.round(100*n/jobs.length)
-return `<div class=goal><div class=row><span>${t('Community pilot','Pilote collectif')}</span><b>${pct}%</b></div><div class=track role=progressbar aria-label="${t('Pilot','Pilote')}" aria-valuenow="${pct}"><div style="width:${pct}%"></div></div><div class=row><span class=muted>${n} / ${jobs.length} ${t('deliverables accepted','livrables acceptés')}</span><button class=sub onclick="proofs()">${t('How we count','Voir le calcul')}</button></div></div>`}
+return `<div class=goal><div class=row><span>${t('14-task pilot · not a cure rate','14 missions · hors résultats cliniques')}</span><b>${loaded6?pct+"%":"—"}</b></div><div class=track role=progressbar aria-label="${t('Pilot','Pilote')}" aria-valuenow="${pct}"><div style="width:${loaded6?pct+"%":"—"}"></div></div><div class=row><span class=muted>${loaded6?n:'—'} / ${jobs.length} ${t('deliverables accepted','livrables acceptés')}</span><button class=sub onclick="proofs()">${t('How we count','Voir le calcul')}</button></div></div>`}
 function proofs(){popup(t('Pilot progress','Avancement du pilote'),'<p>'+t('Each task counts once after independent review and a public acceptance record. This measures the pilot only. It cannot estimate progress toward a cure.','Chaque mission compte une fois après relecture indépendante et acceptation publique. Cet indicateur mesure le pilote. Il ne permet pas de chiffrer la progression vers une guérison.')+'</p>'+jobs.map((j,i)=>'<p>'+j.key+' · '+j.task[3+Number(fr)]+' '+(j.proof?'<a href="'+esc(j.proof)+'">'+t('Evidence','Preuve')+'</a>':t('— Pending','— En attente'))+'</p>').join(''))}
 function thread(i){return live?'<a class=sub target="_blank" rel=noopener href="'+repo+'/issues?q='+encodeURIComponent('is:issue in:title "['+jobs[i].key+']"')+'">'+t('Discussion','Discussion')+'</a>':''}
 async function nativeShare(){try{await navigator.share({title:'Until Cured',text:$('promptBox').value})}catch{$('note').textContent=t('Share cancelled or unavailable.','Partage annulé ou indisponible.')}}
@@ -69,18 +72,13 @@ function report(){popup(t('Submit a test report','Proposer un rapport de test'),
 
 function render(){
 document.documentElement.lang=t('en','fr')
-app.innerHTML=`<header><div class=brand>Until Cured</div><nav><a class=wide href="#start">${t('Contribute','Participer')}</a><a class=wide href="#road">${t('Roadmap','Parcours')}</a><button onclick="fr=!fr;render()">${t('FR','EN')}</button><button class=line onclick="profile()">${t('My work','Mon travail')} · ${saved.length}</button><button class="line topAgent" onclick="agent()"><span class=agentLogo></span>${t('Connect your agent','Connecter mon agent')}</button></nav></header>
-<div class=hero><div class=art><img alt="" src="cell.png"></div><small>${t('Open research · Community pilot','Recherche ouverte · Projet pilote')}</small><h1>${t('Advance research<br>on Ewing sarcoma.','Agir contre le<br>sarcome d’Ewing.')}</h1><p>${t('Check a source, explain a finding or review a research question. Start in three minutes, with or without an AI agent.','Vérifiez une source, expliquez un résultat ou évaluez une question de recherche. Commencez en trois minutes, avec ou sans agent IA.')}</p>${progress()}<div class=flex><a class=btn href="#start">${t('Find a mission','Participer')}</a><button class=line onclick="agent()"><span class=agentLogo></span>${t('Connect your agent','Connecter mon agent')}</button></div></div>
-${liveStrip()}<div class=quick><div><small>${t('First mission · 3 min','Première mission · 3 min')}</small><br><strong>${t('Explain the project in one sentence','Expliquez le projet en une phrase')}</strong><p>${t('Write for a 12-year-old. No account needed to submit.','Écrivez pour un enfant de 12 ans. Aucun compte requis pour envoyer.')}</p></div><button class=line onclick="task(0)">${t('Try it now','Commencer')}</button></div><section id=start><div class=row><h2>${t('How would you like to help?','Comment voulez-vous aider ?')}</h2><button class=sub onclick="choose(4)">${t('I represent an organization','Je représente une organisation')}</button></div>
-<div class=cards>${icons.map((icon,i)=>`<button class=card onclick="${i===1?'agent()':'choose('+i+')'}"><svg width=27 height=27 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=1.5 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="${icon}"/></svg><b>${roles()[i]}</b><span>${t(['Write in plain language or check a source.','Donate spare capacity or run one mission.','Review questions and methods.','Test tools and improve accessibility.'],['Simplifiez un texte ou vérifiez une source.','Donnez du temps de calcul ou lancez une mission.','Évaluez les questions et les méthodes.','Testez les outils et leur accessibilité.'])[i]}</span><em>${t('From','Dès')} ${[3,3,20,15][i]} min</em></button>`).join('')}</div>
-<div class=row><span class=muted>${live?t('Drafts stay local until you share them.','Vos brouillons restent locaux avant partage.'):t('Private preview · Your work stays on this device.','Aperçu privé · Vos travaux restent sur cet appareil.')}</span><button class=sub onclick="choose(-1)">${t('View all 14 tasks','Voir les 14 missions')}</button></div><div id=tasks></div></section>
-<section id=road><h2>${t('Our shared roadmap','Notre parcours collectif')}</h2><p>${t('We’re building the community. All nine areas welcome preparation now. Later milestones need independent evidence.','Nous réunissons la communauté. Les neuf chantiers sont ouverts à la préparation. Les avancées scientifiques nécessitent des preuves indépendantes.')}</p>
-<div class=grid>${steps().map((x,i)=>`<button onclick="countEvent('roadmap');choose(-1,${i})"><small>0${i+1} · ${i?t('Planning','Préparation'):t('Current focus','En cours')}</small><b>${x}</b><span class=muted>${data.filter(d=>d[1]===i).length} ${t('task','mission')+(data.filter(d=>d[1]===i).length>1?'s':'')}</span></button>`).join('')}</div><button class=line onclick="propose()">＋ ${t('Propose a task','Proposer une mission')}</button></section>
+app.innerHTML=`<header><div class=brand>Until Cured</div><nav><a class=wide href="#evidence">${t('Evidence','Synthèse')}</a><a href="${reviewLink()}">${t('Review','Relire')}</a><a class=wide href="#start">${t('Contribute','Participer')}</a><a class=wide href="#road">${t('Roadmap','Parcours')}</a><button onclick="fr=!fr;render()">${t('FR','EN')}</button><button class=line onclick="profile()">${t('My work','Mon travail')} · ${saved.length}</button><button class="line topAgent" onclick="agent()"><span class=agentLogo></span>${t('Connect your agent','Connecter mon agent')}</button></nav></header>
+<div class=hero><div class=art><img alt="" src="cell.png"></div><small>${t('Open research · Community pilot','Recherche ouverte · Projet pilote')}</small><h1>${t('Advance research<br>on Ewing sarcoma.','Agir contre le<br>sarcome d’Ewing.')}</h1><p>${t('Check a source, explain a finding or review a research question. Start in three minutes, with or without an AI agent.','Vérifiez une source, expliquez un résultat ou évaluez une question de recherche. Commencez en trois minutes, avec ou sans agent IA.')}</p><div id=g6>${progress()}</div><div class=flex><a class=btn href="#start" onclick="reset6()">${t('Browse all tasks','Voir toutes les tâches')}</a><button class=line onclick="draw6(true)">↝ ${t('Pick for me','Choisir pour moi')}</button></div><div class=links6><button onclick="agent()"><span class=agentLogo></span>${t('Connect your agent','Connecter mon agent')}</button><a href="#evidence">${t('Evidence','Synthèse')}</a><a href="#road">${t('Roadmap','Parcours')}</a></div></div>
+${liveStrip()}<div class=quick><div><small>UC-09 · <span id=badge6></span></small><br><strong>${t('Can you spot what this draft misses?','Que manque-t-il à cette grille ?')}</strong><p>${t('Check how reviewers should report uncertainty. Anyone can read it. Formal decisions require verified reviewers.','Vérifiez comment signaler une incertitude. Lecture libre, décisions réservées aux relecteurs habilités.')}</p></div><a class=line href="${reviewLink()}">${t('Review UC-09','Relire UC-09')} →</a></div>
+${board6()}${synthesis6()}${roadmap6()}
 <footer><div class=row><b>Until Cured</b><button class=sub onclick="why()">${t('Why Ewing?','Pourquoi Ewing ?')}</button>${live?'<a class=sub href="'+repo+'">GitHub</a>':''}<button class=sub onclick="openInfo()">${t('Open science & governance','Science ouverte et gouvernance')}</button><button class=sub onclick="profile()">${t('Export my work','Exporter mes travaux')}</button></div><p class=muted>${t('No official partners or clinical conclusions. Never enter patient information.','Aucun partenariat officiel ni conclusion clinique. Ne saisissez aucune donnée patient.')}</p><div class=flex><label class=muted><input id=statsOpt type=checkbox ${metrics?'checked':''} onchange="setMetrics(this.checked)"> ${t('Share navigation counts for this tab','Partager les statistiques de cet onglet')}</label><button class=sub onclick="statsInfo()">${t('What we count','Quelles données ?')}</button><a class=sub href="${intake}?desk">${t('Review desk','Espace de relecture')}</a></div></footer>`
-displayLive();if(role!==-1||stage!==-1)choose(role,stage,false)}
-function choose(r,s=-1,scroll=true){role=r;stage=s;document.querySelectorAll('.card').forEach((x,i)=>x.classList.toggle('on',r===i))
-$('tasks').innerHTML=missionList(r,s);filterTasks()
-if(scroll)$('tasks').scrollIntoView()}
+displayLive();paint6()}
+function choose(r){modal.close();reset6(r);$('start').scrollIntoView()}
 function why(){popup(t('Why Ewing sarcoma?','Pourquoi le sarcome d’Ewing ?'),`<p>${t('This rare cancer most often affects adolescents and young adults. Outcomes are worse when it has spread. We want to help researchers check which findings hold up across studies.','Ce cancer rare touche surtout les adolescents et les jeunes adultes. Le pronostic est moins favorable en cas de métastases. Nous voulons aider les chercheurs à vérifier quels résultats se retrouvent dans plusieurs études.')}</p><a href="${nci}" target="_blank" rel=noopener>National Cancer Institute</a><p>${t('Two public studies report results from cell lines. Specialists still need to assess comparability and permissions. These studies alone cannot establish a cure.','Deux études publiques décrivent des résultats sur des lignées cellulaires. Les spécialistes devront vérifier leur comparabilité et les droits de réutilisation. Ces études seules ne démontrent pas de guérison.')}</p><div class=flex>${['GSE176190','GSE61950'].map(x=>'<a target="_blank" rel=noopener href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc='+x+'">'+x+'</a>').join('')}</div><br><button class=btn onclick="modal.close();choose(0)">${t('Try a first task','Essayer une mission')}</button>`)}
 function openInfo(){popup(t('Open by design','Un projet ouvert'),t('<p>Everyone can propose work and request feedback. Document sources, uncertainties, AI use and disagreements. Independent specialists must review scientific claims.</p><p>Proposed licenses for release: AGPL-3.0 for code and CC BY-SA 4.0 for original writing. The source archive includes contribution rules and the draft governance charter.</p><p>Decisions and reviews should be documented in public. Community credit is based on reviewed work. Practice does not earn scientific credit.</p>','<p>Chacun peut proposer une mission et demander une relecture. Documentez les sources, incertitudes, usages de l’IA et désaccords. Des spécialistes indépendants doivent examiner les conclusions scientifiques.</p><p>Licences proposées pour la publication : AGPL-3.0 pour le code et CC BY-SA 4.0 pour les textes originaux. Les sources incluent le guide de contribution et la charte de gouvernance provisoire.</p><p>Décisions et relectures sont à documenter publiquement. Seuls les travaux relus pourront recevoir une attribution scientifique.</p>'))}
 function propose(){popup(t('Propose a task','Proposer une mission'),'<select id=which aria-label="Milestone">'+steps().map((s,i)=>'<option value='+i+' '+(i===stage?'selected':'')+'>'+s+'</option>').join('')+'</select><p>'+t('Describe the task, who can help and how to check the result.','Décrivez la mission, les compétences utiles et la façon de vérifier le résultat.')+'</p>'+editor(-1))}
@@ -92,7 +90,7 @@ popup(t('Review your work','Relire votre travail'),'<small>'+steps()[draft.stage
 function editDraft(){if(draft.id===2){report()}else if(draft.id<0){propose();$('which').value=draft.stage}else task(draft.id);$('answer').value=draft.body}
 function commit(){countEvent('draft');if(draft.id>=0)saved=saved.filter(x=>x.id!==draft.id);saved.unshift(draft);store();render();profile()}
 function store(){try{localStorage.setItem('uc3',JSON.stringify(saved))}catch{persist=false}}
-function task(i){countEvent('mission');if(i===2)return report();let d=data[i];popup(d[3+Number(fr)],'<small>'+d[2]+' min · '+steps()[d[1]]+'</small><p>'+d[5+Number(fr)]+'</p>'+([1,9].includes(i)?'<a target="_blank" rel=noopener href="'+(i===1?'https://pubmed.ncbi.nlm.nih.gov/36476851/':nci)+'">'+t('Open source','Consulter la source')+'</a>':'')+'<p><button class=sub onclick="agent('+i+')">'+t('Use an agent for this mission','Confier la mission à mon agent')+'</button></p>'+editor(i))}
+function task(i){if(i===8&&queue6.some(q=>q.paper==='UC-09')&&!queue6.find(q=>q.paper==='UC-09').decision){location.href=reviewLink();return}countEvent('mission');if(i===2)return report();let d=data[i];popup(d[3+Number(fr)],'<small>'+d[2]+' min · '+steps()[d[1]]+'</small><p>'+d[5+Number(fr)]+'</p>'+([1,9].includes(i)?'<a target="_blank" rel=noopener href="'+(i===1?'https://pubmed.ncbi.nlm.nih.gov/36476851/':nci)+'">'+t('Open source','Consulter la source')+'</a>':'')+'<p><button class=sub onclick="agent('+i+')">'+t('Use an agent for this mission','Confier la mission à mon agent')+'</button></p>'+editor(i))}
 function practice(){popup(t('Try an AI agent','Essayer un agent IA'),`<p>${t('Copy a practice instruction into your own tool. No agent is connected here. You control usage and costs.','Copiez une consigne dans votre outil. Aucun agent connecté ici. Vous contrôlez la consommation et les coûts.')}</p><select id=provider aria-label="Agent" onchange="instruction()"><option>Claude Code</option><option>Codex</option><option>Gemini CLI</option><option>${t('Other','Autre')}</option></select><select id=budget aria-label="Budget" onchange="instruction()"><option>1 ${t('task','mission')}</option><option>30 min · ${t('manual limit','limite manuelle')}</option><option>${t('Recurring · planning only','Récurrent · plan uniquement')}</option></select><textarea id=promptBox readonly rows=5 aria-label="Prompt"></textarea><button class=line onclick="copyPrompt()">${t('Copy instructions','Copier les consignes')}</button><label>${t('Enter the common IDs, separated by commas','Saisissez les identifiants communs, séparés par des virgules')}<input id=result placeholder="A1, A2" style="width:100%;padding:10px;background:#070809;border:1px solid #444"></label><button class=btn onclick="verify()">${t('Check answer','Vérifier')}</button><p id=note role=status></p>`);instruction()}
 function instruction(){$('promptBox').value=$('provider').value+' · '+$('budget').value+'\n'+($('budget').selectedIndex===2?t('Describe a recurring review plan only. Do not schedule or run anything.','Décris uniquement un plan récurrent, sans programmer ni lancer de tâche.'):t('Use only this message. No tools, files or network. Return the common IDs once, separated by commas. Stop after this task.','Utilise ce message seul, sans outil, fichier ni réseau. Donne les identifiants communs sans doublon, séparés par des virgules. Arrête-toi ensuite.'))+'\nA = B1, B3, B4\nB = B2, B3, B4'}
 async function copyPrompt(){try{await navigator.clipboard.writeText($('promptBox').value);if($('job'))countEvent('copy');$('note').textContent=t('Copied.','Copié.')}catch{$('promptBox').select();$('note').textContent=t('Copy the selected text.','Copiez le texte sélectionné.')}}
@@ -114,6 +112,8 @@ function workspace(tab=0){countEvent(tab===2?'tracking':'work');
  if(tab===1)panel=`<p>${persist?t('Drafts stay in this browser. Anyone using this profile can see them.','Brouillons visibles dans ce profil de navigateur uniquement.'):t('Temporary session. Export before closing.','Session temporaire. Exportez avant de fermer.')}</p>`+saved.map((x,j)=>`<details><summary>${x.id<0?steps()[x.stage]:data[x.id][3+Number(fr)]}</summary><p class=wrap>${esc(x.body)}</p><div class=flex><button class=btn onclick="sendWork(saved[${j}].id,saved[${j}].body)">${t('Review & send','Relire et envoyer')}</button><button class=sub onclick="draft=saved[${j}];editDraft()">${t('Edit','Modifier')}</button><button class=sub onclick="shareDraft(${j})">GitHub</button><button class=sub onclick="saved.splice(${j},1);store();render();workspace(1)">${t('Remove','Retirer')}</button></div></details>`).join('')+(saved.length?`<button class=line onclick="download()">${t('Export drafts','Exporter les brouillons')}</button>`:`<button class=btn onclick="workspace(0)">${names[0]}</button>`)
  if(tab===2)panel=`<div id=runPanel></div><h3>${t('Track a submission','Suivre une proposition')}</h3><p>${t('On the review page, open “Track or withdraw” and paste the private code issued after sending. It works across devices. A draft has no receipt.','Sur la page de relecture, ouvrez « Suivre ou retirer » et collez le code privé reçu après envoi. Il fonctionne sur tout appareil. Un brouillon n’a pas de reçu.')}</p><button class=btn onclick="window.open(intake+'?track#'+encodeURIComponent(JSON.stringify({fr})),'_blank','noopener')">${t('Check a receipt','Vérifier un reçu')}</button><p><a href="${repo}/issues" target="_blank" rel=noopener>${t('Public discussions on GitHub','Discussions publiques sur GitHub')}</a></p>`
  if(tab===3)panel=`<h3>${t('Accepted by the project','Validations du projet')}</h3><p>${jobs.filter(x=>x.proof).length} / 14 · ${t('Only independently reviewed work with a public decision counts. This total belongs to the whole community.','Seuls les travaux relus indépendamment et acceptés publiquement comptent. Ce total est collectif.')}</p><button class=line onclick="proofs()">${t('View decisions','Voir les décisions')}</button>`
+ panel+=`<p><a href="${reviewLink()}">${t('Public reviews','Relectures publiques')} · UC-09 ↗</a></p>`
+ if(pick6&&all6().some(x=>x.key===pick6))panel+=`<button class=line onclick="open6(pick6)">${t('Resume task','Reprendre')} · ${esc(pick6)}</button>`
  popup(t('My work','Mon travail'),'<div class=tabs>'+menu+'</div>'+panel);if(tab===2)watch5()
 }
 function profile(){workspace(runs.length?2:saved.length?1:0)}
@@ -148,21 +148,6 @@ function statsInfo(){
  <p>${t('Each event adds one to a daily total. No text, full URL, receipt or user ID in the counters. Totals expire after 90 days on the next event. Hosting providers process network requests. Submissions are stored separately to allow review.','Chaque action incrémente un total quotidien. Aucun texte saisi, URL complète, reçu ou identifiant dans les compteurs. Les totaux expirent après 90 jours au prochain événement. Les hébergeurs traitent les requêtes réseau. Les propositions sont conservées séparément pour relecture.')}</p>
  <label><input type=checkbox ${metrics?'checked':''} onchange="setMetrics(this.checked)"> ${t('Allow anonymous counts in this tab','Autoriser les compteurs anonymes dans cet onglet')}</label>`)
 }
-function filterTasks(){
- let n=0
- const q=$('query').value.toLowerCase().trim()
- for(const el of document.querySelectorAll('#tasks article')){
- const j=jobs[+el.dataset.i]
- el.hidden=!(j.key+' '+j.task.slice(3).join(' ')).toLowerCase().includes(q)||j.task[2]>+$('duration').value
- if(!el.hidden)n++
- }
- $('found').textContent=n+' '+t('found','résultat(s)')
-}
-function missionList(r,s){
- return `<div class="row heading"><h3>${s>=0?steps()[s]:r>=0?roles()[r]:t('All missions','Toutes les missions')}</h3><button class=sub onclick="propose()">＋ ${t('Suggest a task','Proposer une mission')}</button></div>
- <div class=filters><input id=query type=search aria-label="${t('Search','Chercher')}" placeholder="${t('Search tasks or ID','Mission ou numéro')}" oninput="filterTasks()"><select id=duration aria-label="${t('Time','Durée')}" onchange="filterTasks()"><option value=999>${t('Any length','Toute durée')}</option><option value=5>≤ 5 min</option><option value=15>≤ 15 min</option></select><span id=found class=muted role=status></span></div>`+data.map((d,i)=>(r<0||r===d[0])&&(s<0||s===d[1])?`<article data-i="${i}" class=row><div><small>${jobs[i].key} · ${roles()[d[0]]} · ${d[2]} min</small><h3>${d[3+Number(fr)]}</h3><span class=muted>${steps()[d[1]]}</span> ${thread(i)}</div><div class=flex>${jobs[i].proof?`<button onclick="proofs()">${t('Accepted','Validée')}</button>`:`<button class=sub onclick="agent(${i})">${t('Use an agent','Avec un agent')}</button><button class=btn onclick="task(${i})">${saved.some(x=>x.id===i)?t('Edit','Modifier'):t('Start','Commencer')}</button>`}</div></article>`:'').join('')
-}
-
 const service=intake+'v5/',eligible=[0,1,6,7,8,9,10,11,12,13],localOnly=[0,6,7,8,10,11,12,13]
 let runs=[],stats5=null,failedLive=false,liveAt=0,polling5=false,pairBusy=false,refreshing=false
 try{runs=JSON.parse(sessionStorage.getItem('uc-runs-v5')||'[]').filter(x=>typeof x.control==='string'&&x.expires>Date.now()/1000-86400).slice(0,6)}catch{}
@@ -301,14 +286,155 @@ async function smoke5(btn){
  note.textContent=t('Passed. Pairing, assignment, heartbeat and test return verified.','Test réussi. Connexion, attribution, signal et retour vérifiés.')
  }catch{note.textContent=t('Test failed. Use manual mode or retry later.','Test échoué. Utilisez le mode manuel ou réessayez plus tard.')}finally{btn.disabled=false}
 }
+const record6='https://www.isrctn.com/pdf/ISRCTN36453794',asco6='https://www.asco.org/abstracts-presentations/209024'
+const reviewLink=(key='UC-09')=>'review.html?paper='+encodeURIComponent(key)+'&lang='+t('en','fr')
+const pubmed6=id=>'https://pubmed.ncbi.nlm.nih.gov/'+id+'/'
+const notes6=()=>[
+['39158802','GEIS',t('Specialist teams combine systemic and local care. Separate newly diagnosed, metastatic and relapsed cases in every synthesis.','Les équipes spécialisées associent traitements généraux et locaux. Distinguer diagnostic initial, présence de métastases et rechute dans chaque synthèse.')],
+['23091096','AEWS0031 · 2012',t('Localized disease. Of 568 eligible participants, estimated five-year event-free survival was 73% with shorter intervals vs 65% with standard intervals. This endpoint is not a cure rate.','Maladie localisée, 568 participants éligibles. Survie sans événement estimée à cinq ans de 73 % avec intervalles raccourcis contre 65 % dans le groupe standard. Ce critère ne mesure pas un taux de guérison.')],
+['37651654','AEWS0031 · 2023',t('Longer follow-up supports the earlier finding. Count both papers as one trial and preserve the time points.','Le suivi prolongé conforte le résultat initial. Compter un seul essai pour les deux publications et conserver les deux horizons.')],
+['36522207','EE2012 · R1',t('Newly diagnosed disease. The first randomisation compared two chemotherapy strategies in 640 participants. Do not extrapolate to relapse.','Au diagnostic, la première randomisation compare deux stratégies de chimiothérapie chez 640 participants. Ne pas extrapoler à la rechute.')],
+['41832299','EE2012 · R2',t('A second question in 272 of those participants. Adding zoledronic acid did not demonstrate improved event-free survival (HR 0.92, 95% CI 0.64–1.31). The interval leaves uncertainty.','Autre question chez 272 de ces participants. Aucun gain démontré de survie sans événement avec l’ajout d’acide zolédronique (HR 0,92, IC 95 % 0,64–1,31). L’intervalle laisse une incertitude.')],
+['40216575','FSG / NETSARC · GroupOs',t('French guidance recommends expert multidisciplinary discussion for recurrence or refractory disease. Extract Ewing data separately from osteosarcoma.','Les recommandations françaises orientent les rechutes et les résistances vers une discussion multidisciplinaire spécialisée. Isoler les données Ewing de celles de l’ostéosarcome.')],
+['42372754',t('Imaging · 2026','Imagerie · 2026'),t('The European guidance identifies uncertainty about follow-up imaging frequency. Compare definitions and timing across studies before pooling.','Les recommandations européennes signalent une incertitude sur la fréquence optimale des examens de suivi. Comparer les définitions et calendriers avant tout regroupement.')]]
+function synthesis6(){
+return `<section id=evidence class=story><small>00 / ${t('Shared evidence · working draft','Socle commun · synthèse provisoire')}</small><h2>${t('What do we know so far?','Que sait-on déjà ?')}</h2>
+<p>${t('We found 195 records to screen. Seven reading notes below connect reports from the same trials and identify open questions. These AI-assisted notes await independent review.','195 références à examiner. Sept notes de lecture relient les publications des mêmes essais et identifient les questions ouvertes. Ces notes rédigées avec une IA attendent une relecture indépendante.')}</p>
+<div class=flex><button class=btn onclick="showPapers6()">${t('Browse 195 records','Explorer les 195 références')}</button><a class=line href="evidence.json" download>${t('Download data','Télécharger les données')} ↓</a></div>
+<div class=notes>${notes6().map(([id,k,v])=>`<div><a target="_blank" rel=noopener href="${pubmed6(id)}">${k} ↗</a><div>${v} <button class=sub onclick="open6('PMID-${id}')">${t('Check paper','Vérifier l’article')}</button></div></div>`).join('')}</div>
+<details><summary>${t('Search method and limits','Méthode et limites')}</summary><p>Europe PMC · MED · 27/12/2026. ${t('Title or abstract search using Ewing name variants. Priority to randomized trials, reviews indexed as systematic, guidelines, meta-analyses and rEECur. Unique PubMed IDs, not unique studies. Check relevance, duplicate cohorts, corrections and retractions. Basic science, observational studies and non-indexed reports are underrepresented. This is a starting sample, not a systematic review.','Recherche dans les titres et résumés avec plusieurs noms du sarcome. Essais randomisés, revues systématiques, recommandations, méta-analyses et rEECur ciblés. Identifiants PubMed uniques. Vérifier la pertinence, les cohortes communes, les corrections et les rétractations. Recherche fondamentale, observations et travaux non indexés sont sous-représentés. Sélection initiale, sans exhaustivité.')}</p>
+<a href="collect6.py" download>${t('Reproduce the search','Reproduire la recherche')} ↓</a> · <button class=sub onclick="propose()">${t('Suggest a missing source','Signaler une source manquante')}</button></details></section>`
+}
+const question6=()=>t('What does rEECur report about quality of life and days in hospital for people with relapsed or refractory Ewing sarcoma?','Que rapporte rEECur sur la qualité de vie et le temps passé à l’hôpital en cas de rechute ou de résistance ?')
+const template6=()=>t('Record one comparison. Give the trial version, phase, groups, ages, instrument, time point, denominator, missing responses, effect and uncertainty. Cite the exact table or paragraph. If absent, say “not reported in this document”.','Documenter une comparaison. Préciser version, phase, groupes, âges, questionnaire, date de mesure, dénominateur, réponses manquantes, effet et incertitude. Citer le tableau ou paragraphe. Si absent, noter « non rapporté dans ce document ».')
+function dossier6(){
+ const blob=new Blob([['# Until Cured · rEECur',question6(),record6,asco6,template6(),t('Proposal only. No clinical advice or partner endorsement. The registry describes intended outcomes. The conference abstract is a partial report. Do not infer no effect from missing results.','Proposition sans avis médical ni partenariat engagé. Le registre décrit les critères prévus. Le résumé de congrès est partiel. Une absence de données ne montre pas une absence d’effet.'),t('Request to a sarcoma centre and patient representatives — assess relevance, nominate two independent readers, reconcile extractions and record a proceed, revise or stop decision with reasons.','Demande à un centre expert et aux associations de patients — juger la pertinence, désigner deux lecteurs indépendants, comparer les extractions et motiver la décision de poursuivre, réviser ou arrêter.'),'https://untilcured.org/review.html?paper=UC-09','## '+t('Background only · AI-assisted, unreviewed','Contexte uniquement · avec IA, à relire'),...notes6().map(([id,k,v])=>k+' — '+v+' '+pubmed6(id))].join('\n\n')],{type:'text/markdown'})
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Until-Cured-rEECur-'+t('EN','FR')+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+const route6=()=>t([
+['Map the evidence','Volunteers and agents screen papers. Reviewers check overlapping cohorts, uncertainty and negative results. Publish the evidence table and gaps.'],
+['Choose a patient priority','Patients, families and sarcoma specialists agree on one population, comparison and meaningful outcome. Drop questions already answered.'],
+['Reproduce the finding','Two independent readers extract the results. A separate team checks the analysis. Record disagreements, corrections and failed replications.'],
+['Ask a research centre to decide','A specialist team evaluates the dossier. Record a named lead, feasibility, funding needs and a decision to proceed, revise or stop. No partnership is confirmed.'],
+['Assess a candidate before trials','For a new medicine, institutional researchers assess reproducibility, safety and feasibility. Stop if the evidence cannot justify human research.'],
+['Secure a trial sponsor','An academic or industry sponsor arranges funding, quality manufacturing, protocol, ethics review and required authorisations.'],
+['Test in clinical trials','With informed consent, clinical teams study safety and dose, then effectiveness and comparative benefit, including harms and quality of life. Independent oversight can stop the trial.'],
+['Evaluate access','Regulators assess benefits and risks. If authorised, health systems still need to arrange access and coverage.'],
+['Follow patients over time','Care teams track recurrence, survival, late effects and quality of life. Complete remission means no detectable cancer. It cannot guarantee lifelong cure.']
+],[
+['Établir le socle commun','Bénévoles et agents trient les publications. Les relecteurs vérifient les cohortes communes, les incertitudes et les résultats négatifs. Publier le tableau des preuves et ses lacunes.'],
+['Choisir une priorité pour les patients','Patients, proches et spécialistes définissent population, comparaison et résultat pertinent. Écarter les questions déjà résolues.'],
+['Reproduire le résultat','Deux lecteurs extraient séparément les données. Une autre équipe vérifie l’analyse. Consigner désaccords, corrections et échecs de reproduction.'],
+['Faire examiner le dossier par un centre expert','Une équipe spécialisée évalue la faisabilité et les besoins financiers. Identifier un responsable et motiver la décision de poursuivre, réviser ou arrêter. Aucun partenariat confirmé.'],
+['Évaluer la piste avant les essais','Pour un nouveau médicament, un laboratoire institutionnel étudie reproductibilité, sécurité et faisabilité. Arrêt si les preuves ne justifient pas une recherche chez l’humain.'],
+['Trouver un promoteur','Un organisme académique ou industriel assure financement, qualité de fabrication, protocole, examen éthique et autorisations nécessaires.'],
+['Conduire les essais cliniques','Avec consentement éclairé, les équipes étudient la sécurité et la dose, puis l’efficacité et le bénéfice comparatif, y compris les risques et la qualité de vie. Un arrêt anticipé est possible.'],
+['Évaluer et organiser l’accès','Les autorités évaluent le rapport bénéfice-risque. En cas d’autorisation, les systèmes de santé doivent encore organiser accès et prise en charge.'],
+['Suivre les patients dans la durée','Les soignants suivent rechutes, survie, séquelles et qualité de vie. En rémission complète, le cancer est indétectable. Une guérison définitive ne peut être garantie.']
+])
+function roadmap6(){
+ return `<section class=story id=pilot><small>01 / ${t('Proposed research question','Question de recherche proposée')}</small><h2>${question6()}</h2><p>${t('The registry lists planned outcomes. The ASCO summary reports one comparison. Check what was actually measured and which results are still missing.','Le registre décrit les critères prévus. Le résumé de l’ASCO porte sur une comparaison. Vérifiez ce qui a été mesuré et quels résultats manquent encore.')}</p>
+ <a href="${record6}" target=_blank rel=noopener>ISRCTN36453794 ↗</a>　<a href="${asco6}" target=_blank rel=noopener>ASCO · LBA2 ↗</a><p>${template6()}</p>
+ <div class=flex><button class=btn onclick="pilot6()">${t('Start this check','Commencer cette vérification')}</button><button class=line onclick="dossier6()">${t('Research brief','Dossier de recherche')} ↓</button></div></section>
+ <section class=story id=road><small>02 / ${t('Roadmap','Parcours')}</small><h2>${t('From evidence to patient care','Des publications aux patients')}</h2><p>${t('We are building the evidence base. A review may improve research without leading to a new medicine. These are possible decisions, not a forecast.','Nous constituons le socle documentaire. Une synthèse peut améliorer la recherche sans mener à un médicament. Ce parcours reste conditionnel.')}</p>
+ ${route6().map(([title,desc],i)=>`<details ${i?'':'open'}><summary><small>0${i+1}</small> ${title} ${i?'':' · '+t('Now','En cours')}</summary><p>${desc}</p>${i===0?`<a href="#evidence">${t('Read the evidence','Lire la synthèse')}</a> · <a href="${reviewLink()}">UC-09 ↗</a>`:i===1?`<a href="#pilot">rEECur ↑</a>`:i===2?`<button class=sub onclick="task(7)">UC-08 ↗</button>`:i===3?`<button class=sub onclick="dossier6()">${t('Download brief','Télécharger le dossier')} ↓</button>`:''}</details>`).join('')}
+ <p><a href="https://www.cancer.gov/research/participate/clinical-trials/how-trials-work">NCI · ${t('Clinical trials','Essais cliniques')}</a> · <a href="https://www.ema.europa.eu/en/documents/other/laboratory-patient-journey-centrally-authorised-medicine_en.pdf">EMA · ${t('Drug development','Développement du médicament')}</a> · <a href="https://www.cancer.gov/about-cancer/diagnosis-staging/prognosis">NCI · ${t('Remission','Rémission')}</a></p></section>`
+}
+function pilot6(){popup('rEECur · UC-12',`<p>${question6()}</p><p>${template6()}</p><a href="${record6}" target=_blank rel=noopener>ISRCTN ↗</a> · <a href="${asco6}" target=_blank rel=noopener>ASCO ↗</a>${editor(11)}`)}
+
+let papers6=[],queue6=[],filtered6=[],page6=0,loaded6=false,failed6=false,last6='',pick6=''
+try{pick6=localStorage.getItem('uc6-pick')||''}catch{}
+const all6=()=>[...jobs.map((j,i)=>({key:j.key,i,title:j.task[3+Number(fr)],time:j.task[2],role:j.task[0],topic:steps()[j.task[1]],search:j.task.slice(3).join(' ')})),...papers6.map(p=>({key:'PMID-'+p.pmid,p,title:p.title,time:20,role:5,topic:[p.author,p.pubYear,p.journalTitle].join(' · '),search:[p.doi,p.pubType,p.author,p.pubYear,p.journalTitle].join(' ')}))]
+const state6=x=>queue6.find(q=>q.mission===x.key)
+const ready6=x=>!state6(x)||['changes','declined'].includes(state6(x).decision)
+function board6(){
+ return `<section id=start class=story><div class=row><h2>${t('Choose a task','Choisir une tâche')}</h2><button class=sub onclick="propose()">＋ ${t('Suggest a task','Proposer une tâche')}</button></div>
+ <p>${t('Pick a task or let us suggest one. Without filters, suggestions take up to 10 minutes and require no specialist knowledge. Set filters for a wider draw.','Choisissez une tâche ou laissez-vous guider. Sans filtre, le tirage propose une mission grand public de 10 minutes maximum. Ajoutez vos critères pour élargir le choix.')}</p>
+ <div class=filters><input id=q6 type=search aria-label="${t('Search tasks','Chercher une tâche')}" placeholder="${t('Keyword, article or ID','Mot-clé, article ou numéro')}" oninput="filter6()">
+ <select id=kind6 aria-label="${t('Type','Type')}" onchange="filter6()"><option value="-1">${t('All tasks','Toutes les tâches')}</option>${[...t(['Everyone','AI & exercises','Science','Development','Organizations','Papers to screen'],['Tout public','IA et exercices','Science','Développement','Organisations','Articles à examiner'])].map((r,i)=>`<option value="${i}">${r}</option>`).join('')}</select>
+ <select id=time6 aria-label="${t('Duration','Durée')}" onchange="filter6()"><option value=999>${t('Any length','Toute durée')}</option>${[5,10,15,20,30].map(n=>`<option value="${n}">≤ ${n} min</option>`).join('')}</select>
+ <button class=line onclick="draw6()">↝ ${t('Pick for me','Choisir pour moi')}</button></div>
+ <div class=row><span id=total6 class=muted role=status></span><button class=sub onclick="reset6()">${t('Clear filters','Effacer les filtres')}</button></div>
+ <div id=chosen6></div><div id=rows6></div><div id=pages6 class=row></div>
+ <p class=muted>${t('Times are estimates for a first pass. Article screening checks relevance before detailed analysis. Clinical decisions belong to qualified teams.','Durées indicatives pour un premier passage. Le tri des articles précède leur analyse approfondie. Les décisions cliniques relèvent des équipes qualifiées.')}</p></section>`
+}
+function reset6(k=-1){$('q6').value='';$('kind6').value=k;$('time6').value=999;filter6()}
+function showPapers6(){reset6(5);$('start').scrollIntoView()}
+function filter6(page=0){
+ const q=$('q6').value.trim().toLowerCase(),k=+$('kind6').value,n=+$('time6').value
+ filtered6=all6().filter(x=>(k<0||x.role===k)&&x.time<=n&&[x.title,x.key,x.search,x.topic].join(' ').toLowerCase().includes(q))
+ const total=filtered6.length,size=8
+ page6=Math.max(0,Math.min(page,Math.ceil(total/size)-1))
+ $('total6').textContent=(total?1+size*page6+'–'+Math.min(total,size*(page6+1))+' / '+total:t('Nothing matches.','Aucun résultat.'))+(failed6?t(' · Article index unavailable',' · Index indisponible'):papers6.length?'':t(' · Loading papers…',' · Chargement des articles…'))+(loaded6?'':t(' · Status unconfirmed',' · Statut non confirmé'))
+ $('rows6').innerHTML=filtered6.slice(page6*size,page6*size+size).map(x=>{
+ const r=state6(x),label=r&&!r.decision?t('Review','Relire'):r?.decision==='accepted'?t('Accepted','Accepté'):t('Open','Ouvrir')
+ return `<div class=task6><div><small>${x.key}　·　${x.time} min</small><h3>${esc(x.title)}</h3><span class=muted>${esc(x.topic)}</span></div><button class=line onclick="open6('${x.key}')">${label} →</button></div>`
+ }).join('')
+ $('pages6').innerHTML=total<=size?'':`<button class=sub ${page6?'':'disabled'} onclick="move6(-1)">← ${t('Previous','Précédent')}</button><span>${page6+1} / ${Math.ceil(total/size)}</span><button class=sub ${size*(page6+1)<total?'':'disabled'} onclick="move6(1)">${t('Next','Suivant')} →</button>`
+ $('chosen6').innerHTML=pick6&&all6().some(x=>x.key===pick6)?`<div class=row><button class=sub onclick="open6(pick6)">${t('Resume','Reprendre')} · ${esc(pick6)} →</button><button onclick="remember6('')">${t('Remove','Retirer')}</button></div>`:''
+}
+function move6(delta){filter6(page6+delta);$('start').scrollIntoView()}
+function candidate6(items,starter,prev){
+ let pool=items.filter(x=>ready6(x)&&(!starter||x.role===0&&x.time<=10))
+ if(pool.length>1)pool=pool.filter(x=>x.key!==prev)
+ const types=[...new Set(pool.map(x=>x.role))],kind=types[Math.floor(Math.random()*types.length)]
+ const group=pool.filter(x=>x.role===kind)
+ return group[Math.floor(Math.random()*group.length)]
+}
+function draw6(home=false){
+ const starter=home||(!$('q6').value.trim()&&$('kind6').value==='-1'&&$('time6').value==='999')
+ const x=candidate6(home?all6():filtered6,starter,last6||pick6)
+ if(!x)return popup(t('No open task','Aucune tâche disponible'),`<p>${t('Try a different filter or review a draft.','Modifiez les filtres ou relisez un dossier.')}</p><button class=line onclick="modal.close();reset6();$('start').scrollIntoView()">${t('All tasks','Toutes les tâches')}</button>`)
+ last6=x.key
+ popup(t('Your suggested task','Votre tâche proposée'),`<small>${x.key} · ${x.time} min</small><h3>${esc(x.title)}</h3><p>${x.p?t('Check whether this paper contains separate Ewing results and identify the study.','Vérifiez si cet article isole les résultats Ewing et identifiez l’étude.'):esc(data[x.i][5+Number(fr)])}</p><div class=flex><button class=btn onclick="remember6(last6);open6(last6)">${t('Take this task','Je prends cette tâche')}</button><button class=line onclick="draw6(${home})">${t('Try another','Une autre')}</button></div><p class=muted>${t('Saved on this device when you accept, if storage allows. Others may work independently.','Après acceptation, choix mémorisé sur cet appareil si possible. D’autres peuvent travailler indépendamment.')}</p>`)
+}
+function remember6(key){pick6=key;try{localStorage.setItem('uc6-pick',key)}catch{}filter6(page6)}
+
+function open6(key){
+ const x=all6().find(x=>x.key===key)
+ if(!x)return
+ if(!ready6(x)){location.href=reviewLink(state6(x).paper);return}
+ remember6(x.key)
+ if(!x.p)return task(x.i)
+ const p=x.p
+ popup(t('Screen this paper','Examiner cet article'),`<small>PMID ${p.pmid} · ${p.pubYear}</small><h3>${esc(p.title)}</h3><p>${esc(p.author)} · ${esc(p.journalTitle)}</p><a target=_blank rel=noopener href="${pubmed6(p.pmid)}">PubMed ↗</a><p>${t('Read the source. Include, exclude or flag as uncertain and explain why. Is Ewing reported separately? Identify the trial or cohort and related papers.','Lisez la source. Inclure, exclure ou classer comme incertain en justifiant. Les résultats Ewing sont-ils isolés ? Identifiez l’essai ou la cohorte et les articles liés.')}</p><p>${template6()}</p><p class=muted>${t('Public sources only. Choose public review on the form if you want your work published after moderation.','Sources publiques uniquement. Pour publier après modération, choisissez la relecture publique sur le formulaire.')}</p><a class=btn target=_blank rel=noopener href="${intake}?pmid=${p.pmid}#${encodeURIComponent(JSON.stringify({fr}))}">${t('Submit an appraisal','Déposer une analyse')} ↗</a>`)
+}
+async function library6(){
+ try{
+ const r=await fetch('evidence.json'),j=await r.json()
+ if(!r.ok||!j.papers.every(p=>/^[1-9][0-9]{0,7}$/.test(p.pmid)))throw Error()
+ papers6=j.papers
+ }catch{failed6=true}
+ filter6(page6)
+}
+async function sync6(){
+ try{
+ const res=await fetch(intake+'v6/list',{cache:'no-store'});if(!res.ok)throw Error()
+ const a=(await res.json()).papers
+ if(!Array.isArray(a))throw Error()
+ queue6=a;loaded6=true
+ for(const x of jobs)x.proof=queue6.some(q=>q.mission===x.key&&q.decision==='accepted')?reviewLink(queue6.find(q=>q.mission===x.key&&q.decision==='accepted').paper):''
+ }catch{loaded6=false}
+ paint6()
+}
+function paint6(){
+ $('g6').innerHTML=progress()
+ let item=queue6.find(q=>q.paper==='UC-09')
+ $('badge6').textContent=loaded6&&item?(item.decision||item.counted+' '+t('formal reviews','avis formels')):t('View status','Voir le statut')
+ if(!document.activeElement?.closest('#rows6,#pages6,#chosen6'))filter6(page6)
+}
+
+
 function boot5(){
- render();countEvent('home')
+ render();library6();sync6();countEvent('home')
+ if(['#road','#start','#pilot','#evidence'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView()
+ if(location.hash==='#papers')showPapers6()
  if(location.hash==='#agent')agent()
  if(location.hash==='#work')workspace(runs.length?2:0)
  if(location.hash==='#live')feed5()
  refreshLive()
- setInterval(()=>{refreshLive();watch5()},15000)
- document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshLive();watch5()}})
+ setInterval(()=>{refreshLive();sync6();watch5()},15000)
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshLive();sync6();watch5()}})
 }
 boot5()
 

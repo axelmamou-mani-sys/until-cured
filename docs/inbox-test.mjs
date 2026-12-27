@@ -6,6 +6,8 @@ const db=new DatabaseSync(':memory:')
 db.exec(readFileSync('schema.sql','utf8'))
 
 const DB={prepare(sql){return {run:()=>db.prepare(sql).run(),all:()=>({results:db.prepare(sql).all()}),bind(...args){const s=db.prepare(sql);return {all:()=>({results:s.all(...args)}),first:()=>s.get(...args),run:()=>({meta:s.run(...args)})}}}}}
+
+DB.batch=async stmts=>{db.exec('BEGIN');try{let out=[];for(const s of stmts)out.push(await s.run());db.exec('COMMIT');return out}catch(e){db.exec('ROLLBACK');throw e}}
 let p={approved:true,ticket:crypto.randomUUID(),mission:'UC-02',assistance:'human',contribution:'Synthetic submission for workflow check',website:'',source:'',limitations:'Unverified'}
 const call=(path,data=p,origin='https://test.org')=>w.fetch(new Request('https://test.org/'+path,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(data)}),{DB})
 assert.equal((await call('submit')).status,422)
@@ -29,7 +31,7 @@ for(let i=0;i<2;i++)assert.equal((await hit('mission')).status,204)
 assert.equal(db.prepare('SELECT total FROM activity').get().total,2)
 
 
-DB.batch=async stmts=>{db.exec('BEGIN');try{let out=[];for(const s of stmts)out.push(await s.run());db.exec('COMMIT');return out}catch(e){db.exec('ROLLBACK');throw e}}
+
 const api=async(path,p,code=200)=>{
  const res=await call('v5/'+path,p,'https://untilcured.org')
  const obj=await res.json();assert.equal(res.status,code,JSON.stringify(obj));return obj
@@ -80,3 +82,58 @@ assert.equal((await api('next',c)).remaining,0)
 await api('watch',{control:'x'},403)
 await api('pair',{mode:'idle',limit:4},400)
 console.log('PASS V5 concurrency, lease expiry, caps, private receipts, replay, test isolation and stop')
+
+const peer=async (name,who,data={},status=200)=>{
+ const origin='https://test.org', headers={'Content-Type':'application/json',Origin:origin}
+ if(who)headers['oai-authenticated-user-id']=who
+ const resp=await w.fetch(new Request(origin+'/v6/'+name,{method:'POST',headers,body:JSON.stringify(data)}),{DB})
+ const val=await resp.json()
+ assert.equal(resp.status,status,name+' '+JSON.stringify(val).slice(0,100))
+ return val
+}
+const alice=(await peer('view','alice',{},404))
+const addMember=async (who,role)=>{
+ await peer('apply',who,{role,evidence:'https://example.org/staff',field:'Expertise in methodology'})
+ const id='u'+(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('uc-review:'+who)).then(x=>Buffer.from(x).toString('hex'))).slice(0,20)
+ db.prepare("UPDATE members6 SET role=? WHERE member=?").run(role,id)
+ return id
+}
+const author=await addMember('orig','scientist')
+await addMember('A','reviewer');await addMember('B','scientist');await addMember('C','scientist');await addMember('M','maintainer')
+const addPaper=key=>{
+ const ticket=crypto.randomUUID()
+ db.prepare("INSERT INTO submissions(ticket,mission,contribution,source,limitations,assistance,created) VALUES(?,?,'test','https://example.org','unknown','ai',1)").run(ticket,key)
+ db.prepare('INSERT INTO papers6(paper,ticket,mission,version,author,created) VALUES(?,?,?,1,?,1)').run(key,ticket,key,author)
+}
+addPaper('UC-09')
+const vote={publish:true,independent:true,formal:true,verdict:'approve',ai:false,reason:'Review rationale contains an explicit methodological reason and limitation.',source:'https://example.org/methods'}
+const decision={decision:'accepted',reason:vote.reason,checked:true,independent:true}
+await peer('vote',null,vote,401)
+await peer('vote','orig',vote,403)
+await peer('vote','outsider',vote,403)
+await peer('role','outsider',{role:'scientist'},403)
+await peer('vote','A',{...vote,independent:false},403)
+await peer('vote','A',{...vote,publish:false},403)
+await peer('vote','A',vote)
+await peer('vote','A',vote,403)
+assert.equal((await peer('view','B')).reports.length,0)
+await peer('decide','M',decision,403)
+await peer('vote','B',{...vote,verdict:'changes'})
+assert.equal((await peer('view','M')).state,'arbitration')
+await peer('decide','M',decision,403)
+await peer('vote','C',vote)
+await peer('decide','orig',decision,403)
+await peer('decide','A',decision,403)
+await peer('decide','M',decision)
+await peer('decide','M',decision,403)
+assert.equal((await live()).accepted[0].mission,'UC-09')
+const pub=await (await w.fetch(new Request('https://test.org/v6/paper?paper=UC-09'),{DB})).json()
+assert.equal(pub.reports.length,3);assert.equal(pub.user,null)
+assert(!JSON.stringify(pub).includes('ticket'))
+assert.equal(pub.credits.length,3)
+console.log('PASS V6 conflicts, roles, privacy, arbitration, finality, credit, progress')
+const litp={approved:true,ticket:crypto.randomUUID(),mission:'PMID-23091096',assistance:'human',contribution:'Synthetic literature submission for workflow check',website:'',source:'https://pubmed.ncbi.nlm.nih.gov/23091096/',limitations:'Unverified'}
+assert.equal((await call('submit',{...litp,source:'https://example.org'})).status,422)
+assert.equal((await call('submit',{...litp,share:true})).status,401)
+assert.equal((await call('submit',litp)).status,201)
+console.log('PASS publication-specific submission and source match')
