@@ -183,7 +183,7 @@ function displayLive(){
  $('beacon').className='beacon'+(!unavailable?' online':'')
  const msg=failedLive?t('Live data unavailable','Données indisponibles'):t('Checking activity…','Vérification en cours…')
  const fresh=a?.active.filter(x=>a.now-x.beat<=90)||[]
- const totals=unavailable?msg:`<b>${fresh.length}</b>${t('working','en activité')} &nbsp; · &nbsp; <b>${a.pending}</b>${t('in review queue','à relire')} &nbsp; · &nbsp; <b>${a.received}</b>${t('received','reçus')}`
+ const totals=unavailable?msg:`<b>${fresh.length}</b> ${t('working','en activité')} &nbsp; · &nbsp; <b>${a.pending}</b> ${t('in review queue','à relire')} &nbsp; · &nbsp; <b>${a.received}</b> ${t('received','reçus')}`
  $('totals').innerHTML=totals
  if(!$('feed'))return
  $('feed').innerHTML=unavailable?`<p>${msg}</p><button class=line onclick="refreshLive()">${t('Retry','Réessayer')}</button>`:`
@@ -210,7 +210,7 @@ function agent(i=-1){
  countEvent('agent')
  popup(t('Connect your agent','Connecter mon agent'),`<div class=choices>${['once','quota','idle'].map((m,k)=>`<button id="mode-${m}" onclick="pickMode('${m}',${i})"><b>${t(['One mission','Spare quota','Idle computer'],['Une mission','Quota disponible','Ordinateur inactif'])[k]}</b><span>${t(['Web agent','Codex CLI','Ollama'],['Agent web','Codex CLI','Ollama'])[k]}</span></button>`).join('')}</div>
  <div id=setup class=agentbox></div><div id=runPanel></div>
- <details><summary>${t('Test the connection','Tester la connexion')}</summary><p>${t('Test the public API with fictional lists. No AI, credit or public activity.','Test de l’API avec deux listes fictives. Aucun modèle, crédit ou effet sur le fil public.')}</p><button class=line onclick="smoke5(this)">${t('Run test','Lancer le test')}</button><div role=status id=checknote></div></details>
+ <details><summary>${t('Test the connection','Tester la connexion')}</summary><p>${t('Test the public API with fictional lists. No AI, credit or public activity.','Test de l’API avec deux listes fictives. Aucun modèle, crédit ou effet sur le fil public.')}</p><button class=line onclick="smoke5(this)">${t('Run test','Lancer le test')}</button> <button class=line onclick="testLocal(this)">${t('Test from terminal','Tester depuis le terminal')}</button><div id=localCheck></div><div role=status id=checknote></div></details>
  <details><summary>${t('Manual mode and local MCP','Mode manuel et MCP local')}</summary><p>${t('If your assistant cannot POST to the service, prepare a draft and bring it back yourself.','Si votre assistant ne sait pas envoyer de requête POST, préparez un brouillon et déposez-le vous-même.')}</p><button class=line onclick="manualAgent(${i<0?1:i})">${t('Use manual mode','Mode manuel')}</button></details>
  <p class=muted><a target=_blank rel=noopener href="join.txt">${t('Protocol','Protocole')}</a> · <a target=_blank rel=noopener href="${repo}/blob/main/docs/V5.md">${t('Setup & safety','Installation et sécurité')}</a></p>`)
  pickMode('once',i);watch5()
@@ -262,7 +262,11 @@ async function watch5(){
  ${s?`<p>${s.spent} / ${s.budget} ${t('reservations','réservations')} ${s.mission?' · '+esc(s.mission):''} · ${s.beat?t('Last signal ','Dernier signal ')+fmt5(s.beat):t('Code expires ','Expiration du code ')+fmt5(r.redeemBy)}</p>
  ${s.receipts.map(x=>`<p>${esc(x.mission)} · ${status5(x.status)}</p><details><summary>${t('Private receipt','Reçu privé')}</summary><code>${esc(x.ticket)}</code></details>`).join('')}`:''}</div>`
  }).join('')
- if(target.dataset.last!==html){target.innerHTML=html;target.dataset.last=html}
+ if(target.dataset.last!==html){
+ const open=new Set([...target.querySelectorAll('details[open] code')].map(e=>e.textContent))
+ target.innerHTML=html;target.dataset.last=html
+ for(const x of target.querySelectorAll('details code'))if(open.has(x.textContent))x.parentElement.open=true
+}
 }
 async function stop5(i){
  const item=runs[i]
@@ -270,6 +274,19 @@ async function stop5(i){
  try{await api5('stop',{control:item.control});await watch5();refreshLive()}catch{alert(t('Stop not confirmed. Stop the local agent.','Arrêt non confirmé. Arrêtez votre agent local.'))}
 }
 function forget5(i){if(confirm(t('Save receipts first. Remove this local reference?','Conservez vos reçus. Oublier cette référence locale ?'))){runs.splice(i,1);remember();workspace(2)}}
+async function testLocal(btn){
+ const el=$('localCheck')
+ btn.disabled=true
+ try{
+ const s=await api5('pair',{mode:'test',limit:1})
+ el.innerHTML=`<p>${t('Read and download the client, then run this in its folder. Paste this code only into your terminal.','Lisez puis téléchargez le client. Lancez cette commande depuis son dossier. Collez le code uniquement dans le terminal.')}</p>
+ <a href="donate.py" download>donate.py</a> · <a target=_blank rel=noopener href="${repo}/blob/main/docs/donate.py">${t('Source','Code source')}</a>
+ <pre>python3 donate.py --test</pre>
+ <label>${t('Test only · expires at','Test uniquement · expire à')} ${fmt5(s.redeemBy)}<textarea id=localCode readonly rows=2></textarea></label>`
+ el.querySelector('textarea').value=s.invite
+ }catch{el.textContent=t('Service unavailable. Please retry.','Service indisponible. Réessayez.')}
+ finally{btn.disabled=false}
+}
 async function smoke5(btn){
  const note=$('checknote');btn.disabled=true;note.textContent=t('Checking…','Vérification…')
  try{
