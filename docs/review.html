@@ -140,13 +140,23 @@ function bindAI7(p){
 }
 
 
+const simpleNames8={"UC-01": ["Explain the project in one sentence", "Expliquer le projet en une phrase"], "UC-02": ["Check a scientific reference", "Vérifier une référence scientifique"], "UC-03": ["Audit the synthetic check", "Auditer le contrôle fictif"], "UC-04": ["Review an imaging question", "Évaluer une question en imagerie"], "UC-05": ["Test the contribution workflow", "Tester le parcours de contribution"], "UC-06": ["Offer a community workshop", "Proposer un atelier participatif"], "UC-07": ["Define fair review rules", "Définir les règles de relecture"], "UC-08": ["Compare two conflicting studies", "Comparer deux études qui se contredisent"], "UC-09": ["How do we describe uncertainty?", "Comment signaler une incertitude ?"], "UC-10": ["Make trial terminology clearer", "Simplifier le langage des essais"], "UC-11": ["Prepare a question for patient groups", "Préparer une question pour les associations"], "UC-12": ["Check how long patients were followed", "Vérifier la durée du suivi"], "UC-13": ["Design a dataset license checklist", "Créer une grille de licences"], "UC-14": ["Map missing expertise", "Identifier les expertises manquantes"]}
+function plain8(k){
+ const key=String(k).replace(/-v[0-9]+$/,'')
+ if(simpleNames8[key])return t(...simpleNames8[key])
+ if(key.startsWith('PMID-'))return 'PubMed · '+key.slice(5)
+ if(key.startsWith('J-'))return t('Research log assignment','Mission du journal')
+ if(key.startsWith('R0'))return t('Research plan','Parcours de recherche')
+ return t('Contribution','Contribution')
+}
+
 function render6(){
  nav()
  const d=detail,p=d.paper,u=d.user
  const title=p.mission==='UC-09'?t('How should reviewers report uncertainty?','Comment décrire les incertitudes ?'):t('Review a contribution','Relire une contribution')
  const active=queue.filter(x=>!x.decision).length
  const link='https://untilcured.org/review.html'+url()
- $('main').innerHTML=`<div class=heading><small>${esc(p.mission)} · V${p.version} · ${when(p.created)}</small><h1>${title}</h1>
+ $('main').innerHTML=`<div class=heading><small>${esc(plain8(p.mission))} · V${p.version} · ${when(p.created)}</small><h1>${title}</h1>
  <p>${p.mission==='UC-09'?t('Can another reader find the evidence, identify the main uncertainty and explain what would change the verdict? The original draft is in French.','Une autre personne peut-elle retrouver la preuve, identifier la limite décisive et dire ce qui changerait le verdict ?'):t('Check the primary source and the limits of each claim.','Vérifiez la source et les limites de chaque affirmation.')}</p></div>
  <div class=layout><div><article><div class=row><small>${esc(p.author)} · ${p.assistance==='ai'?t('AI-assisted','Avec IA'):t('Human','Sans IA')}</small><button class=ghost id=share>${t('Copy public link','Copier le lien public')}</button></div>
  <p class=body>${esc(p.contribution)}</p><h3>${t('Limitations','Limites')}</h3><p class=body>${esc(p.limitations)}</p>${source(p.source)}${aiReview7()}</article>
@@ -160,7 +170,7 @@ function render6(){
  <p>${t('Two independent reviews, including a verified scientific reviewer. Disagreement requires another scientist. An independent maintainer records the decision.','Deux avis indépendants dont un scientifique vérifié. En cas de désaccord, un autre scientifique arbitre. Un responsable indépendant acte la décision.')}</p>
  <p class=note>${t('Project acceptance applies to this work only. It is not clinical validation.','L’acceptation porte sur ce travail uniquement. Elle ne constitue pas une validation clinique.')}</p><button class=ghost id=export>${t('Download public record','Exporter le dossier public')}</button></section>
  <section id=your>${actions(d)}</section>
- <section id=queue><h3>${t('Review queue','File de relecture')} · ${active}</h3>${queue.map(x=>`<div class=mini><a href="${url(x.paper)}">${esc(x.mission)} · V${x.version}</a><br>${label(x.decision||'open')} · ${x.counted} ${t('report(s)','avis')}</div>`).join('')}</section>
+ <section id=queue><h3>${t('Review queue','File de relecture')} · ${active}</h3>${queue.map(x=>`<div class=mini><a href="${url(x.paper)}">${esc(plain8(x.mission))} · V${x.version}</a><br>${label(x.decision||'open')} · ${x.counted} ${t('report(s)','avis')}</div>`).join('')}</section>
  <section><h3>${t('Reviewer credits','Crédits de relecture')}</h3><p class=note>${t('One credit per published independent review, including corrections and negative findings.','Un crédit par avis indépendant publié, y compris les corrections et les résultats négatifs.')}</p>${d.credits.map(x=>esc(x.alias)+' · '+x.n).join('<br>')}</section>
  </aside></div><div id=admin></div><p class=note>Until Cured · CC BY-SA 4.0 · <a href="https://github.com/axelmamou-mani-sys/until-cured/tree/main/docs">GitHub</a></p>`
  bindAI7(p)

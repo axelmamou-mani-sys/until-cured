@@ -8,6 +8,7 @@ db.exec(readFileSync('schema.sql','utf8'))
 const DB={prepare(sql){return {run:()=>db.prepare(sql).run(),all:()=>({results:db.prepare(sql).all()}),bind(...args){const s=db.prepare(sql);return {all:()=>({results:s.all(...args)}),first:()=>s.get(...args),run:()=>({meta:s.run(...args)})}}}}}
 
 DB.batch=async stmts=>{db.exec('BEGIN');try{let out=[];for(const s of stmts)out.push(await s.run());db.exec('COMMIT');return out}catch(e){db.exec('ROLLBACK');throw e}}
+
 let p={approved:true,ticket:crypto.randomUUID(),mission:'UC-02',assistance:'human',contribution:'Synthetic submission for workflow check',website:'',source:'',limitations:'Unverified'}
 const call=(path,data=p,origin='https://test.org')=>w.fetch(new Request('https://test.org/'+path,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(data)}),{DB})
 assert.equal((await call('submit')).status,422)
@@ -154,3 +155,48 @@ for (const mission of ['PMID-23091096','R01-1']){
  assert.equal((await release()).status,409)
 }
 console.log('PASS moderated release of opted-in PMID and roadmap drafts only')
+
+const journal=async()=>await (await w.fetch(new Request('https://test.org/v8/journal'),{DB})).json()
+const decide8=async(who,body,status=200,op='decide')=>{
+ const headers={Origin:'https://test.org','Content-Type':'application/json'}
+ if(who)headers['oai-authenticated-user-id']=who
+ const resp=await w.fetch(new Request('https://test.org/v8/'+op,{method:'POST',headers,body:JSON.stringify(body)}),{DB})
+ const val=await resp.json();assert.equal(resp.status,status,JSON.stringify(val).slice(0,200));return val
+}
+const first8=await journal(),pr8=first8.proposal
+assert.equal(first8.entries.length,1);assert.equal(pr8.kind,'overlap');assert.equal(first8.queue.length,0)
+assert.equal(db.prepare('SELECT count(*) n FROM journal8').get().n,1)
+assert(!JSON.stringify(first8).includes('Synthetic literature submission'))
+assert(!JSON.stringify(first8).includes('ticket'))
+const vote8={...decision,revision:first8.revision,id:pr8.id,verdict:'release'}
+await api('pair',{mode:'once',limit:1,preferred:pr8.id},400)
+await decide8(null,vote8,401);await decide8('M',vote8,403);await decide8('B',vote8,403)
+db.exec("UPDATE members6 SET verified=55 WHERE role='scientist'")
+await decide8('orig',vote8,403)
+await decide8('B',{...vote8,revision:'older'},409)
+await decide8('B',{...vote8,independent:false},422)
+await decide8('B',{...vote8,reason:'x'},422)
+await decide8('B',vote8)
+await decide8('C',vote8,409)
+assert.equal((await journal()).queue[0].id,pr8.id)
+const run8=await pair('once',pr8.id)
+assert.equal((await api('next',run8)).task,null)
+const task8=await api('next',{...run8,sources:true})
+assert.equal(task8.task.id,pr8.id)
+const draft8={...run8,attempt:task8.attempt,answer:'A fictional cross-check of study identifiers to test a complete round trip.',limitations:'Only a fictional exercise'}
+await api('submit',draft8,422)
+await api('submit',{...draft8,source:pr8.source},201)
+const voluntary={...litp,mission:pr8.id,ticket:crypto.randomUUID(),source:pr8.source}
+await call('submit',voluntary).then(r=>assert.equal(r.status,201))
+await call('submit',{...voluntary,ticket:crypto.randomUUID(),mission:'J-0000000000000000'}).then(r=>assert.equal(r.status,400))
+const receipt8=db.prepare("SELECT ticket FROM papers6 WHERE paper='UC-09'").get().ticket
+await call('withdraw',{ticket:receipt8})
+assert.equal(db.prepare('SELECT count(*) n FROM journal8').get().n,0)
+const reset8=await journal()
+assert.equal(reset8.entries.length,0);assert.equal(reset8.queue.length,0)
+await api('pair',{mode:'once',limit:1,preferred:pr8.id},400)
+const next8={...vote8,id:reset8.proposal.id,revision:reset8.revision,verdict:'hold'}
+await decide8('C',next8)
+assert.notEqual((await journal()).proposal.id,next8.id)
+assert.equal((await journal()).queue.length,0)
+console.log('PASS coordinator privacy, independence, stale revision, hold, approval, web agent round trip, rollback on withdrawal')
